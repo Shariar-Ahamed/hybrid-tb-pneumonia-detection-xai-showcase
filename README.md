@@ -95,6 +95,12 @@ streamlit run app/app.py
 
 ---
 
+## 🔗 Live Demo & Links
+
+- **Streamlit Community Cloud App**: [![Streamlit App](https://img.shields.io/badge/Streamlit-Active-green?style=flat-square&logo=streamlit)](https://hybrid-tuberculosis-pneumonia-detection-xai.streamlit.app/)
+
+---
+
 ## 🎓 Authors & Supervision
 
 - **Shariar Ahamed Ripon** (ID: 0242310005101019)
