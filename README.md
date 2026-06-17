@@ -2,7 +2,7 @@
 
 [![Academic Review](https://img.shields.io/badge/Peer--Review-In--Progress-orange.svg?style=flat-square)](#-peer-review-notice)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Streamlit App](https://img.shields.io/badge/Streamlit-Active-red.svg?style=flat-square&logo=streamlit)](https://share.streamlit.io/)
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Active-green.svg?style=flat-square&logo=streamlit)](https://hybrid-tuberculosis-pneumonia-detection-xai.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat-square&logo=python)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C.svg?style=flat-square&logo=pytorch)](https://pytorch.org)
 
