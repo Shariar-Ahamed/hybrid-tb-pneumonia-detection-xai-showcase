@@ -69,11 +69,24 @@ graph TD
 
 ## 📊 Dataset & Training
 
-The framework is trained on a combined dataset of **13,959** curated Chest X-ray images, achieving a high validation performance.
+The framework is trained and evaluated on a hybrid dataset of **13,959** curated Chest X-ray images (Normal, Tuberculosis, and Pneumonia) stratified into train (85%), validation (5%), and test (10%) splits.
 
 - **Classes:** Normal (Healthy), Tuberculosis, Pneumonia.
-- **Hardware Config:** Trained using PyTorch with CUDA acceleration.
-- **Ablation Studies:** Confirmed that the integration of the CBAM module yields a consistent performance improvement across multiple baseline backbones (DenseNet121, ResNet50, EfficientNetB0).
+- **Hardware Config:** Trained using PyTorch with CUDA acceleration on a **Tesla T4 GPU** (Google Colab).
+
+### Performance Comparison (on hold-out Test Set of 1,392 images):
+
+| Metric | DenseNet121 (Baseline) | ResNet50 | EfficientNet-B0 (Best) |
+| :--- | :---: | :---: | :---: |
+| **Test Accuracy** | 97.10% | 97.92% | **98.06%** |
+| **Test Sensitivity (Recall)** | 97.20% | 98.00% | **98.18%** |
+| **Test Specificity** | 98.50% | 98.94% | **99.03%** |
+| **Test ROC-AUC** | 0.9975 | 0.9989 | **0.9991** |
+
+### Key Findings:
+- **Consistent Improvement**: Both **ResNet50** and **EfficientNet-B0** proposed architectures with CBAM attention outperform the baseline DenseNet121 model.
+- **Best Architecture**: **EfficientNet-B0 + CBAM** achieved the highest test accuracy (**98.06%**) and recall (**98.18%**).
+- **Inference Efficiency**: EfficientNet-B0 has a highly lightweight footprint (~18.5 MB compared to ResNet50's ~98.5 MB), enabling much faster real-time diagnostic inference on client devices.
 
 ---
 
@@ -97,7 +110,7 @@ streamlit run app/app.py
 
 ## 🔗 Live Demo & Links
 
-- **Streamlit Community Cloud App**: [![Streamlit App](https://img.shields.io/badge/Streamlit-Active-green?style=flat-square&logo=streamlit)](https://hybrid-tuberculosis-pneumonia-detection-xai.streamlit.app/)
+- **Streamlit Community Cloud App**: [Streamlit App View](https://hybrid-tuberculosis-pneumonia-detection-xai.streamlit.app/)
 
 ---
 
