@@ -10,6 +10,10 @@ This repository serves as the public presentation showcase for our **Final Year 
 
 Our architecture fuses a Convolutional Neural Network (CNN) backbone with a custom **Convolutional Block Attention Module (CBAM)** and **Explainable AI (XAI)** engines to provide radiologists with highly accurate diagnostics and visual heatmaps.
 
+<p align="center">
+  <a href="https://wakatime.com/badge/user/c7433bc5-6f12-4c97-baea-430790fa608c/project/941af381-3b72-4873-b4c0-4409eae76717"><img src="https://wakatime.com/badge/user/c7433bc5-6f12-4c97-baea-430790fa608c/project/941af381-3b72-4873-b4c0-4409eae76717.svg" alt="wakatime"></a>
+</p>
+
 ---
 
 ## 🔒 Peer-Review Notice
