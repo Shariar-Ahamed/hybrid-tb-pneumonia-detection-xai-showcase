@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pre-Defense Essential Study Notes — Clean White, Airy, Zero Gradients
+   Pre-Defense Study Portal — Pure White Editorial Design, Zero Gradients
    Typography: Noto Sans Bengali + Inter + JetBrains Mono
    ========================================================================== */
 
@@ -20,13 +20,17 @@
   --teal-soft: #f0fdfa;
   --teal-border: #ccfbf1;
 
-  --red: #b91c1c;
-  --red-soft: #fef2f2;
+  --green-bg: #ecfdf5;
+  --green-txt: #065f46;
+  --red-bg: #fef2f2;
+  --red-txt: #991b1b;
   --red-border: #fecaca;
+  --gray-bg: #f3f4f6;
+  --gray-txt: #4b5563;
 
   --radius: 8px;
   --radius-sm: 6px;
-  --max-w: 880px;
+  --max-w: 920px;
 
   --font-bn: 'Noto Sans Bengali', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -49,9 +53,13 @@
   --teal-soft: #122625;
   --teal-border: #1d403d;
 
-  --red: #f87171;
-  --red-soft: #2b1719;
+  --green-bg: #112a22;
+  --green-txt: #6ee7b7;
+  --red-bg: #2b1719;
+  --red-txt: #fca5a5;
   --red-border: #5c2529;
+  --gray-bg: #242933;
+  --gray-txt: #9ca3af;
 }
 
 * {
@@ -75,7 +83,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Top Navigation Bar ---------- */
+/* ---------- Top Sticky Navigation ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -98,7 +106,7 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
   flex: 1;
@@ -108,9 +116,9 @@ body {
 .nav-link {
   text-decoration: none;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13.8px;
   font-weight: 500;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   transition: background 0.12s ease, color 0.12s ease;
@@ -142,16 +150,16 @@ body {
   color: var(--text);
 }
 
-/* ---------- Page Container & Header ---------- */
+/* ---------- Layout & Header ---------- */
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 36px 20px 80px;
+  padding: 36px 20px 84px;
 }
 
 .doc-header {
-  padding-bottom: 28px;
-  margin-bottom: 40px;
+  padding-bottom: 24px;
+  margin-bottom: 42px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -160,7 +168,6 @@ body {
   font-weight: 600;
   color: var(--teal);
   margin-bottom: 8px;
-  letter-spacing: 0.01em;
 }
 
 .doc-header h1 {
@@ -168,18 +175,18 @@ body {
   font-weight: 700;
   line-height: 1.4;
   color: var(--text);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .doc-subtitle {
   font-size: 15px;
   color: var(--text-muted);
-  max-width: 680px;
+  max-width: 720px;
 }
 
 /* ---------- Sections ---------- */
 .section {
-  margin-bottom: 56px;
+  margin-bottom: 60px;
 }
 
 .section-head {
@@ -215,11 +222,30 @@ body {
   margin-left: 4px;
 }
 
-/* ---------- Section 1: 2-Column Compare ---------- */
+.sub-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 26px 0 12px;
+}
+
+.lead-p {
+  font-size: 15px;
+  color: var(--text-2);
+  margin-bottom: 16px;
+}
+
+/* ---------- Panels & Grids ---------- */
 .two-col {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
 }
 
 .panel {
@@ -230,8 +256,8 @@ body {
 }
 
 .panel-title {
-  padding: 12px 18px;
-  font-size: 15px;
+  padding: 11px 16px;
+  font-size: 14.8px;
   font-weight: 700;
   border-bottom: 1px solid var(--border);
 }
@@ -249,16 +275,16 @@ body {
 
 .point-list {
   list-style: none;
-  padding: 16px 18px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .point-list li {
-  font-size: 15px;
+  font-size: 14.8px;
   color: var(--text-2);
-  padding-left: 14px;
+  padding-left: 13px;
   border-left: 2px solid var(--border-strong);
 }
 
@@ -273,54 +299,71 @@ body {
   margin-bottom: 2px;
 }
 
-/* ---------- Section 2: Objectives 2x2 Grid ---------- */
-.obj-grid {
+/* ---------- Cards (Objectives / Models / XAI) ---------- */
+.card-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 15px;
 }
 
-.obj-card {
+.info-card {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 20px;
+  padding: 17px 19px;
   background: var(--bg);
 }
 
-.obj-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+.info-card.accent {
+  border-color: var(--teal-border);
+  background: var(--teal-soft);
 }
 
-.obj-tag {
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
   background: var(--navy-soft);
   padding: 2px 8px;
   border-radius: 4px;
 }
 
-.obj-card.teal .obj-tag {
+.tag-teal {
   color: var(--teal);
   background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
 }
 
-.obj-card h3 {
+.info-card h3 {
   font-size: 16px;
   font-weight: 700;
   color: var(--text);
+  margin-bottom: 6px;
 }
 
-.obj-card p {
-  font-size: 15px;
+.info-card p {
+  font-size: 14.6px;
   color: var(--text-2);
 }
 
-/* ---------- Tables (Sections 3 & 4) ---------- */
+.meta-line {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- Tables ---------- */
 .table-wrap {
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -331,22 +374,22 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14.5px;
-  min-width: 600px;
+  font-size: 14.2px;
+  min-width: 580px;
 }
 
 th {
   text-align: left;
-  padding: 12px 15px;
+  padding: 11px 13px;
   background: var(--surface);
   color: var(--text);
   font-weight: 600;
   border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 td {
-  padding: 13px 15px;
+  padding: 11px 13px;
   border-bottom: 1px solid var(--border);
   color: var(--text-2);
   vertical-align: top;
@@ -362,7 +405,7 @@ td strong {
 }
 
 .gap-text {
-  color: var(--red);
+  color: var(--red-txt);
   font-weight: 500;
 }
 
@@ -372,13 +415,64 @@ td strong {
   font-weight: 500;
 }
 
-/* ---------- Section 5: Architecture Diagram & Flow Steps ---------- */
+/* Comparison Matrix Cells */
+.matrix-table {
+  min-width: 780px;
+  font-size: 12.8px;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 8px 8px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.matrix-table th:first-child,
+.matrix-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 175px;
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+  z-index: 2;
+}
+
+.matrix-table th:first-child {
+  background: var(--surface);
+}
+
+.matrix-table th:last-child,
+.matrix-table td:last-child {
+  border-right: none;
+  font-weight: 700;
+}
+
+.c-yes {
+  background: var(--green-bg);
+  color: var(--green-txt);
+  font-weight: 600;
+}
+
+.c-no {
+  background: var(--red-bg);
+  color: var(--red-txt);
+}
+
+.c-nr {
+  background: var(--gray-bg);
+  color: var(--gray-txt);
+}
+
+/* ---------- Diagram Frame ---------- */
 .diagram-box {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: #ffffff;
-  padding: 18px;
-  margin-bottom: 24px;
+  padding: 16px;
+  margin: 18px 0 22px;
 }
 
 .diagram-head {
@@ -386,7 +480,7 @@ td strong {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
@@ -431,7 +525,7 @@ td strong {
   cursor: zoom-in;
 }
 
-/* Flow Steps */
+/* ---------- Numbered Steps ---------- */
 .steps-list {
   display: flex;
   flex-direction: column;
@@ -440,21 +534,21 @@ td strong {
 
 .step-item {
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 34px 1fr;
   gap: 14px;
-  padding: 16px 18px;
+  padding: 15px 17px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
 }
 
 .step-badge {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--navy-soft);
   color: var(--navy);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -463,8 +557,8 @@ td strong {
 }
 
 .step-item.gate .step-badge {
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--red-bg);
+  color: var(--red-txt);
 }
 
 .step-item.highlight {
@@ -485,14 +579,14 @@ td strong {
 
 .step-en {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12.2px;
   font-weight: 500;
   color: var(--text-muted);
   margin-left: 6px;
 }
 
 .step-body p {
-  font-size: 14.8px;
+  font-size: 14.6px;
   color: var(--text-2);
 }
 
@@ -506,14 +600,14 @@ td strong {
 .branch-box {
   padding: 10px 13px;
   border-radius: var(--radius-sm);
-  font-size: 14px;
+  font-size: 13.8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-2);
 }
 
 .branch-box.reject {
-  background: var(--red-soft);
+  background: var(--red-bg);
   border-color: var(--red-border);
 }
 
@@ -528,7 +622,7 @@ td strong {
   margin-bottom: 2px;
 }
 
-/* ---------- Tip / Takeaway Box ---------- */
+/* ---------- Tip & Formula Box ---------- */
 .tip-box {
   margin-top: 16px;
   padding: 14px 18px;
@@ -543,40 +637,148 @@ td strong {
   color: var(--text);
 }
 
-/* ---------- Viva Mini Q&A (3 Short Questions on Diagram) ---------- */
-.mini-qa {
-  margin-top: 22px;
+.formula-box {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text);
+  overflow-x: auto;
+}
+
+/* ---------- Section 06: Docs Viva Q&A Bank ---------- */
+.qa-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.qa-search {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-bn);
+  font-size: 14.5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+}
+.qa-search:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.qa-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-2);
+  font-family: var(--font-bn);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  background: var(--surface);
+}
+.filter-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.qa-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qa-item {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 20px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.qa-item.hidden {
+  display: none;
+}
+
+.qa-item summary {
+  list-style: none;
+  padding: 14px 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary:hover {
   background: var(--surface);
 }
 
-.mini-qa-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 12px;
-}
-
-.mini-qa-list {
+.qa-q-left {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.mini-qa-item {
-  font-size: 14.5px;
+.qa-cat {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 1px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.qa-plus {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.qa-item[open] .qa-plus {
+  transform: rotate(45deg);
+}
+
+.qa-ans {
+  padding: 0 17px 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  font-size: 14.6px;
   color: var(--text-2);
+  background: var(--surface);
 }
 
-.mini-qa-item strong {
-  color: var(--navy);
-  display: block;
-  margin-bottom: 2px;
+.qa-ans strong {
+  color: var(--text);
 }
 
-/* ---------- Lightbox Modal for SVG Diagram ---------- */
+/* ---------- Lightbox Modal ---------- */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -587,10 +789,7 @@ td strong {
   justify-content: center;
   padding: 20px;
 }
-
-.lightbox.open {
-  display: flex;
-}
+.lightbox.open { display: flex; }
 
 .lightbox-inner {
   background: #ffffff;
@@ -599,7 +798,6 @@ td strong {
   max-height: 92vh;
   overflow: auto;
   padding: 18px;
-  position: relative;
 }
 
 .lightbox-close {
@@ -625,7 +823,16 @@ td strong {
   margin-top: 12px;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Inline Code & Footer ---------- */
+code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--surface-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--text);
+}
+
 .footer {
   border-top: 1px solid var(--border);
   padding-top: 20px;
@@ -646,27 +853,19 @@ td strong {
   text-decoration: underline;
 }
 
-code {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  background: var(--surface-soft);
-  padding: 1px 6px;
-  border-radius: 4px;
-  color: var(--text);
-}
-
 /* ---------- Responsive ---------- */
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   body { font-size: 15.5px; }
   .container { padding: 24px 16px 64px; }
-  .two-col, .obj-grid, .branch-grid {
+  .two-col, .three-col, .card-grid-2, .branch-grid {
     grid-template-columns: 1fr;
   }
-  .section { margin-bottom: 44px; }
+  .section { margin-bottom: 46px; }
   .section-head h2 { font-size: 18.5px; }
   .step-item {
     grid-template-columns: 1fr;
     gap: 8px;
     padding: 14px 15px;
   }
+  .qa-count { margin-left: 0; width: 100%; }
 }

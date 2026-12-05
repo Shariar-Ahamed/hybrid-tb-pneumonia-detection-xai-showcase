@@ -45,7 +45,7 @@
           }
         });
       },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+      { rootMargin: "-18% 0px -68% 0px", threshold: 0 }
     );
     sections.forEach((sec) => observer.observe(sec));
   }
@@ -79,4 +79,47 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeLightbox();
   });
+
+  // 4. Docs Viva Q&A Search + Category Filter
+  const qaSearch = document.getElementById("qaSearch");
+  const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const qaItems = Array.from(document.querySelectorAll(".qa-item"));
+  const qaCount = document.getElementById("qaCount");
+  let activeCat = "all";
+
+  function toBnDigits(num) {
+    const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    return String(num).replace(/\d/g, (d) => map[Number(d)]);
+  }
+
+  function filterQA() {
+    const q = (qaSearch ? qaSearch.value : "").trim().toLowerCase();
+    let visible = 0;
+
+    qaItems.forEach((item) => {
+      const cat = item.getAttribute("data-cat") || "";
+      const text = item.textContent.toLowerCase();
+      const matchCat = activeCat === "all" || cat === activeCat;
+      const matchText = !q || text.includes(q);
+      const show = matchCat && matchText;
+      item.classList.toggle("hidden", !show);
+      if (show) visible += 1;
+    });
+
+    if (qaCount) {
+      qaCount.textContent = `${toBnDigits(visible)}টি প্রশ্ন দেখানো হচ্ছে`;
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.getAttribute("data-cat") || "all";
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      filterQA();
+    });
+  });
+
+  if (qaSearch) {
+    qaSearch.addEventListener("input", filterQA);
+  }
 })();
