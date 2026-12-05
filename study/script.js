@@ -1,178 +1,82 @@
-// ==========================================================================
-// Clean White Editorial Study Portal — Client-Side Interactivity
-// Default: Light White Mode (Optional Night Mode saved in localStorage)
-// ==========================================================================
-
 (function () {
-  const STORAGE_THEME = "tb_xai_study_theme_v2";
-  const STORAGE_CHECKS = "tb_xai_study_checks";
+  "use strict";
 
-  // 1. Theme Toggle (Default = Clean Light White)
+  const STORAGE_THEME = "tb_xai_study_theme_v3";
+
+  // 1. Light White Default + Optional Dark Toggle
   const themeBtn = document.getElementById("themeToggle");
-  function applyTheme(mode) {
-    if (mode === "dark") {
-      document.body.classList.add("dark-mode");
-      if (themeBtn) themeBtn.textContent = "লাইট মোড";
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.textContent = "Light";
     } else {
-      document.body.classList.remove("dark-mode");
-      if (themeBtn) themeBtn.textContent = "নাইট মোড";
+      document.documentElement.removeAttribute("data-theme");
+      if (themeBtn) themeBtn.textContent = "Dark";
     }
   }
   applyTheme(localStorage.getItem(STORAGE_THEME) || "light");
+
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
+      const next =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "light"
+          : "dark";
       localStorage.setItem(STORAGE_THEME, next);
       applyTheme(next);
     });
   }
 
-  // 2. Section Tab Navigation (Desktop underline tabs + Mobile bottom bar)
-  const sections = document.querySelectorAll(".section");
-  const allNavBtns = document.querySelectorAll("[data-target]");
+  // 2. Active Section Highlight in Sticky Nav
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
 
-  function activateSection(id) {
-    sections.forEach((sec) => sec.classList.toggle("active", sec.id === id));
-    allNavBtns.forEach((btn) =>
-      btn.classList.toggle("active", btn.getAttribute("data-target") === id)
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = "#" + entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
     );
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    sections.forEach((sec) => observer.observe(sec));
   }
 
-  allNavBtns.forEach((btn) => {
-    btn.addEventListener("click", () => activateSection(btn.getAttribute("data-target")));
+  // 3. Diagram Lightbox Zoom
+  const lightbox = document.getElementById("lightbox");
+  const archImg = document.getElementById("archDiagramImg");
+  const zoomBtn = document.getElementById("zoomDiagramBtn");
+  const closeBtn = document.getElementById("lightboxClose");
+
+  function openLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (archImg) archImg.addEventListener("click", openLightbox);
+  if (zoomBtn) zoomBtn.addEventListener("click", openLightbox);
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
   });
-
-  // 3. Persistent Study Checklist & Progress Bar
-  const checkInputs = document.querySelectorAll(".study-check");
-  const progressFill = document.getElementById("progressFill");
-  const progressText = document.getElementById("progressText");
-
-  function loadChecks() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
-    } catch {
-      return {};
-    }
-  }
-
-  function updateProgress() {
-    const total = checkInputs.length;
-    let done = 0;
-    const state = {};
-    checkInputs.forEach((cb) => {
-      state[cb.id] = cb.checked;
-      const li = cb.closest("li");
-      if (li) li.classList.toggle("done", cb.checked);
-      if (cb.checked) done++;
-    });
-    localStorage.setItem(STORAGE_CHECKS, JSON.stringify(state));
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    if (progressFill) progressFill.style.width = `${pct}%`;
-    if (progressText) progressText.textContent = `${done}/${total} সম্পন্ন (${pct}%)`;
-  }
-
-  const savedChecks = loadChecks();
-  checkInputs.forEach((cb) => {
-    if (savedChecks[cb.id]) cb.checked = true;
-    cb.addEventListener("change", updateProgress);
-  });
-  updateProgress();
-
-  // 4. One-Click Copy Buttons
-  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetEl = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!targetEl) return;
-      const text = targetEl.innerText.trim();
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = "কপি হয়েছে";
-        setTimeout(() => (btn.textContent = orig), 1800);
-      });
-    });
-  });
-
-  // 5. Presentation Rehearsal Stopwatch
-  let timerSec = 0;
-  let timerId = null;
-  const timerDisplay = document.getElementById("timerDisplay");
-  const btnStart = document.getElementById("timerStart");
-  const btnPause = document.getElementById("timerPause");
-  const btnReset = document.getElementById("timerReset");
-
-  function renderTimer() {
-    const mins = String(Math.floor(timerSec / 60)).padStart(2, "0");
-    const secs = String(timerSec % 60).padStart(2, "0");
-    if (timerDisplay) timerDisplay.textContent = `${mins}:${secs}`;
-  }
-
-  if (btnStart) {
-    btnStart.addEventListener("click", () => {
-      if (timerId) return;
-      timerId = setInterval(() => {
-        timerSec++;
-        renderTimer();
-      }, 1000);
-    });
-  }
-  if (btnPause) {
-    btnPause.addEventListener("click", () => {
-      clearInterval(timerId);
-      timerId = null;
-    });
-  }
-  if (btnReset) {
-    btnReset.addEventListener("click", () => {
-      clearInterval(timerId);
-      timerId = null;
-      timerSec = 0;
-      renderTimer();
-    });
-  }
-
-  // 6. Viva Q&A Accordion, Filter, Search & Expand All
-  const qaItems = document.querySelectorAll(".qa-item");
-  const searchInput = document.getElementById("vivaSearch");
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const toggleAllBtn = document.getElementById("toggleAllQA");
-  let activeCategory = "all";
-  let allExpanded = false;
-
-  qaItems.forEach((item) => {
-    const qBtn = item.querySelector(".qa-q");
-    if (qBtn) {
-      qBtn.addEventListener("click", () => item.classList.toggle("open"));
-    }
-  });
-
-  function filterQA() {
-    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    qaItems.forEach((item) => {
-      const cat = item.getAttribute("data-cat");
-      const text = item.innerText.toLowerCase();
-      const catMatch = activeCategory === "all" || cat === activeCategory;
-      const textMatch = !q || text.includes(q);
-      item.style.display = catMatch && textMatch ? "block" : "none";
-    });
-  }
-
-  if (searchInput) searchInput.addEventListener("input", filterQA);
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.getAttribute("data-filter");
-      filterQA();
-    });
-  });
-
-  if (toggleAllBtn) {
-    toggleAllBtn.addEventListener("click", () => {
-      allExpanded = !allExpanded;
-      qaItems.forEach((item) => item.classList.toggle("open", allExpanded));
-      toggleAllBtn.textContent = allExpanded ? "সব উত্তর লুকান" : "সব উত্তর দেখুন";
-    });
-  }
 })();

@@ -3,600 +3,416 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pre-Defense Study Notes — Hybrid TB &amp; Pneumonia XAI (DIU CSE)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Pre-Defense Study Notes — HybridTBPredictor</title>
+  <meta name="description" content="Pre-Defense core study notes in simple Bangla: Why This Project, Objectives, Background Study, Gap Analysis, and System Architecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Clean White Sticky Header -->
-  <header class="topbar">
+  <!-- Clean Sticky Top Navigation -->
+  <nav class="topbar" aria-label="Section Navigation">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">XAI</div>
-        <div>
-          <div class="brand-title">প্রি-ডিফেন্স স্টাডি নোটস</div>
-          <div class="brand-sub">Hybrid TB &amp; Pneumonia Detection | DIU CSE (1019 &amp; 1020)</div>
-        </div>
+      <div class="nav-links">
+        <a class="nav-link active" href="#sec-intro">০১. পরিচিতি</a>
+        <a class="nav-link" href="#sec-objectives">০২. লক্ষ্য</a>
+        <a class="nav-link" href="#sec-background">০৩. ব্যাকগ্রাউন্ড</a>
+        <a class="nav-link" href="#sec-gap">০৪. গ্যাপ অ্যানালাইসিস</a>
+        <a class="nav-link" href="#sec-architecture">০৫. আর্কিটেকচার</a>
       </div>
-      <div class="topbar-actions">
-        <button id="themeToggle" class="btn" type="button">নাইট মোড</button>
-        <a href="https://tuberculosis-pneumonia-detection-xai.streamlit.app" target="_blank" rel="noopener" class="btn btn-primary">লাইভ অ্যাপ</a>
-      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Dark</button>
     </div>
-
-    <nav class="nav-tabs" aria-label="Study sections">
-      <button class="tab-btn active" data-target="sec-overview">ওভারভিউ</button>
-      <button class="tab-btn" data-target="sec-fixes">রিপোর্ট ফিক্স (৬টি)</button>
-      <button class="tab-btn" data-target="sec-numbers">সংখ্যা ও ফর্মুলা</button>
-      <button class="tab-btn" data-target="sec-slides">১৬ স্লাইড স্ক্রিপ্ট</button>
-      <button class="tab-btn" data-target="sec-viva">২৫টি ভাইভা প্রশ্ন</button>
-      <button class="tab-btn" data-target="sec-demo">লাইভ ডেমো</button>
-    </nav>
-  </header>
+  </nav>
 
   <main class="container">
 
-    <!-- =========================================================
-         SECTION 1: OVERVIEW & STUDY ROUTINE
-         ========================================================= -->
-    <section id="sec-overview" class="section active">
-      <div class="doc-header">
-        <div class="doc-kicker">FYDP Pre-Defense &amp; Viva Preparation — Dept. of CSE, Daffodil International University</div>
-        <h1>A Hybrid Explainable AI Framework for Automatic Tuberculosis and Pneumonia Detection from Chest X-Ray Images Using CNNs</h1>
-        <p class="doc-meta">
-          <strong>উপস্থাপক:</strong> শারিয়ার আহমেদ রিপন (<code>0242310005101019</code>) ও মো. মনিরুজ্জামান রিফাত (<code>0242310005101020</code>)<br/>
-          <strong>সুপারভাইজার:</strong> ড. মো. আলী হোসেন (Associate Professor) &nbsp;|&nbsp; <strong>কো-সুপারভাইজার:</strong> মো. মিজানুর রহমান (Senior Lecturer)
-        </p>
+    <!-- Simple Document Header -->
+    <header class="doc-header">
+      <div class="doc-kicker">FYDP Pre-Defense Study Notes &middot; HybridTBPredictor</div>
+      <h1>টিবি ও নিউমোনিয়া ডিটেকশন সিস্টেম — মূল নোটস</h1>
+      <p class="doc-subtitle">
+        কোনো বাড়তি জটিলতা ছাড়া প্রেজেন্টেশনের মূল ৫টি অংশ—সহজ বাংলায় বোঝার ও বলার জন্য সাজানো।
+      </p>
+    </header>
+
+    <!-- ================================================================
+         SECTION 01: Why This Project & What We Built
+         ================================================================ -->
+    <section class="section" id="sec-intro">
+      <div class="section-head">
+        <span class="sec-num">০১</span>
+        <h2>কেন এই প্রজেক্ট এবং আমরা কী বানিয়েছি <span class="sec-en">(Why &amp; What We Built)</span></h2>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card green">
-          <div class="kpi-value">99.42%</div>
-          <div class="kpi-label">সর্বোচ্চ Accuracy<br/>ResNet-50 + CBAM</div>
+      <div class="two-col">
+        <!-- Why This Project -->
+        <div class="panel panel-problem">
+          <div class="panel-title">কেন এই প্রজেক্ট? (Why This Project?)</div>
+          <ul class="point-list">
+            <li>
+              <strong>উচ্চ মৃত্যুহার (High Deaths)</strong>
+              ২০২৪ সালেই যক্ষ্মায় (TB) ১২.৫ লাখের বেশি মানুষ মারা গেছে [1], আর নিউমোনিয়ায় প্রতি বছর লাখো মানুষ আক্রান্ত হয়।
+            </li>
+            <li>
+              <strong>ডাক্তারের সংকট (Doctor Shortage)</strong>
+              বাংলাদেশের গ্রামাঞ্চলের ক্লিনিকগুলোতে প্রশিক্ষিত রেডিওলজিস্টের তীব্র অভাব রয়েছে।
+            </li>
+            <li>
+              <strong>লুকানো রোগের চিহ্ন (Hidden Signs)</strong>
+              এক্স-রে ছবিতে পাঁজরের হাড়ের (ribs &amp; bones) ছায়ার নিচে শুরুর দিকের রোগের দাগ ঢাকা পড়ে যায়।
+            </li>
+            <li>
+              <strong>ব্ল্যাক-বক্স এআই (Black-Box AI)</strong>
+              পুরোনো এআই মডেলগুলো শুধু রেজাল্ট বলে দেয়, কিন্তু ফুসফুসের ঠিক কোন জায়গায় সমস্যা—তা দেখাতে পারে না।
+            </li>
+          </ul>
         </div>
-        <div class="kpi-card blue">
-          <div class="kpi-value">0.9999</div>
-          <div class="kpi-label">সর্বোচ্চ ROC-AUC<br/>মাত্র ১৩/২,২৩৬ ভুল</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">22,356</div>
-          <div class="kpi-label">মাল্টি-সেন্টার CXR<br/>৮ হাসপাতাল, ৪ মহাদেশ</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">6 Models</div>
-          <div class="kpi-label">৩ Hybrid (+CBAM)<br/>+ ৩ Baseline</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">4 XAI</div>
-          <div class="kpi-label">Grad-CAM, ++,<br/>Guided BP, Saliency</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-value">0 Mix-up</div>
-          <div class="kpi-label">TB ↔ Pneumonia<br/>ক্রস-ভুল (ResNet-50)</div>
+
+        <!-- What We Built -->
+        <div class="panel panel-solution">
+          <div class="panel-title">আমরা কী বানিয়েছি (HybridTBPredictor)</div>
+          <ul class="point-list">
+            <li>
+              <strong>বড় ও ক্লিন ডেটাসেট (Large Clean Data)</strong>
+              বিশ্বের ৮টি হাসপাতালের কোহর্ট থেকে সংগৃহীত ২২,৩৫৬টি বিশুদ্ধ (duplicate-free) চেস্ট এক্স-রে ছবি ব্যবহার করা হয়েছে।
+            </li>
+            <li>
+              <strong>স্মার্ট অ্যাটেনশন (CBAM Attention)</strong>
+              CBAM মডিউল পাঁজরের হাড়ের ছায়া উপেক্ষা করে সরাসরি ফুসফুসের আসল ক্ষতিগ্রস্ত অংশে ফোকাস করে [19]।
+            </li>
+            <li>
+              <strong>অটোমেটিক ফিল্টার (Auto Filter)</strong>
+              ভুল, ঝাপসা বা এক্স-রে নয়—এমন ছবি প্রেডিকশন করার আগেই স্বয়ংক্রিয়ভাবে ব্লক করে দেয়।
+            </li>
+            <li>
+              <strong>ভিজ্যুয়াল প্রমাণ ও রিপোর্ট (Visual Proof)</strong>
+              ডাক্তারের আস্থার জন্য পরিষ্কার XAI হিটম্যাপ দেখায় এবং তাৎক্ষণিক PDF ক্লিনিক্যাল রিপোর্ট তৈরি করে দেয়।
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div class="card">
-        <h2>এক নজরে পুরো প্রজেক্ট (৩০ সেকেন্ডের সারাংশ)</h2>
-        <p style="margin:0;">
-          আমরা বিশ্বের <strong>৪ মহাদেশের ৮টি হাসপাতাল</strong> থেকে ৪৭,১০৯টি বুকের এক্স-রে সংগ্রহ করে <strong>128-bit MD5 হ্যাশিং</strong> দিয়ে ১৬,০১৬টি ডুপ্লিকেট বাদ দিয়ে <strong>২২,৩৫৬টি ইউনিক ছবি</strong> তৈরি করেছি। এরপর <strong>ResNet-50, DenseNet-121 এবং EfficientNet-B0</strong>—এই ৩টি ব্যাকবোনকে সাধারণ (Baseline) ও <strong>CBAM ডুয়াল অ্যাটেনশন (Hybrid)</strong> সহ মোট <strong>৬টি মডেল</strong> ট্রেইন করেছি। এতে <strong>ResNet-50 + CBAM</strong> সর্বোচ্চ <strong>99.42% অ্যাক্যুরেসি</strong> (মাত্র ১৩টি ভুল, TB↔Pneumonia ০টি মিক্স-আপ) এবং <strong>EfficientNet-B0 + CBAM</strong> মাত্র <strong>18.5 MB</strong> সাইজে <strong>98.79%</strong> (+0.49% গেইন) অর্জন করেছে। সবশেষে <strong>৪টি XAI মেথড, OOD সেফটি ফিল্টার ও ইন-মেমোরি PDF রিপোর্টসহ</strong> একটি লাইভ Streamlit ক্লিনিক্যাল পোর্টাল ডেপ্লয় করেছি।
-        </p>
-      </div>
-
-      <div class="card">
-        <h2>আজ রাতের প্রস্তুতির চেকলিস্ট</h2>
-        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">প্রতিটি ধাপ শেষ করে টিক দিন—আপনার ফোনে/ব্রাউজারে অগ্রগতি সেভ হয়ে থাকবে।</p>
-        <div class="progress-wrap">
-          <div class="progress-header">
-            <span>অগ্রগতি</span>
-            <span id="progressText">0/6 সম্পন্ন (0%)</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div id="progressFill" class="progress-bar-fill"></div>
-          </div>
-        </div>
-
-        <ul class="checklist">
-          <li>
-            <input type="checkbox" id="chk1" class="study-check" />
-            <label for="chk1"><strong>ধাপ ১ (১৫ মি.):</strong> Word রিপোর্টের পেজ ৫-এর খালি Abstract বদলে রেডি Abstract বসিয়ে PDF এক্সপোর্ট করা + সেকশন <code>5.4.2.1</code> ও <code>4.3.1.6</code> ঠিক করা।</label>
-          </li>
-          <li>
-            <input type="checkbox" id="chk2" class="study-check" />
-            <label for="chk2"><strong>ধাপ ২ (২৫ মি.):</strong> ডেটাসেট ফানেল (<code>47,109 → 16,016 ডুপ্লিকেট বাদ → 22,356</code>), ৮ হাসপাতাল ও ৬ মডেলের টেবিল মুখস্থ করা।</label>
-          </li>
-          <li>
-            <input type="checkbox" id="chk3" class="study-check" />
-            <label for="chk3"><strong>ধাপ ৩ (২৫ মি.):</strong> CBAM (CAM তারপর SAM), Class Weight (<code>1.66:1</code>), এবং OOD ফিল্টারের ৩টি থ্রেশহোল্ড ভালো করে বোঝা।</label>
-          </li>
-          <li>
-            <input type="checkbox" id="chk4" class="study-check" />
-            <label for="chk4"><strong>ধাপ ৪ (৩০ মি.):</strong> ১৬ স্লাইডের স্ক্রিপ্ট স্টপওয়াচ চালু করে ২ বার মুখে বলে রিহার্সাল করা (টার্গেট ৮–৯ মিনিট)।</label>
-          </li>
-          <li>
-            <input type="checkbox" id="chk5" class="study-check" />
-            <label for="chk5"><strong>ধাপ ৫ (৩০ মি.):</strong> ২৫টি ভাইভা প্রশ্নোত্তর পড়া—বিশেষ করে ট্র্যাপ প্রশ্ন #৩ (DenseNet Baseline বনাম Hybrid) ও #১৭ (Score-CAM)।</label>
-          </li>
-          <li>
-            <input type="checkbox" id="chk6" class="study-check" />
-            <label for="chk6"><strong>ধাপ ৬ (১০ মি.):</strong> ডেস্কটপে ৩টি ডেমো ছবি রাখা (১টি নন-CXR + ২টি আসল CXR) এবং লাইভ Streamlit অ্যাপে একবার ট্রায়াল দেওয়া।</label>
-          </li>
-        </ul>
+      <div class="tip-box">
+        <strong>বলার সহজ সূত্র:</strong> প্রথমে বলবেন সমস্যা (টিবি-নিউমোনিয়ার মৃত্যুহার + রেডিওলজিস্ট সংকট + হাড়ের ছায়া + ব্ল্যাক-বক্স এআই), তারপর এক নিশ্বাসে বলবেন আমাদের সমাধান—<strong>২২,৩৫৬টি ক্লিন এক্স-রে + CBAM অ্যাটেনশন + ভুল ছবি ফিল্টার + হিটম্যাপ ও PDF রিপোর্ট</strong>।
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 2: URGENT REPORT FIXES
-         ========================================================= -->
-    <section id="sec-fixes" class="section">
-      <h1 class="section-heading">আজ রাতেই ঠিক করার ৬টি জরুরি রিপোর্ট ও স্লাইড ফিক্স</h1>
-      <p class="section-sub"><code>FYDP Report Template_v2.1 (5).docx</code>, <code>FYDP Report Final.pdf</code> এবং <code>V2-Final-Defense Slide Template-PPT.pptx</code> অডিট করে এই ৬টি বিষয় ধরা পড়েছে।</p>
-
-      <div class="card callout-red">
-        <h2>ফিক্স ১ (সবচেয়ে জরুরি): পেজ ৫ (iv)-এ খালি টেমপ্লেট Abstract</h2>
-        <p style="margin:0 0 0.5rem;">
-          আপনার DOCX এবং ৭১ পৃষ্ঠার <code>FYDP Report Final.pdf</code>—দুটোতেই পেজ ৫-এ এখনো টেমপ্লেটের নিয়ম লেখা আছে (<em>"The abstract should contain a summary..."</em>)। নিচের <strong>২১৮ শব্দের রেডি Abstract</strong> কপি করে Word-এ বসিয়ে আবার PDF সেভ করুন:
-        </p>
-        <div id="readyAbstract" class="copy-box">
-          Pulmonary tuberculosis (TB) and pneumonia remain major global causes of preventable mortality, particularly in resource-constrained healthcare regions with acute shortages of certified thoracic radiologists. Although conventional convolutional neural networks (CNNs) achieve strong classification accuracy on chest radiographs (CXRs), real-world clinical adoption is hindered by anatomical bone occlusion, single-center dataset bias, black-box opacity, and vulnerability to out-of-distribution (OOD) inputs. To address these barriers, this study presents a Hybrid Explainable AI (XAI) Framework (HybridTBPredictor) for automated tri-class screening of Normal, Tuberculosis, and Pneumonia radiographs. We curated a leakage-free, multi-center dataset of 22,356 unique CXRs across 8 international clinical cohorts spanning four continents by purging 16,016 cross-source duplicates via 128-bit MD5 cryptographic hashing and partitioning strictly into 85% training (19,002), 5% validation (1,118), and 10% hold-out test (2,236) splits. Three pre-trained backbones (ResNet-50, DenseNet-121, and EfficientNet-B0) were benchmarked across six complete models comparing Baseline CNNs against Hybrid architectures enhanced with sequential Channel and Spatial Attention (CBAM) and class-weighted cross-entropy loss. The champion ResNet-50 + CBAM model achieved 99.42% test accuracy, 99.38% macro sensitivity, 99.68% macro specificity, and 0.9999 ROC-AUC with only 13 errors and zero TB-to-Pneumonia misclassifications, while EfficientNet-B0 + CBAM gained +0.49% accuracy (98.79%) in an 18.5 MB edge footprint. Integrated with four XAI methods, OOD structural validation, and an automated Streamlit clinical portal with in-memory PDF reporting, the framework establishes a transparent, deployment-ready decision-support tool.
-        </div>
-        <button class="copy-btn" type="button" data-copy-target="readyAbstract">Abstract কপি করুন</button>
+    <!-- ================================================================
+         SECTION 02: Objectives
+         ================================================================ -->
+    <section class="section" id="sec-objectives">
+      <div class="section-head">
+        <span class="sec-num">০২</span>
+        <h2>প্রজেক্টের ৪টি মূল লক্ষ্য <span class="sec-en">(Objectives)</span></h2>
       </div>
 
-      <div class="card callout-amber">
-        <h2>ফিক্স ২: সেকশন <code>5.4.2.1</code> (EA1 ও EA3)-এ পুরোনো ভুল সংখ্যা</h2>
-        <ul>
-          <li><strong>EA1-এ ভুল লেখা:</strong> <em>"three publicly available datasets ... 7,135 unique radiographs"</em> → বদলে লিখুন: <strong>"eight international multi-center clinical cohorts merged and cryptographically deduplicated into one benchmark dataset of 22,356 unique chest radiographs."</strong></li>
-          <li><strong>EA3-এ ভুল লেখা:</strong> <em>"pulmonary classification into four classes"</em> → বদলে লিখুন: <strong>"pulmonary classification into three classes (Normal, Tuberculosis, and Pneumonia)."</strong></li>
-        </ul>
-      </div>
-
-      <div class="card callout-amber">
-        <h2>ফিক্স ৩: সেকশন <code>4.3.1.1–4.3.1.4</code>-এ Epoch ও Scheduler অমিল</h2>
-        <p style="margin:0;">
-          লেখায় <em>"50 epochs / epoch 22 / epoch 30 / Cosine Annealing / val loss 0.082"</em> আছে, কিন্তু ছবিগুলোতে (<code>Figure 4.1–4.11</code>) স্পষ্টভাবে <strong>15 Epoch</strong> ও <strong>ReduceLROnPlateau</strong> দেখাচ্ছে। আসল মান: ResNet-50+CBAM সেরা এপক <strong>12</strong> (Val Loss <code>0.0334</code>); EfficientNet-B0 Baseline <strong>Epoch 10-এ Early Stop</strong> (সেরা Val Loss <code>0.0442</code> এপক ৬-এ)।
-        </p>
-      </div>
-
-      <div class="card callout-amber">
-        <h2>ফিক্স ৪: সেকশন <code>4.3.1.6</code>-এ ডুপ্লিকেট প্যারাগ্রাফ</h2>
-        <p style="margin:0 0 0.5rem;"><code>Figure 4.11</code>-এর আগে ও পরে একই লাইন দুইবার লেখা আছে। দ্বিতীয়টি মুছে <code>Figure 4.12</code>-এর আগে নিচের অংশটি বসান:</p>
-        <div id="fig412Fix" class="copy-box">
-          Figure 4.12 presents the hold-out test confusion matrix for Hybrid EfficientNet-B0 + CBAM. The model accurately classified 924 Normal, 625 Tuberculosis, and 660 Pneumonia scans (only 27 errors out of 2,236), achieving 98.79% test accuracy, 98.70% sensitivity, 99.34% specificity, and 0.9996 ROC-AUC—representing a +0.49% accuracy gain and 28.9% error reduction over its baseline counterpart in a compact 18.5 MB checkpoint.
-        </div>
-        <button class="copy-btn" type="button" data-copy-target="fig412Fix">Figure 4.12 প্যারাগ্রাফ কপি করুন</button>
-      </div>
-
-      <div class="card callout-green">
-        <h2>ফিক্স ৫ ও ৬: স্লাইড বনাম লাইভ কোড (ভাইভার জন্য মনে রাখুন)</h2>
-        <ul>
-          <li><strong>Score-CAM বনাম লাইভ অ্যাপের ৪টি XAI:</strong> স্লাইড ০৯-এ Score-CAM আছে, কিন্তু লাইভ অ্যাপে আছে <strong>Grad-CAM, Grad-CAM++, Guided Backpropagation, Saliency Map</strong>। স্যার জিজ্ঞেস করলে বলবেন: <em>"Score-CAM gradient-free হওয়ায় প্রতি ছবিতে শত শত forward pass লাগে (CPU সার্ভারে স্লো); তাই অফলাইন বেঞ্চমার্কে Score-CAM করেছি, আর লাইভ ওয়েব পোর্টালে ১ সেকেন্ডের কম সময়ে রেজাল্ট দিতে ৪টি ফাস্ট XAI মেথড দিয়েছি।"</em></li>
-          <li><strong>MD5 ও Augmentation:</strong> স্লাইড ০৭-এ <code>CLAHE / ±10°</code> এবং <code>K6</code>-এ <code>SHA-256</code> লেখা থাকলেও আসল কোডে ব্যবহৃত হয়েছে <strong>128-bit MD5 হ্যাশিং</strong>, <strong><code>±15°</code> RandomRotation</strong>, <strong>RandomHorizontalFlip</strong> ও <strong>ImageNet Normalization</strong>।</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 3: NUMBERS & FORMULAS CHEAT SHEET
-         ========================================================= -->
-    <section id="sec-numbers" class="section">
-      <h1 class="section-heading">মুখস্থ রাখার সব সংখ্যা ও ফর্মুলা</h1>
-      <p class="section-sub">ভাইভায় যেকোনো সংখ্যার প্রশ্ন এলে এখান থেকেই পরিষ্কারভাবে বলতে পারবেন।</p>
-
-      <div class="card">
-        <h2>১. ডেটাসেট ক্লিনিং ফানেল ও স্প্লিট (২২,৩৫৬ ইউনিক CXR)</h2>
-        <p style="margin:0 0 0.7rem;">
-          <strong>47,109</strong> র' ছবি → বাদ <strong>5,235</strong> (<code>576</code> COVID-19 + <code>4,659</code> আনলেবেল্ড) → <strong>128-bit MD5 হ্যাশিংয়ে 16,016 ডুপ্লিকেট বাদ</strong> (০ কনফ্লিক্ট) → চূড়ান্ত <strong>22,356</strong> ইউনিক ছবি (<code>Train ∩ Val ∩ Test = ∅</code>)।
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ক্লাস (Label)</th>
-                <th>Train (85%)</th>
-                <th>Val (5%)</th>
-                <th>Test (10%)</th>
-                <th>মোট</th>
-                <th>অনুপাত</th>
-                <th>Class Weight (w<sub>c</sub>)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Normal (0)</strong></td><td>7,892</td><td>464</td><td>929</td><td><strong>9,285</strong></td><td>41.53%</td><td><code>0.8026</code></td></tr>
-              <tr><td><strong>Tuberculosis (1)</strong></td><td>6,358</td><td>375</td><td>748</td><td><strong>7,481</strong></td><td>33.46%</td><td><code>0.9962</code></td></tr>
-              <tr><td><strong>Pneumonia (2)</strong></td><td>4,752</td><td>279</td><td>559</td><td><strong>5,590</strong></td><td>25.01%</td><td><code>1.3329</code> (1.66×)</td></tr>
-              <tr class="highlight-row"><td>সর্বমোট</td><td>19,002</td><td>1,118</td><td>2,236</td><td>22,356</td><td>100%</td><td>Max:Min = 1.66 : 1</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>২. ৬টি মডেলের মাস্টার বেঞ্চমার্ক টেবিল (N = 2,236 টেস্ট সেট)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>মডেল আর্কিটেকচার</th>
-                <th>Accuracy</th>
-                <th>Sensitivity</th>
-                <th>Specificity</th>
-                <th>ROC-AUC</th>
-                <th>ভুল (Errors)</th>
-                <th>সেরা এপক (Val Loss)</th>
-                <th>Params / সাইজ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="highlight-row">
-                <td>ResNet-50 + CBAM (Champion)</td>
-                <td>99.42%</td><td>99.38%</td><td>99.68%</td><td>0.9999</td><td>13 (0 TB↔Pneu)</td><td>Ep 12 (0.0334)</td><td>24.56M / 98.6 MB</td>
-              </tr>
-              <tr>
-                <td>ResNet-50 (Baseline)</td>
-                <td>99.24%</td><td>99.25%</td><td>99.60%</td><td>0.9998</td><td>17</td><td>Ep 14 (0.0389)</td><td>24.03M / 96.5 MB</td>
-              </tr>
-              <tr>
-                <td>DenseNet-121 (Baseline)</td>
-                <td>99.24%</td><td>99.27%</td><td>99.61%</td><td>0.9998</td><td>17</td><td>Ep 14 (0.0350)</td><td>7.22M / 29.5 MB</td>
-              </tr>
-              <tr>
-                <td><strong>EfficientNet-B0 + CBAM (Edge)</strong></td>
-                <td><strong>98.79%</strong></td><td><strong>98.70%</strong></td><td><strong>99.34%</strong></td><td><strong>0.9996</strong></td><td><strong>27 (+0.49%)</strong></td><td>Ep 12 (0.0420)</td><td><strong>4.54M / 18.5 MB</strong></td>
-              </tr>
-              <tr>
-                <td>DenseNet-121 + CBAM</td>
-                <td>98.57%</td><td>98.66%</td><td>99.29%</td><td>0.9997</td><td>32</td><td>Ep 15 (0.0386)</td><td>7.35M / 30.0 MB</td>
-              </tr>
-              <tr>
-                <td>EfficientNet-B0 (Baseline)</td>
-                <td>98.30%</td><td>98.41%</td><td>99.13%</td><td>0.9995</td><td>38 (Stop Ep 10)</td><td>Ep 6 (0.0442)</td><td>4.34M / 17.7 MB</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>৩. ৮টি আন্তর্জাতিক হাসপাতাল কোহোর্ট (৪ মহাদেশ)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>নং</th><th>হাসপাতাল / কনসোর্টিয়াম</th><th>অবস্থান</th><th>মোট ছবি</th><th>ভেরিফিকেশন প্রোটোকল</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>১</td><td>TB Chest Radiography DB (Qatar / DU / NIAID / RSNA)</td><td>আন্তর্জাতিক (১০+ দেশ)</td><td><strong>6,994</strong></td><td>MGIT Culture, GeneXpert, ১৮ রেডিওলজিস্ট</td></tr>
-              <tr><td>২</td><td>Guangzhou Women &amp; Children's Med Ctr</td><td>চীন</td><td><strong>5,824</strong></td><td>৩ পেডিয়াট্রিক রেডিওলজিস্ট + ল্যাব</td></tr>
-              <tr><td>৩</td><td>TBX11K Multi-Center Consortium</td><td>চীন / আন্তর্জাতিক</td><td><strong>4,599</strong></td><td>Sputum AFB/Culture + Bounding Box</td></tr>
-              <tr><td>৪</td><td>Mendeley Clinical TB Cohort</td><td>পাকিস্তান</td><td><strong>2,494</strong></td><td>Sputum Smear, GeneXpert MTB/RIF</td></tr>
-              <tr><td>৫</td><td>COVID-19 DB — Viral Pneumonia</td><td>কাতার / ঢাকা</td><td><strong>1,345</strong></td><td>Viral Panel, RT-PCR, রেডিওলজিস্ট</td></tr>
-              <tr><td>৬</td><td>Shenzhen No. 3 People's Hospital</td><td>চীন</td><td><strong>662</strong></td><td>Sputum Smear / Culture (১ মাসের মধ্যে)</td></tr>
-              <tr><td>৭</td><td>Belarus National TB Program</td><td>বেলারুশ (ইউরোপ)</td><td><strong>300</strong></td><td>MDR-TB, MGIT 960 + Line-Probe</td></tr>
-              <tr><td>৮</td><td>Montgomery County DHHS / NIH NLM</td><td>মেরিল্যান্ড, যুক্তরাষ্ট্র</td><td><strong>138</strong></td><td>TST, QuantiFERON-TB Gold</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>৪. মূল ফর্মুলা, হাইপারপ্যারামিটার ও থ্রেশহোল্ড</h2>
-        <div class="formula-grid">
-          <div class="formula-box">
-            <strong>Channel Attention (CAM — "কী")</strong>
-            <p style="margin:0.3rem 0 0;font-size:0.88rem;color:var(--text-muted);">গুরুত্বপূর্ণ ফিচার চ্যানেল বাছাই করে (reduction ratio r = 16)।</p>
-            <code class="formula-code">Mc(F) = σ(MLP(AvgPool(F)) + MLP(MaxPool(F)))<br/>F' = Mc(F) ⊗ F</code>
+      <div class="obj-grid">
+        <div class="obj-card">
+          <div class="obj-top">
+            <span class="obj-tag">01</span>
+            <h3>পূর্বের গবেষণা পর্যালোচনা (Study Past Work)</h3>
           </div>
-          <div class="formula-box">
-            <strong>Spatial Attention (SAM — "কোথায়")</strong>
-            <p style="margin:0.3rem 0 0;font-size:0.88rem;color:var(--text-muted);">পাঁজরের ছায়া কমিয়ে ফুসফুসের আসল ক্ষতে ফোকাস করে (7×7 Conv)।</p>
-            <code class="formula-code">Ms(F') = σ(Conv7x7([Mean(F'); Max(F')]))<br/>F'' = Ms(F') ⊗ F'</code>
-          </div>
-          <div class="formula-box">
-            <strong>Classification Head ও Optimizer</strong>
-            <p style="margin:0.3rem 0 0;font-size:0.88rem;color:var(--text-muted);">সব ৬ মডেলে একই হেড ও অপটিমাইজেশন সেটআপ:</p>
-            <code class="formula-code">GAP → Linear(C,256) → BN1d → ReLU → Dropout(0.4) → Linear(256,3)<br/>AdamW (lr=1e-4, wd=1e-4), ReduceLROnPlateau, Batch=16, Patience=4</code>
-          </div>
-          <div class="formula-box">
-            <strong>OOD Validation ও ক্লাউড বাজেট</strong>
-            <p style="margin:0.3rem 0 0;font-size:0.88rem;color:var(--text-muted);">ভুল ছবি আটকানোর ৩টি গেট ও খরচ তুলনা:</p>
-            <code class="formula-code">Std-Dev ≥ 15 | Sobel Edge SSIM ≥ 0.14 | Profile Corr ≥ -0.15<br/>Cloud GPU: BDT 33,790 vs Local PC: BDT 1,03,215 (~3× সাশ্রয়)</code>
-          </div>
+          <p>চেস্ট এক্স-রে স্ক্রিনিংয়ের জন্য ডিপ লার্নিং এবং Explainable AI (XAI) নিয়ে আগের পেপারগুলো বিশ্লেষণ করে সীমাবদ্ধতা খুঁজে বের করা [1–4]।</p>
         </div>
-      </div>
-    </section>
 
-    <!-- =========================================================
-         SECTION 4: 16-SLIDE SPEAKING SCRIPT + TIMER
-         ========================================================= -->
-    <section id="sec-slides" class="section">
-      <h1 class="section-heading">১৬ স্লাইডের প্রেজেন্টেশন স্ক্রিপ্ট ও টাইমার</h1>
-      <p class="section-sub">টার্গেট সময়: <strong>৮–১০ মিনিট</strong> (স্লাইড ১–৭ রিপন, স্লাইড ৮–১২ ও ১৪–১৬ রিফাত, স্লাইড ১৩ লাইভ ডেমো)।</p>
-
-      <div class="timer-bar">
-        <div>
-          <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">প্রেজেন্টেশন রিহার্সাল স্টপওয়াচ</div>
-          <div id="timerDisplay" class="timer-display">00:00</div>
+        <div class="obj-card teal">
+          <div class="obj-top">
+            <span class="obj-tag">02</span>
+            <h3>ক্লিন ডেটাসেট তৈরি (Build Clean Dataset)</h3>
+          </div>
+          <p>৮টি হাসপাতালের সোর্স থেকে ২২,৩৫৬টি এক্স-রে সংগ্রহ করে সব ডুপ্লিকেট ছবি (MD5 হ্যাশ দিয়ে) বাদ দিয়ে নির্ভুল ডেটাসেট বানানো।</p>
         </div>
-        <div class="timer-controls">
-          <button id="timerStart" class="btn btn-primary" type="button">শুরু</button>
-          <button id="timerPause" class="btn" type="button">বিরতি</button>
-          <button id="timerReset" class="btn" type="button">রিসেট</button>
+
+        <div class="obj-card">
+          <div class="obj-top">
+            <span class="obj-tag">03</span>
+            <h3>হাইব্রিড মডেল তৈরি (Build Hybrid Model)</h3>
+          </div>
+          <p>CNN মডেলের (ResNet-50, DenseNet-121, EfficientNet-B0) সাথে CBAM অ্যাটেনশন যুক্ত করে একসাথে <strong>Normal, TB ও Pneumonia</strong> শনাক্ত করা।</p>
+        </div>
+
+        <div class="obj-card teal">
+          <div class="obj-top">
+            <span class="obj-tag">04</span>
+            <h3>ব্যাখ্যা ও রিপোর্ট তৈরি (Explain &amp; Report)</h3>
+          </div>
+          <p>ডাক্তারদের বোঝার জন্য পরিষ্কার ভিজ্যুয়াল হিটম্যাপ দেখানো এবং রোগীর জন্য তাৎক্ষণিক প্রিন্টযোগ্য PDF রিপোর্ট তৈরি করা।</p>
         </div>
       </div>
 
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০১ — টাইটেল স্লাইড (২০ সে.)</span><span class="tag tag-blue">রিপন</span></div>
-        <div>সালাম দিয়ে চেয়ারম্যান, এক্সামিনার ও সুপারভাইজারদের নাম বলে টাইটেল উপস্থাপন করুন।</div>
-        <div class="english-quote">"Assalamu Alaikum and good morning, honorable Chairman, respected Board of Examiners, and our supervisors Dr. Md. Ali Hossain and Mr. Md. Mizanur Rahman. I am Shariar Ahamed Ripon, alongside Md. Moniruzzaman Rifat. Today we present our FYDP titled 'A Hybrid Explainable AI Framework for Automatic Tuberculosis and Pneumonia Detection from Chest X-Ray Images Using Convolutional Neural Networks'."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০২ — আউটলাইন (১৫ সে.)</span><span class="tag tag-blue">রিপন</span></div>
-        <div>দুই ভাগে সাজানো: (১) ব্যাকগ্রাউন্ড ও মেথডলজি, (২) রেজাল্ট ও লাইভ ডেমো।</div>
-        <div class="english-quote">"Our presentation has two parts: first, clinical motivation, literature gaps, and our Hybrid CBAM methodology; and second, our six-model empirical results, explainability analysis, and a live demonstration of our web portal."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০৩ — ইন্ট্রোডাকশন (৪০ সে.)</span><span class="tag tag-blue">রিপন</span></div>
-        <div>WHO ২০২৪: ১২.৫ লাখ+ TB মৃত্যু; গ্রামে রেডিওলজিস্টের অভাব; পাঁজরের হাড়ের ছায়ায় রোগ ঢাকা পড়ে।</div>
-        <div class="english-quote">"According to WHO 2024, Tuberculosis caused over 1.25 million deaths globally, while Pneumonia remains a leading cause of child and elderly mortality. Rural clinics face a severe shortage of thoracic radiologists, and overlapping ribs and clavicles often mask subtle lung lesions."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০৪ — অবজেক্টিভস (৩৫ সে.)</span><span class="tag tag-blue">রিপন</span></div>
-        <div>৪টি লক্ষ্য: ২২,৩৫৬ লিক-ফ্রি ডেটাসেট, HybridTBPredictor (CNN+CBAM), ৪-মেথড XAI, এবং OOD+PDF ওয়েব পোর্টাল।</div>
-        <div class="english-quote">"We established four objectives: curating a leak-free 22,356-scan multi-center dataset across 8 cohorts; designing HybridTBPredictor with CBAM dual attention across three backbones; integrating multi-method XAI; and deploying an OOD-protected clinical portal with automated PDF reporting."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০৫ ও ০৬ — ব্যাকগ্রাউন্ড স্টাডি ও গ্যাপ অ্যানালাইসিস (৮০ সে.)</span><span class="tag tag-blue">রিপন</span></div>
-        <div>আগের পেপারগুলো (Maheswari, Vanitha, Ayalew) শুধু বাইনারি বা ভারী ViT করেছে, ডুপ্লিকেট বাদ দেয়নি বা OOD/PDF দেয়নি—আমাদের সিস্টেম সবগুলো সমাধান করেছে।</div>
-        <div class="english-quote">"Recent 2024–2025 studies mostly address binary TB-only or Pneumonia-only detection, rely on heavy models, or omit explainability and deployment. Our framework resolves these gaps with unified 3-class screening, sequential CBAM rib-shadow suppression, MD5 deduplication of 16,016 duplicates, four XAI methods, OOD validation, and instant PDF reports."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০৭ — মেথডলজি পাইপলাইন (৬০ সে.)</span><span class="tag tag-blue">রিপন → রিফাত</span></div>
-        <div>৫ ধাপ: MD5 ক্লিনিং (৪৭,১০৯ → ২২,৩৫৬), ২২৪×২২৪ নরম্যালাইজেশন, ৩ ব্যাকবোন + CBAM (CAM → SAM), Weighted Cross-Entropy + AdamW, এবং XAI + PDF।</div>
-        <div class="english-quote">"Our five-stage pipeline audits 47,109 raw scans via 128-bit MD5 hashing to produce 22,356 unique CXRs split 85/5/10. Pre-trained ResNet-50, DenseNet-121, and EfficientNet-B0 extract features refined sequentially by CBAM Channel and Spatial Attention, trained with class-weighted cross-entropy and AdamW, and explained via four XAI methods. Now I invite Md. Moniruzzaman Rifat to present our results."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০৮ — ৬-মডেল পারফরম্যান্স বেঞ্চমার্ক (৫৫ সে.)</span><span class="tag tag-green">রিফাত</span></div>
-        <div>ResNet-50+CBAM চ্যাম্পিয়ন (<code>99.42%</code>, ১৩ ভুল, <code>0.9999</code> AUC) এবং EfficientNet-B0+CBAM এজ চ্যাম্পিয়ন (<code>98.79%</code>, <code>+0.49%</code> গেইন, মাত্র <code>18.5 MB</code>)।</div>
-        <div class="english-quote">"Thank you, Ripon. On 2,236 unseen hold-out test scans, our Champion ResNet-50 + CBAM achieved 99.42% accuracy, 99.38% sensitivity, 99.68% specificity, and 0.9999 ROC-AUC with only 13 errors. Meanwhile, EfficientNet-B0 + CBAM achieved the largest CBAM gain of +0.49%—reaching 98.79% and cutting errors by 28.9%—inside a lightweight 18.5 MB footprint."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ০৯ ও ১০ — XAI ইভালুয়েশন ও নভেলটি (৮৫ সে.)</span><span class="tag tag-green">রিফাত</span></div>
-        <div>হিটম্যাপ ম্যাট্রিক্সে CBAM পাঁজরের নয়েজ বাদ দিয়ে সরাসরি ফুসফুসের ক্ষতে ফোকাস করে + ৪টি মূল নভেলটি।</div>
-        <div class="english-quote">"Our comparative chart confirms over 98.3% accuracy across all six models, while the XAI matrix verifies that CBAM suppresses collarbone/rib noise and localizes lesions cleanly. Our four core novelties are CBAM bone-shadow suppression, our MD5-audited 22,356 multi-center cohort, live Hybrid-vs-Baseline comparison, and OOD Edge-SSIM validation with in-memory PDF certificates."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ১১ ও ১২ — ডেটাসেট প্রোভেন্যান্স ও কনফিউশন ম্যাট্রিক্স (৮০ সে.)</span><span class="tag tag-green">রিফাত</span></div>
-        <div>৮টি হাসপাতাল, ৪ মহাদেশ, ৮৫/৫/১০ স্প্লিট এবং চ্যাম্পিয়ন ResNet-50+CBAM-এ <strong>০টি TB↔Pneumonia মিক্স-আপ</strong>।</div>
-        <div class="english-quote">"Across 8 international institutions on 4 continents, we maintain exact 85/5/10 stratification. In our Champion ResNet-50 + CBAM confusion matrix, only 13 of 2,236 scans were misclassified—with zero Tuberculosis-to-Pneumonia cross-confusion—and the right panel shows our automated BST-timestamped clinical PDF report."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ১৩ — ওয়েব পোর্টাল ও লাইভ ডেমো (৩ মিনিট)</span><span class="tag tag-blue">রিপন (ডেমো)</span></div>
-        <div>লাইভ ব্রাউজারে সুইচ করে ডেমো ট্যাবের ৫ ধাপ দেখান (OOD রিজেকশন → আসল CXR → ResNet50+CBAM + Grad-CAM++ → PDF → 6-Model Performance Hub)।</div>
-        <div class="english-quote">"All six models, four XAI engines, OOD validation, and PDF reporting are live online. With the Board's permission, we will now demonstrate the live clinical portal."</div>
-      </div>
-
-      <div class="slide-card">
-        <div class="slide-meta"><span class="slide-title">স্লাইড ১৪–১৬ — কনক্লুশন, ফিউচার ওয়ার্ক ও ধন্যবাদ (৩৫ সে.)</span><span class="tag tag-green">রিফাত</span></div>
-        <div>মূল অর্জন রিক্যাপ (<code>99.42%</code>, <code>18.5 MB</code> এজ, <code>4 XAI</code>, <code>OOD</code>), ভবিষ্যতে DICOM + জার্নাল পেপার, এবং বোর্ডকে ধন্যবাদ।</div>
-        <div class="english-quote">"In conclusion, our framework achieves 99.42% accuracy with ResNet-50 + CBAM for hospitals and 98.79% in 18.5 MB with EfficientNet-B0 + CBAM for rural clinics. Future work includes native DICOM integration, statistical confidence analysis, and journal publication. Thank you—we welcome your questions."</div>
+      <div class="tip-box">
+        <strong>মনে রাখার শর্টকাট (৪ ধাপ):</strong> ① গবেষণা পড়া → ② ক্লিন ডেটা বানানো → ③ CNN+CBAM মডেল বানানো → ④ হিটম্যাপ ও PDF রিপোর্ট দেওয়া।
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 5: TOP 25 VIVA Q&A
-         ========================================================= -->
-    <section id="sec-viva" class="section">
-      <h1 class="section-heading">এক্সামিনারদের সম্ভাব্য ২৫টি ভাইভা প্রশ্ন ও উত্তর</h1>
-      <p class="section-sub">যেকোনো প্রশ্নে ক্লিক করলে উত্তর খুলবে—নিজেকে যাচাই করার জন্য কুইজ মোডে পড়ুন।</p>
-
-      <div class="viva-toolbar">
-        <input id="vivaSearch" class="search-input" type="search" placeholder="প্রশ্ন বা কীওয়ার্ড খুঁজুন (যেমন: CBAM, DenseNet, MD5, SMOTE, OOD, PDF)..." />
-        <button id="toggleAllQA" class="btn" type="button">সব উত্তর দেখুন</button>
+    <!-- ================================================================
+         SECTION 03: Background Study
+         ================================================================ -->
+    <section class="section" id="sec-background">
+      <div class="section-head">
+        <span class="sec-num">০৩</span>
+        <h2>ব্যাকগ্রাউন্ড স্টাডি <span class="sec-en">(Background Study — ৬টি মূল পেপার)</span></h2>
       </div>
 
-      <div class="filter-pills">
-        <button class="filter-btn active" data-filter="all">সব (২৫)</button>
-        <button class="filter-btn" data-filter="arch">আর্কিটেকচার ও CBAM (৯)</button>
-        <button class="filter-btn" data-filter="data">ডেটাসেট ও মেট্রিক্স (৬)</button>
-        <button class="filter-btn" data-filter="xai">XAI, OOD ও অ্যাপ (৬)</button>
-        <button class="filter-btn" data-filter="eng">ইঞ্জিনিয়ারিং ও ফিউচার (৪)</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>গবেষক ও সাল (Author &amp; Year)</th>
+              <th>পদ্ধতি (Method Used)</th>
+              <th>মূল ফলাফল (Main Result)</th>
+              <th>মূল ঘাটতি (Main Gap)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maheswari et al. [5] (2024)</strong></td>
+              <td>DNN + CAM + LIME</td>
+              <td>ভিজ্যুয়াল ম্যাপসহ TB দেখায়</td>
+              <td class="gap-text">শুধু TB; নিউমোনিয়া নেই</td>
+            </tr>
+            <tr>
+              <td><strong>Vanitha et al. [6] (2025)</strong></td>
+              <td>ViT + Grad-CAM</td>
+              <td>98.0% TB অ্যাকুরেসি</td>
+              <td class="gap-text">শুধু TB; মডেল অনেক ভারী</td>
+            </tr>
+            <tr>
+              <td><strong>Ayalew et al. [7] (2025)</strong></td>
+              <td>CNN + HOG + Q-SVM</td>
+              <td>98.14% TB অ্যাকুরেসি</td>
+              <td class="gap-text">শুধু একটি রোগই টেস্ট করা হয়েছে</td>
+            </tr>
+            <tr>
+              <td><strong>Colin &amp; Surantha [10] (2025)</strong></td>
+              <td>ResNet-50 + LRP + CAM</td>
+              <td>91.0% নিউমোনিয়া অ্যাকুরেসি</td>
+              <td class="gap-text">শুধু নিউমোনিয়া; PDF রিপোর্ট নেই</td>
+            </tr>
+            <tr>
+              <td><strong>Abdullah et al. [12] (2026)</strong></td>
+              <td>HybridCATNet + SHAP</td>
+              <td>বাইরের ডেটায় টেস্ট করা হয়েছে</td>
+              <td class="gap-text">TB নেই; ভুল ছবি ফিল্টার নেই</td>
+            </tr>
+            <tr>
+              <td><strong>Sikder et al. [13] (2026)</strong></td>
+              <td>XACT-TB (CNN + Swin)</td>
+              <td>ভালো TB স্ক্রিনিং রেজাল্ট</td>
+              <td class="gap-text">নিউমোনিয়া চেক করে না</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>১. তোমাদের ফ্রেমওয়ার্কটিকে "Hybrid" বলছো কেন?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">কারণ আমরা শুধু সাধারণ CNN রাখিনি—প্রি-ট্রেইনড CNN ব্যাকবোন (<code>ResNet-50</code>, <code>DenseNet-121</code>, <code>EfficientNet-B0</code>)-এর সাথে <strong>CBAM (Channel + Spatial Attention)</strong>, কাস্টম রেগুলারাইজড ক্লাসিফিকেশন হেড এবং <strong>৪টি Explainable AI মেথড</strong> একত্র করে একটি এন্ড-টু-এন্ড ক্লিনিক্যাল ফ্রেমওয়ার্ক বানিয়েছি।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>২. CBAM কীভাবে কাজ করে? আগে Channel এবং পরে Spatial Attention কেন?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><strong>Channel Attention (CAM)</strong> দেখে <em>"কী"</em> ফিচার জরুরি (GAP + GMP → Shared MLP <code>r=16</code> → Sigmoid)। এরপর <strong>Spatial Attention (SAM)</strong> দেখে <em>"কোথায়"</em> ক্ষত আছে (Channel Mean + Max → <code>7×7 Conv</code> → Sigmoid)। মূল CBAM পেপারে (Woo et al., ECCV 2018) প্রমাণিত যে আগে দরকারি চ্যানেল বাছাই করে তারপর স্প্যাশিয়াল মাস্ক বানালে সবচেয়ে নিখুঁত ফলাফল আসে।</div>
-      </div>
-
-      <div class="qa-item trap open" data-cat="arch">
-        <button class="qa-q" type="button"><span>৩. <span class="tag tag-red">গুরুত্বপূর্ণ ট্র্যাপ প্রশ্ন</span> DenseNet-121 Baseline (99.24%) কেন DenseNet-121 + CBAM (98.57%)-এর চেয়ে বেশি পেল?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">DenseNet-121 প্রতিটি লেয়ারে আগের সব ফিচার কনক্যাটেনেট করে, তাই এর ফিচার আগে থেকেই খুব ঘন। শেষে Sigmoid (<code>0–1</code>) গেট বসালে কিছুটা ওভার-রেগুলারাইজেশন হয় (<code>-0.67%</code> ট্রেড-অফ), তবে XAI হিটম্যাপের ফোকাস শার্প হয়। বিপরীতে <strong>ResNet-50</strong>-এ CBAM ভুল কমিয়েছে <strong>২৩.৫% (১৭ → ১৩, 99.42%)</strong> এবং <strong>EfficientNet-B0</strong>-এ ভুল কমিয়েছে <strong>২৮.৯% (৩৮ → ২৭, +0.49%)</strong>। এটিই প্রমাণ করে সব ব্যাকবোনে অ্যাটেনশন সমানভাবে কাজ করে না—তাই ৬-মডেল অ্যাবলেশন স্টাডি জরুরি ছিল।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>৪. Vision Transformer (ViT) না নিয়ে ResNet-50, DenseNet-121, EfficientNet-B0 কেন নিলে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">ViT মডেলগুলো অনেক ভারী (৩০০+ MB) ও CPU-তে স্লো, যা গ্রামীণ ক্লিনিকের সাধারণ কম্পিউটারে চালানো কঠিন। আমাদের ৩টি CNN সব টিয়ার কভার করে: <strong>EfficientNet-B0 (18.5 MB)</strong> গ্রামীণ/এজ ডিভাইসের জন্য, <strong>DenseNet-121 (30 MB)</strong> মাঝারি ওয়ার্কস্টেশনের জন্য, আর <strong>ResNet-50 (98.6 MB)</strong> বড় হাসপাতালের সর্বোচ্চ নির্ভুলতার (<code>99.42%</code>) জন্য।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>৫. SGD বা সাধারণ Adam-এর বদলে AdamW ও ReduceLROnPlateau কেন ব্যবহার করলে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><code>AdamW</code> weight decay (<code>1e-4</code>)-কে গ্র্যাডিয়েন্ট আপডেট থেকে আলাদা রাখে, ফলে ওভারফিটিং কমে। আর <code>ReduceLROnPlateau (factor=0.5, patience=2)</code> ভ্যালিডেশন লস আটকে গেলে নিজেই লার্নিং রেট অর্ধেক করে দেয়—যেমন ResNet-50+CBAM-এ Epoch 7-এর স্পাইক কাটিয়ে Epoch 12-এ সর্বনিম্ন লস (<code>0.0334</code>) অর্জনে সাহায্য করেছে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>৬. EfficientNet-B0 Baseline ১০ এপকে থেমে গেল কেন, যেখানে অন্যগুলো ১৫ এপক চলেছে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><strong>Early Stopping (<code>patience = 4</code>)</strong> থাকার কারণে। EfficientNet-B0 Baseline এপক ৬-এ সর্বনিম্ন Val Loss (<code>0.0442</code>) পাওয়ার পর এপক ৭–১০ পর্যন্ত আর উন্নতি না করায় ১০ এপকে অটো-স্টপ হয়েছে। অথচ CBAM যোগ করায় <strong>EfficientNet-B0 + CBAM</strong> ১২ এপক পর্যন্ত শিখে <code>98.79%</code> (+0.49%) অর্জন করেছে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>৭. Classification Head-এ BatchNorm1d, Dropout(0.4) এবং DataLoader-এ drop_last=True কেন?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><code>BatchNorm1d(256)</code> অ্যাক্টিভেশন স্থিতিশীল করে ও দ্রুত কনভার্জ করায়, <code>Dropout(0.4)</code> ওভারফিটিং ঠেকায়। আর শেষ ব্যাচে যদি মাত্র ১টি ছবি পড়ে, তবে <code>BatchNorm1d</code> ভ্যারিয়েন্স বের করতে না পেরে ক্র্যাশ করে—সেটি ঠেকাতেই <code>drop_last=True</code>।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>৮. ছবির সাইজ 224×224 এবং ImageNet Mean/Std নরম্যালাইজেশন কেন করলে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">তিনটি প্রি-ট্রেইনড ব্যাকবোনই ImageNet-এ <code>224×224</code> সাইজ ও <code>mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225]</code> দিয়ে ট্রেইন করা। একই প্রিপ্রসেসিং রাখলে ট্রান্সফার লার্নিংয়ের এজ ও টেক্সচার ফিল্টারগুলো নিখুঁত কাজ করে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="arch">
-        <button class="qa-q" type="button"><span>৯. CBAM যোগ করায় কতটুকু অতিরিক্ত প্যারামিটার বেড়েছে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">খুবই সামান্য (~২–৪.৬%): ResNet-50-এ মাত্র <code>+0.53M</code> (24.03M → 24.56M), DenseNet-121-এ <code>+0.13M</code> (7.22M → 7.35M), এবং EfficientNet-B0-এ <code>+0.20M</code> (4.34M → 4.54M)।</div>
-      </div>
-
-      <div class="qa-item" data-cat="data">
-        <button class="qa-q" type="button"><span>১০. Train ও Test সেটে কোনো Data Leakage নেই—কীভাবে নিশ্চিত হলে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">৪৭,১০৯টি ছবি থেকে ৫,২৩৫টি আনলেবেল্ড/COVID-19 বাদ দেওয়ার পর প্রতিটি ছবির বাইনারিতে <strong>128-bit MD5 ক্রিপ্টোগ্রাফিক হ্যাশিং</strong> চালিয়ে <strong>১৬,০১৬টি হুবহু ডুপ্লিকেট ছবি</strong> ডিলিট করেছি (০ লেবেল কনফ্লিক্ট)। একদম শেষে ইউনিক ২২,৩৫৬টি ছবিতে ৮৫/৫/১০ স্প্লিট করায় গাণিতিকভাবে <code>H(Train) ∩ H(Val) ∩ H(Test) = ∅</code>।</div>
-      </div>
-
-      <div class="qa-item" data-cat="data">
-        <button class="qa-q" type="button"><span>১১. ৫৭৬টি COVID-19 ছবি Pneumonia ক্লাস থেকে বাদ দিলে কেন?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">COVID-19-এর রেডিওগ্রাফিক প্যাটার্ন (পেরিফেরাল গ্রাউন্ড-গ্লাস অপাসিটি) সাধারণ ব্যাকটেরিয়াল/ভাইরাল নিউমোনিয়া থেকে আলাদা। এটি রাখলে নিউমোনিয়া ক্লাস কনফাউন্ডেড হতো, তাই ক্লিনিক্যাল স্পেসিফিসিটি ধরে রাখতে বাদ দেওয়া হয়েছে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="data">
-        <button class="qa-q" type="button"><span>১২. ক্লাস সংখ্যা সমান নয় (৯,২৮৫ বনাম ৫,৫৯০)—SMOTE বা GAN ব্যবহার করলে না কেন?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">অনুপাত মাত্র <code>1.66 : 1</code> (মৃদু স্বাভাবিক প্রিভ্যালেন্স, তীব্র ইমব্যালেন্স হলো &gt;10:1)। মেডিকেল এক্স-রেতে SMOTE/GAN দিয়ে নকল ছবি বানালে অবাস্তব আর্টিফ্যাক্ট আসে, আর আন্ডারস্যাম্পলিং করলে আসল ল্যাব-ভেরিফায়েড ছবি নষ্ট হতো। তাই আমরা <strong>Class-Weighted Cross-Entropy Loss</strong> (<code>Pneumonia ওয়েট 1.3329 = 1.66×</code>) এবং <strong>Macro-averaged</strong> মেট্রিক্স ব্যবহার করেছি।</div>
-      </div>
-
-      <div class="qa-item" data-cat="data">
-        <button class="qa-q" type="button"><span>১৩. অ্যাক্যুরেসি 99.42%—এটা কি ওভারফিটিং নয়?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">না, কারণ: (১) MD5 দিয়ে ১৬,০১৬ ডুপ্লিকেট আগেই বাদ দেওয়া, (২) ৪০% Dropout, Early Stopping ও অগমেন্টেশনে Val Loss (<code>0.0334</code>) মসৃণভাবে কমেছে, (৩) আন্তর্জাতিক পেপারেও (Rahman et al., IEEE Access) ৯৮–৯৯.৪% আসে। তবে লিমিটেশনে আমরা স্বীকার করেছি নতুন অদেখা হাসপাতালে (Domain Shift) এটি ৯০–৯৫% হতে পারে—আর তাই ৪টি XAI দিয়ে ডাক্তারকে ভিজ্যুয়াল ভেরিফিকেশন দিয়েছি।</div>
-      </div>
-
-      <div class="qa-item" data-cat="data">
-        <button class="qa-q" type="button"><span>১৪. TB স্ক্রিনিংয়ে Accuracy-এর চেয়ে Sensitivity (Recall) কেন বেশি গুরুত্বপূর্ণ?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">একজন আসল TB রোগীকে ভুল করে Normal বললে (False Negative) তার চিকিৎসা হবে না এবং তার থেকে সমাজে রোগ ছড়াবে। আমাদের ResNet-50+CBAM-এ <strong>Macro Sensitivity 99.38%</strong> এবং <strong>TB↔Pneumonia ক্রস-ভুল ০টি</strong>।</div>
-      </div>
-
-      <div class="qa-item" data-cat="data">
-        <button class="qa-q" type="button"><span>১৫. ৩ ক্লাসের জন্য ROC-AUC (0.9999) কীভাবে হিসাব করেছ?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><strong>Macro One-vs-Rest (OvR) ROC-AUC</strong> পদ্ধতিতে—প্রতিটি ক্লাসকে বাকি দুই ক্লাসের বিপরীতে আলাদা ROC-AUC বের করে তিনটির সমান গড় নেওয়া হয়েছে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="xai">
-        <button class="qa-q" type="button"><span>১৬. ৪টি XAI মেথডের মধ্যে পার্থক্য কী? শুধু Grad-CAM রাখলেই তো হতো!</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><strong>Grad-CAM:</strong> বড় ফোকাল লোব দেখায়; <strong>Grad-CAM++:</strong> হায়ার-অর্ডার ওয়েটে ছড়ানো মাল্টি-ফোকাল ক্ষত ভালো ধরে; <strong>Guided Backpropagation:</strong> পজিটিভ গ্র্যাডিয়েন্টে সূক্ষ্ম বর্ডার ও টেক্সচার দেখায়; <strong>Saliency Map:</strong> পিক্সেল-লেভেল থার্মাল (<code>COLORMAP_HOT</code>) সেন্সিটিভিটি দেখায়।</div>
-      </div>
-
-      <div class="qa-item trap" data-cat="xai">
-        <button class="qa-q" type="button"><span>১৭. <span class="tag tag-red">সতর্ক প্রশ্ন</span> স্লাইডে Score-CAM লেখা আছে, কিন্তু লাইভ অ্যাপে নেই কেন?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">Score-CAM gradient-free হওয়ায় একটি ছবিতেই শত শত forward pass লাগে, যা CPU সার্ভারে অনেক স্লো। তাই অফলাইন কোয়ান্টিটেটিভ বেঞ্চমার্কে Score-CAM করেছি, আর লাইভ ক্লিনিক্যাল পোর্টালে ১ সেকেন্ডের কম সময়ে রেজাল্ট দিতে ৪টি ফাস্ট XAI মেথড দিয়েছি।</div>
-      </div>
-
-      <div class="qa-item" data-cat="xai">
-        <button class="qa-q" type="button"><span>১৮. কেউ যদি এক্স-রের বদলে গাড়ি বা নিজের ছবি আপলোড করে, সিস্টেম কী করবে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">মডেল চলার আগেই <code>validate_chest_xray()</code> ৩টি গেট চেক করে: (১) Grayscale <code>std ≥ 15</code>, (২) অ্যাভারেজ CXR টেমপ্লেটের সাথে <strong>Sobel Edge SSIM ≥ 0.14</strong>, এবং (৩) Row/Col অ্যানাটমিক্যাল প্রোফাইল কোরিলেশন <code>r ≥ -0.15</code>। না মিললেই লাল অ্যালার্ট দিয়ে ছবি রিজেক্ট করে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="xai">
-        <button class="qa-q" type="button"><span>১৯. Brightness/Contrast/Sharpness স্লাইডার ঘুরালে কি মডেলের প্রেডিকশন বদলে যায়?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">না, এটি <strong>Non-Destructive Preview</strong>। স্লাইডার শুধু ডাক্তারের দেখার সুবিধার জন্য <code>display_image</code> বদলায়; মডেল ও PDF রিপোর্টে সবসময় অপরিবর্তিত আসল র' ছবি (<code>image</code>) যায়।</div>
-      </div>
-
-      <div class="qa-item" data-cat="xai">
-        <button class="qa-q" type="button"><span>২০. রোগীর ডেটা ও PDF কি সার্ভারে সেভ হয়? প্রাইভেসি কীভাবে নিশ্চিত করলে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">কোনো ছবি বা PDF সার্ভারে সেভ হয় না। আমাদের কাস্টম <code>InMemoryImage</code> ক্লাস পুরো PDF-টি RAM-এ (<code>io.BytesIO</code>) তৈরি করে সরাসরি ব্রাউজারে ডাউনলোড দেয়—ডিস্কে কোনো ফাইল জমা থাকে না।</div>
-      </div>
-
-      <div class="qa-item" data-cat="xai">
-        <button class="qa-q" type="button"><span>২১. তোমাদের কোডের মান যাচাইয়ের জন্য অটোমেটেড টেস্ট আছে কি?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">জি স্যার, <code>tests/test_framework.py</code>-এ ১২টি অটোমেটেড <code>unittest</code> আছে যা CBAM শেপ, সব ৬ মডেল, ৪টি XAI মেথড, <code>%PDF</code> আউটপুট, মেটাডেটা ও চেকপয়েন্ট অটো-যাচাই করে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="eng">
-        <button class="qa-q" type="button"><span>২২. লোকাল GPU পিসি না কিনে ক্লাউড (Colab) কেন নিলে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">চ্যাপ্টার ৫-এর ফিন্যান্সিয়াল অ্যানালাইসিসে ক্লাউড GPU খরচ <strong>৩৩,৭৯০ টাকা</strong> বনাম লোকাল ওয়ার্কস্টেশন <strong>১,০৩,২১৫ টাকা</strong>—অর্থাৎ প্রায় ৩ গুণ সাশ্রয়ী এবং একাধিক মডেল প্যারালালি ট্রেইন করা গেছে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="eng">
-        <button class="qa-q" type="button"><span>২৩. Complex Engineering Problem (EP1–EP4) ও PO কীভাবে পূরণ হয়েছে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">পরস্পরবিরোধী চাহিদা (<strong>EP2</strong>: সর্বোচ্চ Sensitivity বনাম Specificity ও কম মেমোরি), গভীর AI/XAI জ্ঞান (<strong>EP1/K4</strong>), ৬-মডেল অ্যাবলেশন (<strong>EP3</strong>), গ্রামীণ স্বাস্থ্যসেবায় সামাজিক প্রভাব (<strong>EA4/PO6</strong>), এবং সাশ্রয়ী বাজেট ব্যবস্থাপনা (<strong>PO11</strong>)।</div>
-      </div>
-
-      <div class="qa-item" data-cat="eng">
-        <button class="qa-q" type="button"><span>২৪. এটি কি আজই ডাক্তারের বদলে হাসপাতালে ব্যবহার করা যাবে?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a"><strong>না স্যার</strong>—UI, PDF ও রিপোর্টে স্পষ্ট Medical Disclaimer আছে। এটি ডাক্তারের বিকল্প নয়, বরং <strong>Clinical Decision Support / Triage Assistant</strong>; চূড়ান্ত ডায়াগনসিস অবশ্যই রেডিওলজিস্ট ও ল্যাব টেস্টের (AFB / GeneXpert) মাধ্যমে হতে হবে।</div>
-      </div>
-
-      <div class="qa-item" data-cat="eng">
-        <button class="qa-q" type="button"><span>২৫. প্রি-ডিফেন্সের পর ফাইনাল ডিফেন্স ও জার্নালের জন্য পরবর্তী কাজ কী?</span><span class="qa-chevron">▼</span></button>
-        <div class="qa-a">(১) ১৬-বিট <strong>DICOM (.dcm)</strong> ও <strong>FastAPI + HL7 FHIR</strong> সাপোর্ট, (২) জার্নালের জন্য <strong>95% Bootstrap CI</strong>, <strong>McNemar's Test</strong>, <strong>Per-Hospital Subgroup</strong> ও <strong>Deletion/Insertion XAI AUC</strong>, এবং (৩) বাংলাদেশের স্থানীয় হাসপাতালের এক্স-রে নিয়ে এক্সটার্নাল ভ্যালিডেশন।</div>
+      <div class="tip-box">
+        <strong>স্যারকে বলার মূল কথা:</strong> ২০২৪–২০২৬ সালের সব সেরা পেপার হয় <strong>শুধু TB</strong> নতুবা <strong>শুধু নিউমোনিয়া</strong> নিয়ে কাজ করেছে। কারও কাছেই একসাথে ৩-ক্লাস (Normal/TB/Pneumonia) + ভুল ছবি ফিল্টার + PDF রিপোর্ট ছিল না।
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 6: 3-MINUTE LIVE DEMO PLAYBOOK
-         ========================================================= -->
-    <section id="sec-demo" class="section">
-      <h1 class="section-heading">৩ মিনিটের লাইভ ডেমো গাইড ও ব্যাকআপ প্ল্যান</h1>
-      <p class="section-sub">ডিফেন্সের ১৫ মিনিট আগে ডেস্কটপে ৩টি ছবি (১টি নন-এক্সরে + ২টি আসল CXR) রেডি রাখুন।</p>
-
-      <div class="card callout-green">
-        <h2>লাইভ পোর্টাল আগেই ওপেন করে রাখুন</h2>
-        <p style="margin:0 0 0.7rem;">আপনার পালার ৫–১০ মিনিট আগেই ব্রাউজারে লাইভ অ্যাপ খুলে রাখুন যাতে Streamlit Cloud স্লিপ মোড থেকে জেগে থাকে:</p>
-        <a href="https://tuberculosis-pneumonia-detection-xai.streamlit.app" target="_blank" rel="noopener" class="btn btn-primary">https://tuberculosis-pneumonia-detection-xai.streamlit.app</a>
+    <!-- ================================================================
+         SECTION 04: Gap Analysis
+         ================================================================ -->
+    <section class="section" id="sec-gap">
+      <div class="section-head">
+        <span class="sec-num">০৪</span>
+        <h2>গ্যাপ অ্যানালাইসিস <span class="sec-en">(Gap Analysis — সমস্যা বনাম আমাদের সমাধান)</span></h2>
       </div>
 
-      <div class="demo-step">
-        <div class="step-num">1</div>
-        <div><strong>ওভারভিউ (১৫ সে.):</strong> ড্যাশবোর্ডের ওপরের <code>99.42%</code>, <code>6 Models</code>, <code>22,356 Scans</code> কার্ড এবং DIU সাইডবার দেখান।</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>সমস্যা / গ্যাপ (Problem)</th>
+              <th>আগের গবেষণার দুর্বলতা (Weakness)</th>
+              <th>আমাদের সিস্টেমের সমাধান (How We Solve It)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>শুধু একটি রোগ (Only One Disease)</strong></td>
+              <td>বেশিরভাগ কাজ শুধু TB অথবা শুধু Pneumonia চেক করে [5–13]।</td>
+              <td class="solve-cell">একই সিস্টেমে একসাথে <strong>Normal, TB ও Pneumonia</strong> শনাক্ত করে।</td>
+            </tr>
+            <tr>
+              <td><strong>হাড়ের ছায়া (Bone Shadows)</strong></td>
+              <td>পাঁজরের হাড়ের ছায়া সাধারণ CNN মডেলকে বিভ্রান্ত করে।</td>
+              <td class="solve-cell"><strong>CBAM অ্যাটেনশন</strong> হাড়ের ছায়া বাদ দিয়ে ফুসফুসের রোগে ফোকাস করে [19]।</td>
+            </tr>
+            <tr>
+              <td><strong>ডুপ্লিকেট ও বায়াস (Duplicate &amp; Bias)</strong></td>
+              <td>একই ছবি বারবার থাকায় ভুয়া হাই স্কোর (data leakage) আসে [20]।</td>
+              <td class="solve-cell">৮টি হাসপাতালের ডেটা থেকে <strong>১৬,০১৬টি ডুপ্লিকেট</strong> ছবি বাদ দেওয়া হয়েছে।</td>
+            </tr>
+            <tr>
+              <td><strong>স্পষ্ট প্রমাণ নেই (No Clear Proof)</strong></td>
+              <td>ব্ল্যাক-বক্স রেজাল্ট অথবা মাত্র ১টি দুর্বল হিটম্যাপ দেয়।</td>
+              <td class="solve-cell">একাধিক পরিষ্কার হিটম্যাপ দেখায় (অফলাইনে Grad-CAM, ++, Score-CAM; লাইভ অ্যাপে ৪টি ফাস্ট XAI)।</td>
+            </tr>
+            <tr>
+              <td><strong>ফিল্টার বা রিপোর্ট নেই (No Filter/Report)</strong></td>
+              <td>নন-এক্স-রে ছবিও নিয়ে নেয় এবং প্রিন্টযোগ্য রিপোর্ট দেয় না।</td>
+              <td class="solve-cell">ভুল/নন-এক্স-রে ছবি <strong>ব্লক করে</strong> এবং তাৎক্ষণিক <strong>PDF রিপোর্ট</strong> বানায়।</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="demo-step">
-        <div class="step-num">2</div>
-        <div><strong>OOD সেফটি প্রমাণ করুন (২৫ সে.):</strong> Step 01-এ সাধারণ একটি ছবি (গাড়ি/লোগো/স্ক্রিনশট) আপলোড করুন → লাল <code>Image Validation Failed</code> কার্ড দেখাবে। বলুন: <em>"আমাদের Sobel Edge SSIM ভ্যালিডেটর মডেল চালানোর আগেই নন-এক্সরে আটকে দেয়।"</em></div>
-      </div>
-
-      <div class="demo-step">
-        <div class="step-num">3</div>
-        <div><strong>আসল CXR + স্লাইডার প্রিভিউ (২৫ সে.):</strong> আসল TB বা Pneumonia এক্স-রে আপলোড করুন → সবুজ <code>Valid Chest X-Ray scan detected!</code> কার্ড দেখান → <code>CXR Image Enhancement Settings</code> খুলে হালকা Contrast বাড়িয়ে Reset চাপুন।</div>
-      </div>
-
-      <div class="demo-step">
-        <div class="step-num">4</div>
-        <div><strong>চ্যাম্পিয়ন মডেল + XAI + PDF ডাউনলোড (৫৫ সে.):</strong> Step 02-এ ডেমো নাম/বয়স দিন → Step 03-এ <code>ResNet50 (Hybrid)</code> ও <code>Grad-CAM++</code> বেছে <strong>Run Diagnostic Analysis</strong> চাপুন। দেখান: Grad-CAM++ হিটম্যাপ, ৩-ক্লাস প্রোবাবিলিটি বার, <strong>Live Hybrid vs Baseline (Δ%)</strong> তুলনা এবং ডাউনলোড করা <strong>PDF রিপোর্ট</strong>।</div>
-      </div>
-
-      <div class="demo-step">
-        <div class="step-num">5</div>
-        <div><strong>৬-মডেল Performance Hub (৩৫ সে.):</strong> <code>Model Performance Hub</code> ট্যাবে গিয়ে Row 1 (৩ Hybrid) + Row 2 (৩ Baseline) কার্ড, চার্ট ও অ্যাবলেশন টেবিল দেখিয়ে শেষ করুন।</div>
-      </div>
-
-      <div class="card">
-        <h2>হলে ইন্টারনেট স্লো হলে অফলাইন ব্যাকআপ (Localhost)</h2>
-        <p style="margin:0 0 0.4rem;color:var(--text-muted);font-size:0.9rem;">দ্বিতীয় ট্যাবে <code>http://localhost:8501</code> চালু রাখুন:</p>
-        <div id="localCmd" class="copy-box mono">cd "E:\Git All Repo\hybrid-tuberculosis-pneumonia-detection-xai"<br/>streamlit run app/app.py</div>
-        <button class="copy-btn" type="button" data-copy-target="localCmd">কমান্ড কপি করুন</button>
+      <div class="tip-box">
+        <strong>মনে রাখার কৌশল:</strong> ৫টি শব্দ মনে রাখলেই পুরো টেবিল বলা যাবে—① ৩-ক্লাস (একসাথে TB+Pneumonia), ② CBAM (হাড়ের ছায়া বাদ), ③ ১৬,০১৬ ডুপ্লিকেট ক্লিন, ④ মাল্টি-হিটম্যাপ XAI, ⑤ OOD ফিল্টার + PDF রিপোর্ট।
       </div>
     </section>
+
+    <!-- ================================================================
+         SECTION 05: System Architecture Diagram & Step-by-Step Explanation
+         ================================================================ -->
+    <section class="section" id="sec-architecture">
+      <div class="section-head">
+        <span class="sec-num">০৫</span>
+        <h2>সিস্টেম আর্কিটেকচার ও কাজের ধাপ <span class="sec-en">(System Architecture)</span></h2>
+      </div>
+
+      <!-- Embedded Vector SVG Diagram -->
+      <div class="diagram-box">
+        <div class="diagram-head">
+          <span class="diagram-caption">এন্ড-টু-এন্ড পাইপলাইন ডায়াগ্রাম (ছবিতে ক্লিক করলে বড় করে দেখা যাবে)</span>
+          <div class="diagram-actions">
+            <button class="mini-btn" id="zoomDiagramBtn" type="button">বড় করে দেখুন</button>
+            <a class="mini-btn" href="system-architecture.svg" target="_blank" rel="noopener">আলাদা ট্যাবে খুলুন</a>
+          </div>
+        </div>
+        <div class="diagram-scroll">
+          <img
+            src="system-architecture.svg"
+            alt="HybridTBPredictor System Architecture Flowchart"
+            class="diagram-img"
+            id="archDiagramImg"
+          />
+        </div>
+      </div>
+
+      <!-- Step-by-Step Bangla Explanation of the Exact Flowchart -->
+      <div class="steps-list">
+
+        <div class="step-item">
+          <div class="step-badge">১</div>
+          <div class="step-body">
+            <h3>ইনপুট এক্স-রে ছবি <span class="step-en">Raw Input Image (Chest X-Ray)</span></h3>
+            <p>ডাক্তার বা ইউজার সিস্টেমে রোগীর বুকের এক্স-রে ছবি (PNG/JPG) আপলোড করেন। এখান থেকেই পাইপলাইন শুরু হয়।</p>
+          </div>
+        </div>
+
+        <div class="step-item gate">
+          <div class="step-badge">২</div>
+          <div class="step-body">
+            <h3>স্মার্ট ভ্যালিডেশন গেটকিপার <span class="step-en">OOD Input Validation Engine</span></h3>
+            <p>মডেলে পাঠানোর আগেই সিস্টেম যাচাই করে ছবিটি আসলেই বুকের এক্স-রে কি না (Out-of-Distribution চেক)। এখানে ২টি রাস্তা:</p>
+            <div class="branch-grid">
+              <div class="branch-box reject">
+                <strong>ভুল ছবি হলে (Non-CXR / Invalid Image)</strong>
+                সেলফি, রঙিন ছবি বা ঝাপসা ছবি হলে <code>Reject Input &amp; Alert User</code> করে ওখানেই থামিয়ে দেয় এবং সতর্কবার্তা দেখায়।
+              </div>
+              <div class="branch-box pass">
+                <strong>সঠিক এক্স-রে হলে (Valid CXR Scan)</strong>
+                ছবিটি বৈধ বুকের এক্স-রে হিসেবে নিশ্চিত হলে পরের প্রি-প্রসেসিং ধাপে পাঠিয়ে দেয়।
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">৩</div>
+          <div class="step-body">
+            <h3>প্রি-প্রসেসিং ও নরমালাইজেশন <span class="step-en">Preprocessing &amp; Normalization (224&times;224&times;3)</span></h3>
+            <p>ছবিটিকে স্ট্যান্ডার্ড <code>224&times;224</code> সাইজে রিসাইজ করে ৩-চ্যানেল (RGB) ফরম্যাটে নেওয়া হয় এবং ImageNet mean/std দিয়ে নরমালাইজ করা হয়, যাতে সব মডেলের ইনপুট একরকম থাকে।</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">৪</div>
+          <div class="step-body">
+            <h3>ফিচার এক্সট্রাকশন ব্যাকবোন <span class="step-en">DenseNet-121 / ResNet-50 / EfficientNet-B0</span></h3>
+            <p>৩টি প্রি-ট্রেইনড CNN ব্যাকবোন (Transfer Learning) ছবিটি থেকে ফুসফুসের সূক্ষ্ম প্যাটার্ন, দাগ, ঘনত্ব ও টেক্সচার ফিচার বের করে আনে। ইউজার চাইলে যেকোনো ব্যাকবোন বেছে নিতে পারেন (সেরা মডেল: <strong>ResNet-50 + CBAM</strong>)।</p>
+          </div>
+        </div>
+
+        <div class="step-item highlight">
+          <div class="step-badge">৫</div>
+          <div class="step-body">
+            <h3>CBAM অ্যাটেনশন মডিউল <span class="step-en">Sequential Channel &amp; Spatial Attention</span></h3>
+            <p>এটিই আমাদের প্রজেক্টের মূল শক্তি। ফিচার ম্যাপের ওপর ২টি ধাপে কাজ করে—প্রথমে <strong>Channel Attention</strong> ঠিক করে <em>কোন ফিচারটি</em> জরুরি, তারপর <strong>Spatial Attention</strong> ঠিক করে ফুসফুসের <em>কোন জায়গাটি</em> জরুরি। ফলে পাঁজরের হাড়ের ছায়া বাদ পড়ে এবং রোগের অংশ হাইলাইট হয়।</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">৬</div>
+          <div class="step-body">
+            <h3>ক্লাসিফিকেশন হেড <span class="step-en">GAP &rarr; Linear 256 &rarr; Dropout 0.4 &rarr; Logits</span></h3>
+            <p>Global Average Pooling (GAP) দিয়ে ফিচারগুলোকে সংক্ষিপ্ত ভেক্টরে আনা হয়, এরপর <code>Linear 256</code> লেয়ার এবং ওভারফিটিং আটকাতে <code>Dropout 0.4</code> (৪০% নিউরন ড্রপ) পার হয়ে ৩টি ক্লাসের স্কোর (Logits) তৈরি হয়।</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">৭</div>
+          <div class="step-body">
+            <h3>মাল্টি-ক্লাস প্রেডিকশন <span class="step-en">Normal / Tuberculosis / Pneumonia</span></h3>
+            <p>Softmax ফাংশনের মাধ্যমে ছবিটি <strong>Normal</strong>, <strong>Tuberculosis (TB)</strong> নাকি <strong>Pneumonia</strong>—তার নির্ভুল শতাংশ (%) বের করা হয়। এখান থেকে রেজাল্ট একসাথে ২টি ক্লিনিক্যাল আউটপুটে চলে যায়:</p>
+            <div class="branch-grid">
+              <div class="branch-box pass">
+                <strong>বাম শাখা: Multi-Method XAI Engine</strong>
+                <code>Grad-CAM</code>, <code>Grad-CAM++</code>, <code>Guided Backprop</code> ও <code>Saliency</code> দিয়ে রঙিন হিটম্যাপ তৈরি করে দেখায় AI ফুসফুসের কোন জায়গা দেখে সিদ্ধান্ত নিয়েছে।
+              </div>
+              <div class="branch-box">
+                <strong>ডান শাখা: Automated Clinical PDF Generator</strong>
+                <code>ReportLab</code> ইন-মেমরি ইঞ্জিন দিয়ে মুহূর্তেই ক্লিনিক্যাল PDF রিপোর্ট বানায়—যেখানে প্রেডিকশন, হিটম্যাপ, টাইমস্ট্যাম্প ও ডাক্তারের স্বাক্ষরের জায়গা থাকে।
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3 Short Viva Questions Directly About This Diagram -->
+      <div class="mini-qa">
+        <div class="mini-qa-title">এই ডায়াগ্রাম থেকে ভাইভায় আসতে পারে এমন ৩টি প্রশ্ন</div>
+        <div class="mini-qa-list">
+          <div class="mini-qa-item">
+            <strong>১. OOD Validation Engine কী কাজ করে?</strong>
+            যদি কেউ ভুল করে বুকের এক্স-রে বাদে অন্য কোনো ছবি (যেমন মানুষের মুখ, রঙিন ছবি বা ব্লার ছবি) দেয়, তবে মডেল যেন ভুল প্রেডিকশন না করে—তাই শুরুতেই ফিল্টার করে Reject করে দেয়।
+          </div>
+          <div class="mini-qa-item">
+            <strong>২. CBAM কেন Sequential (আগে Channel, পরে Spatial)?</strong>
+            আগে Channel Attention ঠিক করে কোন প্যাটার্নগুলো গুরুত্বপূর্ণ (What), এরপর Spatial Attention ঠিক করে ফুসফুসের কোন লোকেশনে সেই রোগ আছে (Where)। এতে হাড়ের ছায়া কমে ও অ্যাকুরেসি বাড়ে।
+          </div>
+          <div class="mini-qa-item">
+            <strong>৩. Classification Head-এ Dropout 0.4 কেন রাখা হয়েছে?</strong>
+            ট্রেনিংয়ের সময় ৪০% নিউরন র‍্যান্ডমলি বন্ধ রাখলে মডেল ডেটা মুখস্থ (overfit) করতে পারে না—ফলে নতুন হাসপাতালের অদেখা এক্স-রে ছবিতেও ভালো রেজাল্ট দেয়।
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <span>HybridTBPredictor &middot; Pre-Defense Essential Study Notes</span>
+      <span>
+        <a href="https://tuberculosis-pneumonia-detection-xai.streamlit.app" target="_blank" rel="noopener">Live Demo App</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/Shariar-Ahamed/hybrid-tuberculosis-pneumonia-detection-xai" target="_blank" rel="noopener">GitHub Repo</a>
+      </span>
+    </footer>
 
   </main>
 
-  <!-- Clean Mobile Bottom Bar -->
-  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button class="m-nav-btn active" data-target="sec-overview">ওভারভিউ</button>
-    <button class="m-nav-btn" data-target="sec-fixes">ফিক্স</button>
-    <button class="m-nav-btn" data-target="sec-numbers">সংখ্যা</button>
-    <button class="m-nav-btn" data-target="sec-slides">স্লাইড</button>
-    <button class="m-nav-btn" data-target="sec-viva">ভাইভা</button>
-    <button class="m-nav-btn" data-target="sec-demo">ডেমো</button>
-  </nav>
+  <!-- Fullscreen Lightbox for Diagram -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Architecture Diagram Full View">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" type="button">বন্ধ করুন (Close)</button>
+      <img src="system-architecture.svg" alt="HybridTBPredictor System Architecture Full View" />
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
