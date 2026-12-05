@@ -34,8 +34,14 @@
       <div class="doc-kicker">FYDP Pre-Defense Study Guide &middot; HybridTBPredictor (DIU CSE)</div>
       <h1>টিবি ও নিউমোনিয়া ডিটেকশন সিস্টেম — সহজ ও সম্পূর্ণ গাইড</h1>
       <p class="doc-subtitle">
-        কেন এই কাজ, আগের ১০টি পেপার থেকে পার্থক্য, সম্পূর্ণ মেথডোলজি, ইমেজ প্রসেসিং, ৬টি মডেলের বিস্তারিত ব্যাখ্যা, XAI যেভাবে কাজ করে, এবং <code>docs/</code> ফোল্ডার ভিত্তিক সম্পূর্ণ ভাইভা প্রশ্নোত্তর।
+        কেন এই কাজ, আগের ১০টি পেপার থেকে পার্থক্য, সম্পূর্ণ মেথডোলজি, ইমেজ প্রসেসিং, ৬টি মডেলের বিস্তারিত ব্যাখ্যা, XAI যেভাবে কাজ করে, এবং বেসিক থেকে অ্যাডভান্সড ৬৪টি থিসিস ভাইভা প্রশ্নোত্তর।
       </p>
+      <div class="header-pills">
+        <span class="h-pill">২২,৩৫৬ ক্লিন এক্স-রে (৮ হাসপাতাল)</span>
+        <span class="h-pill teal">99.42% ResNet-50 + CBAM</span>
+        <span class="h-pill teal">০টি TB&harr;Pneumonia ভুল</span>
+        <span class="h-pill">৬৪টি বেসিক&ndash;অ্যাডভান্সড প্রশ্নোত্তর</span>
+      </div>
     </header>
 
     <!-- ================================================================
@@ -629,204 +635,513 @@
     </section>
 
     <!-- ================================================================
-         SECTION 06: COMPREHENSIVE DOCS/ VIVA QUESTION BANK
+         SECTION 06: MASTER 64-QUESTION BASIC-TO-ADVANCED THESIS VIVA BANK
          ================================================================ -->
     <section class="section" id="sec-viva">
       <div class="section-head">
         <span class="sec-num">০৬</span>
-        <h2>ডক্স (<code>docs/</code>) ভিত্তিক বিস্তারিত ভাইভা প্রশ্নোত্তর ব্যাংক <span class="sec-en">(২৪টি মূল প্রশ্ন)</span></h2>
+        <h2>সম্পূর্ণ থিসিস ভাইভা প্রশ্নোত্তর: বেসিক থেকে অ্যাডভান্সড <span class="sec-en">(৬৪টি জিরো-গ্যাপ প্রশ্ন)</span></h2>
       </div>
 
       <p class="lead-p">
-        আপনার <code>docs/</code> ফোল্ডারের সব ১৫+ ডকুমেন্ট (<code>ARCHITECTURE.md</code>, <code>DATASET_SUMMARY_TABLES.md</code>, <code>CLINICAL_DATASET_PROVENANCE.md</code>, <code>SYNTHETIC_DATA_SPEC.md</code>, <code>API_SPEC.md</code>, <code>TECH_STACK.md</code>, <code>PRD.md</code>, <code>MANUAL_TESTING_GUIDE.md</code>, <code>RULES.md</code>, <code>FUTURE_FEATURES.md</code>) থেকে সম্ভাব্য সব কঠিন ও টেকনিক্যাল প্রশ্ন নিচে সাজানো হয়েছে। প্রশ্নে ক্লিক করলেই উত্তর খুলবে।
+        পুরো প্রজেক্ট, সোর্স কোড (<code>hybrid_model.py</code>, <code>train.py</code>, <code>app.py</code>, <code>xai_methods.py</code>), <code>docs/</code> এবং থিসিস রিপোর্টের চ্যাপ্টার ১–৬ (স্ট্যান্ডার্ড, এথিক্স, বাজেট, CEP/EA) মিলিয়ে <strong>বেসিক &rarr; ইন্টারমিডিয়েট &rarr; অ্যাডভান্সড</strong> সব ধরনের <strong>৬৪টি প্রশ্নোত্তর</strong>। ক্যাটাগরি বা লেভেল ফিল্টার করে সহজে পড়তে পারবেন।
       </p>
 
-      <!-- Search + Category Filters -->
+      <!-- Search + Category + Level Filters + Expand/Collapse -->
       <div class="qa-controls">
-        <input type="search" id="qaSearch" class="qa-search" placeholder="প্রশ্ন বা টপিক খুঁজুন (যেমন: MD5, CBAM, OOD, DenseNet, PDF, AUC, API)..." />
+        <input type="search" id="qaSearch" class="qa-search" placeholder="যেকোনো টপিক খুঁজুন (যেমন: CNN, Softmax, Overfitting, MD5, CBAM, DenseNet, OOD, drop_last, IEEE, Budget, CEP)..." />
         <div class="qa-filters">
-          <button class="filter-btn active" data-cat="all" type="button">সব (২৪)</button>
-          <button class="filter-btn" data-cat="data" type="button">ডেটাসেট ও ক্লিনিং</button>
-          <button class="filter-btn" data-cat="model" type="button">মডেল ও ট্রেনিং</button>
-          <button class="filter-btn" data-cat="ood" type="button">ইমেজ ও OOD</button>
-          <button class="filter-btn" data-cat="xai" type="button">XAI ও সিস্টেম</button>
-          <button class="filter-btn" data-cat="eng" type="button">ইঞ্জিনিয়ারিং ও ফিউচার</button>
-          <span class="qa-count" id="qaCount">২৪টি প্রশ্ন দেখানো হচ্ছে</span>
+          <button class="filter-btn active" data-cat="all" type="button">সব (৬৪)</button>
+          <button class="filter-btn" data-cat="basic" type="button">বেসিক ফান্ডামেন্টালস (১২)</button>
+          <button class="filter-btn" data-cat="data" type="button">ডেটাসেট ও ক্লিনিং (৯)</button>
+          <button class="filter-btn" data-cat="ood" type="button">ইমেজ ও OOD (৭)</button>
+          <button class="filter-btn" data-cat="model" type="button">মডেল, CBAM ও গণিত (১৪)</button>
+          <button class="filter-btn" data-cat="xai" type="button">XAI, PDF ও ডিপ্লয় (১০)</button>
+          <button class="filter-btn" data-cat="thesis" type="button">থিসিস Ch.5 ও ইঞ্জি. (১২)</button>
+        </div>
+        <div class="qa-toolbar">
+          <div class="level-filters">
+            <button class="level-btn active" data-level="all" type="button">সব লেভেল</button>
+            <button class="level-btn" data-level="basic" type="button">বেসিক</button>
+            <button class="level-btn" data-level="mid" type="button">ইন্টারমিডিয়েট</button>
+            <button class="level-btn" data-level="adv" type="button">অ্যাডভান্সড</button>
+          </div>
+          <div class="qa-actions">
+            <button class="mini-btn" id="expandAllBtn" type="button">সব খুলুন</button>
+            <button class="mini-btn" id="collapseAllBtn" type="button">সব বন্ধ করুন</button>
+            <span class="qa-count" id="qaCount">৬৪টি প্রশ্ন দেখানো হচ্ছে</span>
+          </div>
         </div>
       </div>
 
       <div class="qa-list" id="qaList">
 
-        <!-- DATA & PROVENANCE (6) -->
-        <details class="qa-item" data-cat="data">
-          <summary><span class="qa-q-left"><span class="qa-cat">ডেটাসেট</span> ১. ২২,৩৫৬টি ছবি কোন কোন হাসপাতাল ও মহাদেশ থেকে এসেছে?</span><span class="qa-plus">+</span></summary>
+        <!-- ==================== 1. BASIC FUNDAMENTALS (12) ==================== -->
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ১. টিবি (TB) এবং নিউমোনিয়ার (Pneumonia) মধ্যে পার্থক্য কী? এক্স-রেতে দেখতে কেমন?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            ৪টি মহাদেশের (এশিয়া, উত্তর আমেরিকা, ইউরোপ ও আফ্রিকা) <strong>৮টি পিয়ার-রিভিউড ক্লিনিক্যাল কোহর্ট</strong> থেকে নেওয়া—যেমন Qatar Univ/DU/NIAID TB Portals (6,994 স্ক্যান), NIH Clinical Center, Shenzhen (China), Montgomery County (USA), Guangzhou Women &amp; Children's Medical Center, RSNA, এবং COVID-19 Radiography Database। প্রতিটি ছবিই আগে থেকেই de-identified ও IRB-অনুমোদিত ওপেন-অ্যাক্সেস ক্লিনিক্যাল ডেটা।
+            <strong>টিবি (Tuberculosis)</strong> হলো <em>Mycobacterium tuberculosis</em> ব্যাকটেরিয়ার দীর্ঘমেয়াদি সংক্রমণ—এক্স-রেতে সাধারণত ফুসফুসের উপরের অংশে (upper lobe / apex) গর্ত বা সাদা দাগ (cavitary lesion / patchy infiltrate) দেখা যায়। <strong>নিউমোনিয়া (Pneumonia)</strong> হলো ব্যাকটেরিয়া বা ভাইরাসের তীব্র সংক্রমণ—এক্স-রেতে ফুসফুসের নিচে বা মাঝখানে ঘন মেঘের মতো সাদা ছোপ (consolidation / diffuse opacity) দেখা যায়। দুটোর ওষুধ সম্পূর্ণ আলাদা, তাই ভুল শনাক্তকরণ জীবনঘাতী হতে পারে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="data">
-          <summary><span class="qa-q-left"><span class="qa-cat">ডেটাসেট</span> ২. গ্রাউন্ড ট্রুথ (Ground Truth) লেবেলগুলো কতটা নির্ভরযোগ্য?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ২. CNN কী? Convolution, Pooling ও ReLU কী কাজ করে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            র‍্যান্ডম ইন্টারনেট স্ক্র্যাপিং নয়—সক্রিয় TB রোগীরা <strong>Bactec MGIT লিকুইড কালচার</strong>, <strong>GeneXpert MTB/RIF</strong> মলিকুলার টেস্ট ও বোর্ড-সার্টিফায়েড রেডিওলজিস্টদের দ্বারা নিশ্চিতকৃত; আর নিউমোনিয়া ও নরমাল স্ক্যানগুলো একাধিক সিনিয়র রেডিওলজিস্টের ডাবল-ব্লাইন্ড রিভিউ দিয়ে যাচাইকৃত।
+            <strong>CNN (Convolutional Neural Network)</strong> হলো ছবি বিশ্লেষণের জন্য বিশেষায়িত ডিপ লার্নিং মডেল। (১) <strong>Convolution</strong> ছোট ফিল্টার (kernel) ঘুরিয়ে ছবির এজ, টেক্সচার ও ফুসফুসের দাগ বের করে (Feature Map); (২) <strong>ReLU</strong> (<code>max(0, x)</code>) নন-লিনিয়ারিটি যোগ করে ও নেগেটিভ মান বাদ দেয়; (৩) <strong>Pooling</strong> (MaxPool / AvgPool) ফিচার ম্যাপের সাইজ ছোট করে মূল তথ্য ধরে রাখে ও কম্পিউটেশন কমায়।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="data">
-          <summary><span class="qa-q-left"><span class="qa-cat">ডেটাসেট</span> ৩. ১৬,০১৬টি ডুপ্লিকেট বাদ না দিলে কী সমস্যা হতো?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৩. Logits, Softmax এবং Cross-Entropy Loss কী?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            একাধিক পাবলিক ডেটাসেটে একই ছবি বারবার থাকে। MD5 ডি-ডুপ্লিকেশন না করলে একই ছবি Train এবং Test দুই জায়গাতেই ঢুকে পড়ত (<strong>Data Leakage</strong>), ফলে মডেল আসল রোগ না শিখে ছবি মুখস্থ করে ভুয়া ৯৯%+ অ্যাকুরেসি দেখাত। ১৬,০১৬টি কপি বাদ দেওয়ায় আমাদের ৯৯.৪২% রেজাল্ট ১০০% বৈধ।
+            মডেলের শেষ <code>Linear(256, 3)</code> লেয়ার থেকে বের হওয়া ৩টি কাঁচা সংখ্যা হলো <strong>Logits</strong>। <strong>Softmax</strong> সেই ৩টি সংখ্যাকে <code>0%</code> থেকে <code>100%</code>-এর মধ্যে প্রবাবিলিটিতে রূপান্তর করে (যাদের যোগফল ১ বা ১০০%)। আর <strong>Cross-Entropy Loss</strong> মাপে মডেলের প্রেডিকশন আসল লেবেলের (Ground Truth) চেয়ে কতটা ভুল—ট্রেনিংয়ের সময় ব্যাকপ্রপাগেশন এই লস কমিয়ে ওয়েট আপডেট করে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="data">
-          <summary><span class="qa-q-left"><span class="qa-cat">ডেটাসেট</span> ৪. ডেটাসেট স্প্লিট 85/5/10 কেন? 70/15/15 নয় কেন?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৪. Epoch, Batch Size, Iteration এবং Learning Rate কাকে বলে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            মোট ছবি ২২,৩৫৬টি (অনেক বড় ডেটাসেট)। এখানে ৫% মানেই <strong>১,১১৮টি Validation স্ক্যান</strong> এবং ১০% মানে <strong>২,২৩৬টি Independent Test স্ক্যান</strong>—যা পরিসংখ্যানগতভাবে যথেষ্ট বড়, পাশাপাশি ৮৫% (১৯,০০২ ছবি) ট্রেনিংয়ে দেওয়ায় মডেল ৮টি হাসপাতালের বৈচিত্র্য আরও ভালোভাবে শিখতে পেরেছে।
+            <strong>Batch Size</strong> হলো একবারে মডেল যতগুলো ছবি দেখে ওয়েট আপডেট করে (আমাদের CLI ডিফল্ট <code>16</code>, নোটবুকে <code>16/32</code>)। পুরো ট্রেনিং ডেটাসেট (১৯,০০২ ছবি) একবার দেখা শেষ হলে তাকে ১টি <strong>Epoch</strong> বলে (আমাদের সর্বোচ্চ <code>15</code> ইপক)। প্রতিটি ব্যাচ প্রসেস করাকে ১টি <strong>Iteration</strong> বলে। আর <strong>Learning Rate</strong> (আমাদের শুরুতে <code>1e-4</code> বা <code>0.0001</code>) ঠিক করে প্রতিটি স্টেপে ওয়েট কতটুকু বদলাবে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="data">
-          <summary><span class="qa-q-left"><span class="qa-cat">ডেটাসেট</span> ৫. ক্লাস ইমব্যালান্স (Normal 41.5% vs Pneumonia 25.0%) কীভাবে সামাল দেওয়া হয়েছে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৫. Overfitting ও Underfitting কী? কীভাবে বুঝব মডেল Overfit করেছে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            ইমব্যালান্স অনুপাত তুলনামূলক মৃদু (<code>1.66 : 1</code>)। আমরা কোনো সিন্থেটিক ছবি (GAN/SMOTE) বানাইনি; বরং শুধু Train সেটের ওপর <strong>Inverse-Frequency Class Weights</strong> (<code>w_c = N_train / (3 &times; N_c)</code>) দিয়ে Weighted Cross-Entropy Loss ব্যবহার করেছি এবং <strong>Macro-Averaged</strong> মেট্রিক রিপোর্ট করেছি।
+            <strong>Overfitting</strong> মানে মডেল ট্রেনিং ডেটা মুখস্থ করে ফেলেছে—তাই Train Accuracy ৯৯% কিন্তু Validation/Test Accuracy অনেক কম (Val Loss বাড়তে থাকে)। <strong>Underfitting</strong> মানে মডেল ঠিকমতো শিখতেই পারেনি—Train ও Test দুটোতেই রেজাল্ট খারাপ। আমাদের ResNet-50 + CBAM-এ Validation Loss (<code>0.0334</code>) ও Test Accuracy (<code>99.42%</code>) মিলে যাওয়ায় কোনো Overfitting নেই।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="data">
-          <summary><span class="qa-q-left"><span class="qa-cat">ডেটাসেট</span> ৬. প্রজেক্টে ক্লাস ইনডেক্সিং কন্ট্র্যাক্ট কী? এটা ভুল হলে কী হয়?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৬. Confusion Matrix (TP, TN, FP, FN), Sensitivity, Specificity ও F1-Score কী?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            পুরো রিপোজিটরিতে (<code>train.py</code>, <code>predict.py</code>, <code>app/app.py</code>, <code>API_SPEC.md</code>) ক্যানোনিকাল ইনডেক্স স্থির রাখা হয়েছে: <strong><code>0 = NORMAL</code>, <code>1 = TUBERCULOSIS</code>, <code>2 = PNEUMONIA</code></strong>। কোনো ফাইলে 1 ও 2 উল্টে গেলে TB-কে Pneumonia দেখাবে—তাই ইউনিট টেস্ট ও কোড অডিটে এই ম্যাপিং কঠোরভাবে যাচাই করা হয়।
+            <strong>TP:</strong> আসল রোগীকে রোগী বলা; <strong>TN:</strong> সুস্থকে সুস্থ বলা; <strong>FP:</strong> সুস্থকে ভুল করে রোগী বলা; <strong>FN:</strong> আসল রোগীকে ভুল করে সুস্থ বলা (সবচেয়ে বিপজ্জনক!)।<br/>
+            &bull; <strong>Sensitivity (Recall)</strong> = <code>TP / (TP + FN)</code> — আসল রোগীর কত % ধরতে পেরেছে (আমাদের: <strong>99.38%</strong>)।<br/>
+            &bull; <strong>Specificity</strong> = <code>TN / (TN + FP)</code> — সুস্থ মানুষের কত % সঠিকভাবে সুস্থ বলেছে (আমাদের: <strong>99.68%</strong>)।<br/>
+            &bull; <strong>F1-Score</strong> = Precision ও Recall-এর Harmonic Mean।
           </div>
         </details>
 
-        <!-- MODEL & TRAINING (6) -->
-        <details class="qa-item" data-cat="model">
-          <summary><span class="qa-q-left"><span class="qa-cat">মডেল</span> ৭. ResNet-50 + CBAM-এর ১৩টি ভুলের ক্লিনিক্যাল নিরাপত্তা বিশ্লেষণ কী?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৭. মেডিকেল AI-তে শুধু Accuracy নয়, Sensitivity ও Specificity কেন জরুরি?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            ২,২৩৬টি টেস্ট ছবির মধ্যে মোট ভুল মাত্র <strong>১৩টি</strong> (99.42% Accuracy)। সবচেয়ে গুরুত্বপূর্ণ ক্লিনিক্যাল সাফল্য হলো: <strong>TB এবং Pneumonia-র মধ্যে ০টি ক্রস-কনফিউশন (0 TB&harr;Pneumonia errors)</strong>! অর্থাৎ কোনো TB রোগীকে ভুল করে Pneumonia বা Pneumonia রোগীকে ভুল করে TB বলা হয়নি—যাতে ভুল অ্যান্টিবায়োটিক চিকিৎসার ঝুঁকি শূন্য।
+            Sensitivity কম হলে (বেশি FN) একজন সংক্রামক TB রোগী "Normal" রিপোর্ট নিয়ে বাড়ি ফিরে যাবে এবং পরিবারের অন্যদের আক্রান্ত করবে। আবার Specificity কম হলে (বেশি FP) সুস্থ মানুষ অযথা ভারী টিবি/নিউমোনিয়ার ওষুধ ও মানসিক চাপে পড়বে। তাই ক্লিনিক্যাল স্ক্রিনিংয়ে দুটোই উচ্চ হওয়া বাধ্যতামূলক।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="model">
-          <summary><span class="qa-q-left"><span class="qa-cat">মডেল</span> ৮. ResNet-50 + CBAM কোন ইপকে সেরা হয়েছে এবং কী অপটিমাইজার ছিল?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৮. Transfer Learning ও Fine-Tuning কী? ImageNet-এর বিড়াল-কুকুর এক্স-রেতে কীভাবে কাজে লাগল?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            <strong>Epoch 12</strong>-এ সেরা ভ্যালিডেশন লস (<code>0.0334</code>) পাওয়া গেছে। ট্রেনিংয়ে <strong>AdamW</strong> অপটিমাইজার (weight decay সহ), <strong>ReduceLROnPlateau</strong> লার্নিং রেট শিডিউলার, সর্বোচ্চ <strong>১৫ ইপক</strong>, এবং <code>seed = 42</code> ব্যবহার করা হয়েছে।
+            আগে থেকে লক্ষ লক্ষ ছবিতে (ImageNet) ট্রেইন করা মডেলের জ্ঞান নতুন কাজে ব্যবহার করাকে <strong>Transfer Learning</strong> বলে। CNN-এর শুরুর লেয়ারগুলো বিড়াল-কুকুর নয়—বরং সাধারণ এজ, রেখা, বক্রতা ও টেক্সচার শেখে, যা এক্স-রে ছবিতেও একইভাবে কাজে লাগে। এরপর আমাদের ২২,৩৫৬ এক্স-রেতে শেষের লেয়ারগুলো <strong>Fine-Tune</strong> হয়ে ফুসফুসের রোগ চিনতে শেখে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="model">
-          <summary><span class="qa-q-left"><span class="qa-cat">মডেল</span> ৯. DenseNet-121-এ CBAM দিলে অ্যাকুরেসি ০.৬৭% কমেছে কেন?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ৯. Baseline Model বনাম Hybrid Model এবং Ablation Study কাকে বলে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            DenseNet-121-এ আগে থেকেই Dense Concatenation-এর মাধ্যমে প্রতিটি লেয়ার আগের সব ফিচার রি-ইউজ করে, ফলে ফিচার চ্যানেলগুলো ঘনভাবে সংযুক্ত থাকে। শেষে CBAM-এর Channel Attention কিছু চ্যানেলকে ০-এর দিকে চেপে দিলে দরকারি রি-ইউজড সিগন্যাল কিছুটা কমে যায়। এটি প্রমাণ করে অ্যাটেনশন মডিউলের কার্যকারিতা ব্যাকবোন আর্কিটেকচারের ওপর নির্ভরশীল (ResNet ও EfficientNet-এ লাভ হয়েছে, DenseNet-এ হয়নি)।
+            <strong>Baseline Model</strong> হলো সাধারণ CNN ব্যাকবোন (<code>use_cbam=False</code>)। <strong>Hybrid Model</strong> হলো সেই একই ব্যাকবোনের সাথে CBAM অ্যাটেনশন যোগ করা মডেল (<code>use_cbam=True</code>)। কোনো একটি অংশ (যেমন CBAM) যোগ বা বাদ দিয়ে পারফরম্যান্স কতটা বদলায় তা বিজ্ঞানসম্মতভাবে মাপাকে <strong>Ablation Study</strong> বলে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="model">
-          <summary><span class="qa-q-left"><span class="qa-cat">মডেল</span> ১০. EfficientNet-B0 + CBAM-কে কেন "Edge Champion" বলা হচ্ছে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ১০. Macro-Average মেট্রিক কেন ব্যবহার করা হয়েছে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            এর ফাইল সাইজ মাত্র <strong>18.5 MB</strong> (4.54M params)—ResNet-50 (98.6 MB)-এর চেয়ে ৫.৩ গুণ ছোট। তবুও CBAM যোগ করায় এর অ্যাকুরেসি 98.30% থেকে <strong>98.79%</strong>-এ উঠেছে (ভুল ৩৮ থেকে কমে ২৭, অর্থাৎ <strong>২৮.৯% এরর রিডাকশন</strong>)। কম-ক্ষমতার CPU, গ্রামীণ ক্লিনিক বা মোবাইল ডিভাইসে ডিপ্লয়ের জন্য এটি আদর্শ।
+            আমাদের ৩টি ক্লাসে ছবির সংখ্যা পুরোপুরি সমান নয় (Normal 41.5%, TB 33.5%, Pneumonia 25.0%)। <strong>Macro-Average</strong> প্রতিটি ক্লাসকে সমান গুরুত্ব (১/৩ করে) দিয়ে গড় হিসাব করে—ফলে ছোট ক্লাস (Pneumonia) খারাপ করলেও বড় ক্লাসের (Normal) জোরে স্কোর লুকিয়ে রাখা যায় না।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="model">
-          <summary><span class="qa-q-left"><span class="qa-cat">মডেল</span> ১১. Classification Head-এ BatchNorm1d এবং Dropout 0.4 কেন আছে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ১১. ROC Curve এবং ROC-AUC 0.9999-এর সহজ মানে কী?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            <code>Linear(C, 256)</code>-এর পর <strong>BatchNorm1d(256)</strong> অ্যাক্টিভেশন স্থিতিশীল করে ও দ্রুত কনভার্জ করতে সাহায্য করে; আর <strong>Dropout(0.4)</strong> ট্রেনিংয়ে ৪০% নিউরন বন্ধ রেখে কো-অ্যাডাপ্টেশন ও ওভারফিটিং আটকায়, যাতে মডেল অদেখা হাসপাতালের এক্স-রেতে ভালো জেনারালাইজ করে।
+            <strong>ROC Curve</strong> বিভিন্ন থ্রেশহোল্ডে True Positive Rate বনাম False Positive Rate দেখায়, আর এর নিচের ক্ষেত্রফল হলো <strong>AUC</strong> (সর্বোচ্চ ১.০)। <strong>AUC = 0.9999</strong> মানে র‍্যান্ডমলি একজন আক্রান্ত ও একজন সুস্থ রোগী নিলে ৯৯.৯৯% ক্ষেত্রেই আমাদের মডেল আক্রান্ত রোগীকে বেশি স্কোর দেবে। ৩ ক্লাসের জন্য <strong>One-vs-Rest (OvR)</strong> পদ্ধতিতে হিসাব করা হয়েছে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="model">
-          <summary><span class="qa-q-left"><span class="qa-cat">মডেল</span> ১২. CBAM-এ Reduction Ratio r = 16 এবং Spatial Kernel 7&times;7 কেন?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="basic" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ফান্ডামেন্টালস</span> ১২. Data Leakage কী এবং কেন এটি মেডিকেল AI-তে সবচেয়ে বড় ফাঁদ?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            এটি মূল Woo et al. (ECCV 2018) [19] CBAM পেপারের প্রমাণিত স্ট্যান্ডার্ড। <code>r = 16</code> চ্যানেল MLP-র প্যারামিটার ১৬ গুণ কমিয়ে ওভারহেড নগণ্য রাখে (ResNet-50-এ মাত্র +0.53M প্যারামিটার), আর <code>7&times;7</code> (padding=3) বড় রিসেপ্টিভ ফিল্ড দিয়ে পুরো ফুসফুসের প্রসঙ্গ বুঝে পাঁজর বনাম রোগ আলাদা করতে পারে।
+            যদি টেস্ট সেটের কোনো ছবি (বা একই ছবির কপি) ভুলবশত ট্রেনিং সেটেও থাকে, তবে তাকে <strong>Data Leakage</strong> বলে। এতে মডেল রোগ না শিখে ছবি মুখস্থ করে ভুয়া ৯৯% স্কোর দেখায়, কিন্তু বাস্তব হাসপাতালে ফেল করে। আমরা স্প্লিটের আগেই MD5 হ্যাশ দিয়ে ১৬,০১৬টি ডুপ্লিকেট বাদ দিয়ে Zero Data Leakage নিশ্চিত করেছি।
           </div>
         </details>
 
-        <!-- IMAGE & OOD (4) -->
-        <details class="qa-item" data-cat="ood">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইমেজ ও OOD</span> ১৩. OOD Validator-এর ৩টি থ্রেশহোল্ড কী এবং কীভাবে কাজ করে?</span><span class="qa-plus">+</span></summary>
+        <!-- ==================== 2. DATASET & PROVENANCE (9) ==================== -->
+        <details class="qa-item" data-cat="data" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ডেটাসেট</span> ১৩. ২২,৩৫৬টি ছবি কোন কোন হাসপাতাল ও মহাদেশ থেকে এসেছে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            <code>app/app.py</code>-এর <code>validate_chest_xray()</code> ফাংশনে ৩টি গেট আছে: (১) গ্রেস্কেল Standard Deviation <strong>&sigma; &ge; 15</strong> (ফাঁকা/কম কনট্রাস্ট ছবি আটকাতে), (২) <code>128&times;128</code> Sobel Edge <strong>SSIM &ge; 0.14</strong> (<code>app/cxr_template.png</code>-এর সাথে বর্ডার মিল), এবং (৩) রো-কলাম Pearson প্রোফাইল কোরিলেশন <strong>r &ge; -0.15</strong>। একটিও ফেল করলে ইনপুট Reject হয়।
+            ৪টি মহাদেশের (এশিয়া, উত্তর আমেরিকা, ইউরোপ ও আফ্রিকা) <strong>৮টি পিয়ার-রিভিউড ক্লিনিক্যাল কোহর্ট</strong> থেকে সংগৃহীত—যার মধ্যে আছে Qatar Univ / Dhaka Univ / NIAID TB Portals (6,994 স্ক্যান), NIH Clinical Center (USA), Shenzhen (China), Montgomery County (USA), Guangzhou Women &amp; Children's Medical Center, RSNA, এবং COVID-19 Radiography Database।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="ood">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইমেজ ও OOD</span> ১৪. ট্রেনিংয়ে Vertical Flip (উল্টো করা) কেন দেওয়া হয়নি?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ডেটাসেট</span> ১৪. এই ডেটাসেটের Ground Truth লেবেলগুলো কতটা বৈজ্ঞানিকভাবে নিশ্চিত?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            বুকের এক্স-রের অ্যানাটমি সবসময় নির্দিষ্ট—উপরে কলারবোন/অ্যাপেক্স (যেখানে TB বেশি হয়) এবং নিচে ডায়াফ্রাম। Vertical Flip দিলে ফুসফুস উল্টে গিয়ে অবাস্তব মেডিকেল ছবি তৈরি হবে। কিন্তু Horizontal Flip (<code>p=0.5</code>) ও <code>&plusmn;15&deg;</code> রোটেশন ক্লিনিক্যালি যুক্তিসঙ্গত।
+            এগুলো কোনো র‍্যান্ডম ওয়েব ছবি নয়—সক্রিয় TB রোগীরা <strong>Bactec MGIT লিকুইড কালচার</strong>, <strong>GeneXpert MTB/RIF</strong> মলিকুলার টেস্ট ও বোর্ড-সার্টিফায়েড রেডিওলজিস্টদের দ্বারা নিশ্চিতকৃত; আর নিউমোনিয়া ও নরমাল স্ক্যান একাধিক সিনিয়র রেডিওলজিস্টের ডাবল-ব্লাইন্ড রিভিউ দিয়ে যাচাইকৃত।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="ood">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইমেজ ও OOD</span> ১৫. ImageNet Normalization কেন, এক্স-রের নিজস্ব Mean/Std নয় কেন?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ডেটাসেট</span> ১৫. ৩৮,৩৭২টি ছবি থেকে ১৬,০১৬টি ডুপ্লিকেট কীভাবে বাদ দেওয়া হলো?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            যেহেতু ৩টি ব্যাকবোনই (ResNet-50, DenseNet-121, EfficientNet-B0) ImageNet প্রি-ট্রেইনড ওয়েট থেকে Transfer Learning করা হয়েছে, তাই প্রথম কনভলিউশনাল লেয়ারের ফিল্টারগুলো ImageNet ডিস্ট্রিবিউশনে (<code>mean=[0.485,0.456,0.406]</code>, <code>std=[0.229,0.224,0.225]</code>) টিউন করা থাকে—এতে দ্রুত ও স্থিতিশীল কনভার্জেন্স পাওয়া যায়।
+            একাধিক ওপেন-অ্যাক্সেস রিপোজিটরি এক করলে অনেক এক্স-রে হুবহু কপি হিসেবে ঢুকে পড়ে। আমরা প্রতিটি ফাইলের বাইটের ওপর <strong>128-bit MD5 ক্রিপ্টোগ্রাফিক হ্যাশ</strong> চালিয়ে হুবহু একই হ্যাশযুক্ত <strong>১৬,০১৬টি ডুপ্লিকেট</strong> সরিয়ে চূড়ান্ত <strong>২২,৩৫৬টি</strong> ইউনিক স্ক্যান রেখেছি।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="ood">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইমেজ ও OOD</span> ১৬. UI-এর Brightness/Contrast স্লাইডার বদলালে কি AI-র রেজাল্ট বদলায়?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ডেটাসেট</span> ১৬. ডেটাসেট স্প্লিট 85/5/10 কেন? 70/15/15 নয় কেন?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            <strong>না।</strong> ডিসপ্লে এনহ্যান্সার (Pillow <code>ImageEnhance</code>) সম্পূর্ণ <strong>Non-Destructive</strong>—এটা শুধু ডাক্তারের চোখে দেখার সুবিধার জন্য স্ক্রিনে কাজ করে। AI মডেল সবসময় মূল অপরিবর্তিত এক্স-রে টেনসরের ওপর প্রেডিকশন চালায়।
+            ২২,৩৫৬টি বিশাল ডেটাসেটে মাত্র ৫% মানেই <strong>১,১১৮টি Validation ছবি</strong> এবং ১০% মানে <strong>২,২৩৬টি Independent Test ছবি</strong>—যা পরিসংখ্যানগতভাবে যথেষ্ট বড়। অন্যদিকে ৮৫% (<strong>১৯,০০২ ছবি</strong>) ট্রেনিংয়ে দেওয়ায় মডেল ৮টি হাসপাতালের বৈচিত্র্য আরও ভালোভাবে শিখতে পেরেছে। প্রতিটি ভাগে ক্লাসের অনুপাত সমান রাখতে <strong>Stratified Sampling</strong> করা হয়েছে।
           </div>
         </details>
 
-        <!-- XAI & SYSTEM (4) -->
-        <details class="qa-item" data-cat="xai">
-          <summary><span class="qa-q-left"><span class="qa-cat">XAI ও সিস্টেম</span> ১৭. ১টির বদলে ৪টি XAI মেথড কেন রাখা হয়েছে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ডেটাসেট</span> ১৭. ক্লাস ইমব্যালান্স (Normal 41.5% বনাম Pneumonia 25.0%) কীভাবে সামাল দেওয়া হয়েছে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            একটি মাত্র হিটম্যাপ কখনো বিভ্রান্তিকর হতে পারে। Grad-CAM বড় অঞ্চল দেখায়, Grad-CAM++ ছড়ানো একাধিক দাগ ধরে, Guided Backprop সূক্ষ্ম টিস্যু এজ দেখায়, আর Saliency সরাসরি পিক্সেল সেন্সিটিভিটি দেখায়। ৪টি মেথড একই জায়গায় ফোকাস করলে ডাক্তারের আস্থা বহুগুণ বাড়ে।
+            ইমব্যালান্স অনুপাত তুলনামূলক মৃদু (<code>Max:Min = 1.66 : 1</code>)। আমরা শুধু Train সেটের (১৯,০০২ ছবি) ওপর <strong>Inverse-Frequency Class Weights</strong> (<code>w_c = N_train / (3 &times; N_c)</code>) হিসাব করে <code>nn.CrossEntropyLoss(weight=class_weights)</code> দিয়েছি—যাতে কম-সংখ্যক ক্লাসে ভুল করলে মডেল বেশি পেনাল্টি পায়।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="xai">
-          <summary><span class="qa-q-left"><span class="qa-cat">XAI ও সিস্টেম</span> ১৮. Guided Backpropagation-এ ReLU হুক কেন `finally` ব্লকে রিমুভ করা হয়?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ডেটাসেট</span> ১৮. ডেটা ব্যালান্স করতে GAN বা SMOTE দিয়ে সিন্থেটিক এক্স-রে কেন বানানো হয়নি?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            Streamlit অ্যাপে মডেল <code>@st.cache_resource</code> দিয়ে মেমরিতে ক্যাশ করা থাকে। Guided Backprop-এর কাস্টম ফরওয়ার্ড/ব্যাকওয়ার্ড হুক <code>finally</code> ব্লকে পরিষ্কার না করলে পরের রোগীর প্রেডিকশন বা Grad-CAM-এ হুকগুলো জমে গিয়ে ভুল আউটপুট বা RAM লিক করত।
+            মেডিকেল ইমেজিংয়ে GAN, Diffusion বা পিক্সেল-স্পেস SMOTE দিয়ে বানানো নকল এক্স-রেতে অ্যানাটমিক্যাল হ্যালুসিনেশন (ভুয়া হাড় বা অবাস্তব দাগ) ঢুকে যেতে পারে, যা ক্লিনিক্যাল নির্ভরযোগ্যতা নষ্ট করে। তাই <code>SYNTHETIC_DATA_SPEC.md</code> অনুযায়ী আমরা <strong>১০০% আসল ক্লিনিক্যাল এক্স-রে</strong> রেখেছি এবং Class-Weighted Loss দিয়েছি।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="xai">
-          <summary><span class="qa-q-left"><span class="qa-cat">XAI ও সিস্টেম</span> ১৯. PDF রিপোর্ট কীভাবে তৈরি হয় এবং ক্লাউডে ফাইল না জমিয়ে কীভাবে কাজ করে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ডেটাসেট</span> ১৯. প্রজেক্টে ক্লাস ইনডেক্সিং কন্ট্র্যাক্ট কী? এটি ভুল হলে কী হয়?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            <code>app/report_generator.py</code>-এ ReportLab এবং কাস্টম <code>InMemoryImage</code> ফ্লোয়েবল দিয়ে পুরো PDF সরাসরি <code>io.BytesIO</code> বাফারে (RAM-এ) তৈরি করে ডাউনলোড বাটনে পাঠানো হয়। ডিস্কে কোনো রোগীর ছবি বা PDF সেভ হয় না—ফলে প্রাইভেসি বজায় থাকে এবং Streamlit Cloud-এ স্টোরেজ পূর্ণ হয় না।
+            পুরো কোডবেসে (<code>train.py</code>, <code>predict.py</code>, <code>app/app.py</code>, <code>API_SPEC.md</code>) স্থির ম্যাপিং হলো: <strong><code>0 = NORMAL</code>, <code>1 = TUBERCULOSIS</code>, <code>2 = PNEUMONIA</code></strong>। ইনফারেন্সের সময় 1 আর 2 উল্টে গেলে TB রোগীকে Pneumonia দেখাবে—তাই এই কন্ট্র্যাক্ট সব জায়গায় কঠোরভাবে সিঙ্ক রাখা হয়েছে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="xai">
-          <summary><span class="qa-q-left"><span class="qa-cat">XAI ও সিস্টেম</span> ২০. Model Performance Hub কীভাবে ৬টি মডেলের ডেটা দেখায়?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ডেটাসেট</span> ২০. বিদেশের ডেটায় ট্রেইন করা মডেল কি বাংলাদেশের এক্স-রে মেশিনে কাজ করবে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            হার্ডকোড করা নয়—<code>app/app.py</code> ডাইনামিকভাবে <code>models/metrics_*.json</code> এবং <code>models/history_*.json</code> ফাইলগুলো পড়ে ৬টি মডেলের ২&times;৩ কার্ড, ৪টি তুলনামূলক চার্ট এবং অ্যাবলেশন টেবিল রেন্ডার করে।
+            আমরা ইচ্ছাকৃতভাবেই ৪ মহাদেশের ৮টি ভিন্ন হাসপাতাল ও ভিন্ন মেশিনের ২২,৩৫৬ ছবি নিয়েছি—যার মধ্যে ঢাকা বিশ্ববিদ্যালয় ও কাতার বিশ্ববিদ্যালয়ের কোহর্টও আছে। এতে ডোমেইন ডাইভার্সিটি বেড়েছে। তবে চূড়ান্ত ক্লিনিক্যাল ডিপ্লয়ের আগে বাংলাদেশের হাসপাতালে <strong>Prospective External Validation</strong> আমাদের ফিউচার ওয়ার্ক।
           </div>
         </details>
 
-        <!-- ENGINEERING & FUTURE (4) -->
-        <details class="qa-item" data-cat="eng">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইঞ্জিনিয়ারিং</span> ২১. কেন `opencv-python` না নিয়ে `opencv-python-headless` ব্যবহার করা হয়েছে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="data" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ডেটাসেট</span> ২১. কোডে `seed = 42` কেন সেট করা হয়েছে?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            লিনাক্স ক্লাউড সার্ভারে (যেমন Streamlit Cloud) GUI ডিসপ্লে (X11/libGL) থাকে না। সাধারণ <code>opencv-python</code> সেখানে <code>ImportError</code> দেয়। তাই আমরা <code>opencv-python-headless</code> এবং হেডলেস Matplotlib (<code>Agg</code> backend) ব্যবহার করেছি, আর Windows/Linux ক্রস-প্ল্যাটফর্ম বুটস্ট্র্যাপিং <code>if sys.platform.startswith("linux"):</code> দিয়ে গার্ড করা আছে।
+            <code>random</code>, <code>numpy</code> এবং <code>torch</code>-এ <code>seed = 42</code> ফিক্স রাখলে ডেটাসেট স্প্লিট, ব্যাচ শাফলিং এবং ওয়েট ইনিশিয়ালাইজেশন প্রতিবার একই রকম হয়—এতে অন্য কোনো গবেষক চাইলে আমাদের ফলাফল হুবহু <strong>Reproduce</strong> করতে পারবেন।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="eng">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইঞ্জিনিয়ারিং</span> ২২. সিস্টেমটি কীভাবে টেস্ট করা হয়েছে (Automated &amp; Manual Testing)?</span><span class="qa-plus">+</span></summary>
+        <!-- ==================== 3. IMAGE PROCESSING & OOD (7) ==================== -->
+        <details class="qa-item" data-cat="ood" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ইমেজ ও OOD</span> ২২. একটি এক্স-রে ছবি মডেলে ঢোকার আগে কী কী প্রি-প্রসেসিং হয়?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            <code>tests/test_framework.py</code>-এ সিন্থেটিক ইন-মেমরি টেনসর ফিক্সচার (<code>torch.randn(2, 64, 14, 14)</code>) দিয়ে ৭.৪২ GB ডেটাসেট ছাড়াই CBAM আউটপুট শেপ, ৬টি মডেল লুপিং, OOD নেগেটিভ রিজেকশন এবং PDF বাফার জেনারেশন স্বয়ংক্রিয়ভাবে টেস্ট করা হয়। পাশাপাশি <code>MANUAL_TESTING_GUIDE.md</code> অনুযায়ী UI ও CLI এন্ড-টু-এন্ড ভেরিফাই করা হয়েছে।
+            চারটি ফিক্সড ধাপ: (১) ৩-চ্যানেল <code>RGB</code> রূপান্তর, (২) <code>224&times;224</code> পিক্সেলে <code>Resize</code>, (৩) <code>ToTensor</code> দিয়ে পিক্সেল মান <code>[0, 255]</code> থেকে <code>[0.0, 1.0]</code> স্কেলে আনা, এবং (৪) ImageNet Mean/Std দিয়ে <code>Normalize</code>।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="eng">
-          <summary><span class="qa-q-left"><span class="qa-cat">ইঞ্জিনিয়ারিং</span> ২৩. এটা কি শুধু Web UI, নাকি হাসপাতাল সফটওয়্যারে ইন্টিগ্রেট করা যাবে?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="ood" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ইমেজ ও OOD</span> ২৩. এক্স-রে তো গ্রেস্কেল (১ চ্যানেল)—তবুও ৩-চ্যানেল RGB ও ImageNet Normalization কেন?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            এখনই আমাদের ৩টি ইন্টারফেস আছে: Streamlit ক্লিনিক্যাল ড্যাশবোর্ড (<code>app/app.py</code>), স্ট্যান্ডঅ্যালোন CLI ইঞ্জিন (<code>src/predict.py</code>), এবং লোকাল Gradio UI। আর <code>docs/API_SPEC.md</code>-এ Phase-2-এর জন্য স্ট্যান্ডার্ড REST API ব্লুপ্রিন্ট (<code>GET /api/v1/health</code>, <code>GET /api/v1/models</code>, <code>POST /api/v1/predict</code>) তৈরি করা আছে যাতে PACS/HMS-এ যুক্ত করা যায়।
+            আমাদের ৩টি প্রি-ট্রেইনড ব্যাকবোনই (ResNet-50, DenseNet-121, EfficientNet-B0) ImageNet-এর ৩-চ্যানেল RGB ছবিতে ট্রেইন করা। প্রথম কনভলিউশনাল লেয়ারের ফিল্টারগুলো <code>[3, 224, 224]</code> ইনপুট এবং ImageNet ডিস্ট্রিবিউশন (<code>mean=[0.485, 0.456, 0.406]</code>, <code>std=[0.229, 0.224, 0.225]</code>) প্রত্যাশা করে—এতে Transfer Learning সবচেয়ে দ্রুত ও স্থিতিশীলভাবে কাজ করে।
           </div>
         </details>
 
-        <details class="qa-item" data-cat="eng">
-          <summary><span class="qa-q-left"><span class="qa-cat">ফিউচার ওয়ার্ক</span> ২৪. এই প্রজেক্টের সীমাবদ্ধতা ও ভবিষ্যৎ পরিকল্পনা কী?</span><span class="qa-plus">+</span></summary>
+        <details class="qa-item" data-cat="ood" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ইমেজ ও OOD</span> ২৪. ট্রেনিং অগমেন্টেশনে `±15°` Rotation ও Horizontal Flip দেওয়া হলো, কিন্তু Vertical Flip বা Heavy Crop নয় কেন?</span><span class="qa-plus">+</span></summary>
           <div class="qa-ans">
-            বর্তমানে এটি একটি <strong>Clinical Decision Support (Screening)</strong> টুল, ডাক্তারের বিকল্প নয়। ভবিষ্যতে (<code>FUTURE_FEATURES.md</code>): (১) বাংলাদেশের স্থানীয় হাসপাতালের এক্স-রে দিয়ে প্রস্পেক্টিভ এক্সটার্নাল ভ্যালিডেশন, (২) Temperature Scaling দিয়ে কনফিডেন্স ক্যালিব্রেশন ও McNemar/Bootstrap 95% CI পরিসংখ্যান পরীক্ষা, (৩) 5-Fold Cross-Validation, এবং (৪) DICOM ফরম্যাট ও FastAPI/ONNX এজ ডিপ্লয়মেন্ট যুক্ত করা হবে।
+            বাস্তব এক্স-রেতে রোগী সামান্য কাত হয়ে দাঁড়াতে পারেন (তাই <code>&plusmn;15&deg;</code> ও Horizontal Flip যুক্তিসঙ্গত)। কিন্তু <strong>Vertical Flip</strong> করলে ফুসফুস উল্টে গিয়ে অবাস্তব ছবি হবে, আর <strong>Heavy Crop</strong> করলে ফুসফুসের উপরের অংশ (যেখানে TB বেশি হয়) কেটে বাদ পড়ে যেতে পারে। Validation ও Test ছবিতে কোনো অগমেন্টেশন দেওয়া হয় না।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="ood" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ইমেজ ও OOD</span> ২৫. OOD (Out-of-Distribution) Validation কী এবং এর ৩টি গাণিতিক গেট কীভাবে কাজ করে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            সাধারণ CNN-কে বিড়াল বা সেলফি দিলেও সে জোর করে Normal/TB/Pneumonia বলে দেয় (Hallucination)। এটি আটকাতে <code>app/app.py</code>-এর <code>validate_chest_xray()</code> ৩টি গেট চেক করে:<br/>
+            ১. <strong>Contrast Gate:</strong> গ্রেস্কেল Standard Deviation <strong>&sigma; &ge; 15</strong> (ফাঁকা/একরঙা ছবি বাদ)।<br/>
+            ২. <strong>Sobel Edge SSIM Gate:</strong> <code>128&times;128</code> ছবিতে Sobel এজ বের করে <code>cxr_template.png</code>-এর সাথে <strong>SSIM &ge; 0.14</strong>।<br/>
+            ৩. <strong>Anatomical Profile Gate:</strong> রো ও কলামের গড় প্রোফাইলের Pearson কোরিলেশন <strong>r &ge; -0.15</strong>।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="ood" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">ইমেজ ও OOD</span> ২৬. লাইভ ডেমোতে কেউ এক্স-রে বদলে নিজের সেলফি বা রঙিন ছবি দিলে কী হবে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ছবিটি মডেলে যাওয়ার আগেই <strong>OOD Validator</strong> ৩টি শর্তে ফেল করে সাথে সাথে <strong>Reject Input &amp; Alert User</strong> দেখাবে—কোনো ভুয়া রোগের রিপোর্ট বা হিটম্যাপ বানাবে না।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="ood" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ইমেজ ও OOD</span> ২৭. UI-তে Brightness/Contrast/Sharpness স্লাইডার বদলালে কি AI-র প্রেডিকশন বদলায়?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <strong>না।</strong> Pillow <code>ImageEnhance</code> দিয়ে তৈরি এই ভিউয়ারটি সম্পূর্ণ <strong>Non-Destructive</strong>—এটা শুধু ডাক্তারের চোখে পরিষ্কার দেখার জন্য স্ক্রিনে কাজ করে। AI মডেল সবসময় আসল অপরিবর্তিত এক্স-রে পিক্সেলের ওপর প্রেডিকশন দেয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="ood" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">কোড ও ট্রেনিং</span> ২৮. `train.py`-তে Train DataLoader-এ `drop_last=True` কেন দেওয়া হয়েছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            আমাদের Classification Head-এ <strong><code>BatchNorm1d(256)</code></strong> লেয়ার আছে। ট্রেনিংয়ের একদম শেষ মিনি-ব্যাচে যদি অবশিষ্ট ছবির সংখ্যা মাত্র <code>1</code> হয়, তবে BatchNorm ভ্যারিয়েন্স বের করতে না পেরে PyTorch-এ <code>ValueError</code> দিয়ে ক্র্যাশ করে! <code>drop_last=True</code> সেই ১-সাইজের শেষ ব্যাচ বাদ দিয়ে ট্রেনিং নিরাপদ রাখে (Evaluation-এ <code>model.eval()</code> running stats ব্যবহার করে বলে সেখানে দরকার হয় না)।
+          </div>
+        </details>
+
+        <!-- ==================== 4. MODELS, CBAM & TRAINING MATH (14) ==================== -->
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">CBAM ও মডেল</span> ২৯. CBAM অ্যাটেনশন মডিউল কীভাবে কাজ করে? এর গাণিতিক ধাপগুলো কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ব্যাকবোন থেকে আসা ফিচার ম্যাপ <code>F</code> (<code>[B, C, 7, 7]</code>)-এর ওপর CBAM পরপর দুটি মাস্ক গুণ করে:<br/>
+            ১. <strong>Channel Attention ("কী ফিচার"):</strong> <code>M_c(F) = &sigma;(MLP(AvgPool(F)) + MLP(MaxPool(F)))</code>, তারপর <code>F' = M_c(F) &otimes; F</code>।<br/>
+            ২. <strong>Spatial Attention ("কোথায় রোগ"):</strong> চ্যানেল বরাবর Avg ও Max নিয়ে <code>[B, 2, 7, 7]</code> বানায়, এরপর <code>7&times;7 Conv</code> ও Sigmoid দিয়ে <code>M_s(F')</code> বানিয়ে <code>F'' = M_s(F') &otimes; F'</code> করে। এতে পাঁজরের হাড়ের ছায়া কমে ও ফুসফুসের রোগের দাগ হাইলাইট হয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">CBAM ও মডেল</span> ৩০. CBAM-এ Reduction Ratio `r = 16`, `1×1 Conv` MLP এবং Spatial Kernel `7×7` কেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            এটি মূল Woo et al. (ECCV 2018) [19] পেপারের অপ্টিমাল ডিজাইন। <code>r = 16</code> চ্যানেল MLP-র প্যারামিটার ১৬ গুণ কমিয়ে ওভারহেড খুবই কম রাখে (ResNet-50-এ মাত্র +0.53M প্যারামিটার), <code>1&times;1 Conv</code> দিয়ে <code>bias=False</code> শেয়ার্ড MLP দ্রুত চলে, আর <code>7&times;7</code> (<code>padding=3</code>) বড় রিসেপ্টিভ ফিল্ড দিয়ে পুরো ফুসফুসের কনটেক্সট বুঝে পাঁজর বনাম রোগ আলাদা করে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">CBAM ও মডেল</span> ৩১. Classification Head (`GAP → Linear 256 → BN1d → ReLU → Dropout 0.4 → Linear 3`) প্রতিটি অংশের কাজ কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <strong>GAP</strong> (<code>AdaptiveAvgPool2d(1,1)</code>) প্রতিটি <code>7&times;7</code> ফিচার ম্যাপকে ১টি গড় সংখ্যায় নামিয়ে প্যারামিটার কমায়; <strong>Linear(C, 256)</strong> কম্প্যাক্ট এমবেডিং বানায়; <strong>BatchNorm1d(256)</strong> ট্রেনিং স্থিতিশীল ও দ্রুত করে; <strong>ReLU</strong> নন-লিনিয়ারিটি দেয়; <strong>Dropout(0.4)</strong> ৪০% নিউরন ড্রপ করে ওভারফিটিং আটকায়; আর <strong>Linear(256, 3)</strong> ৩টি ক্লাসের ফাইনাল লজিট দেয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">CBAM ও মডেল</span> ৩২. ResNet-50 কীভাবে কাজ করে এবং কেন এটি আমাদের চ্যাম্পিয়ন (99.42%)?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ResNet-50-এ <strong>Residual / Skip Connection</strong> (<code>y = F(x) + x</code>) থাকে যা গভীর ৫০ লেয়ারে Vanishing Gradient আটকায়। এর শেষ লেয়ারে <strong>২,০৪৮টি সমৃদ্ধ ফিচার চ্যানেল</strong> থাকায় CBAM সেখান থেকে সবচেয়ে দরকারি প্যাটার্ন বেছে নিতে পেরেছে—ফলে অ্যাকুরেসি 99.24% (১৭ ভুল) থেকে বেড়ে <strong>99.42%</strong> (মাত্র ১৩ ভুল, ২৩.৫% এরর রিডাকশন, AUC <code>0.9999</code>) হয়েছে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ফলাফল</span> ৩৩. ResNet-50 + CBAM-এর ৩&times;৩ Confusion Matrix-এ ১৩টি ভুল ঠিক কোথায় হয়েছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            আমাদের ভেরিফায়েড Confusion Matrix (<code>N = 2,236</code>): <code>[[926, 0, 3], [7, 627, 0], [3, 0, 670]]</code>।<br/>
+            &bull; Normal: ৯২৬টি সঠিক, ০টি TB, ৩টি Pneumonia।<br/>
+            &bull; Class 1 (TB): ৬২৭টি সঠিক, ৭টি Normal, <strong>০টি Pneumonia</strong>।<br/>
+            &bull; Class 2 (Pneumonia): ৬৭০টি সঠিক, ৩টি Normal, <strong>০টি TB</strong>।<br/>
+            অর্থাৎ সবচেয়ে মারাত্মক <strong>TB&harr;Pneumonia ক্রস-এরর একদম শূন্য (0)!</strong>
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">CBAM ও মডেল</span> ৩৪. DenseNet-121 কীভাবে কাজ করে এবং কেন CBAM দিলে এর অ্যাকুরেসি ০.৬৭% কমল?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            DenseNet-121-এ প্রতিটি লেয়ার আগের সব লেয়ারের ফিচার <strong>concatenate</strong> করে রি-ইউজ করে (মাত্র 7.22M params, 29.5 MB)। কিন্তু এই ঘন ফিচার-রিইউজ আর্কিটেকচারে একদম শেষে CBAM দিয়ে কিছু চ্যানেল চেপে দিলে (re-weight করলে) আগের লেয়ারগুলোর শেয়ার্ড তথ্য কিছুটা কমে যায়—তাই Baseline <strong>99.24%</strong> (১৭ ভুল) হলেও Hybrid <strong>98.57%</strong> (৩২ ভুল) হয়েছে। এটি প্রমাণ করে CBAM-এর লাভ আর্কিটেকচার-নির্ভর!
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">CBAM ও মডেল</span> ৩৫. EfficientNet-B0 কীভাবে কাজ করে এবং কেন এটি "Edge Champion" (18.5 MB)?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            EfficientNet-B0 <strong>Compound Scaling</strong> (গভীরতা, প্রস্থ ও রেজুলেশন সুষমভাবে স্কেল) এবং হালকা <strong>MBConv</strong> ব্লক ব্যবহার করে। মাত্র <strong>4.54M প্যারামিটার / 18.5 MB</strong> সাইজেই (ResNet-50-এর ৫.৩ গুণ ছোট!) CBAM যোগ করায় এর অ্যাকুরেসি 98.30% থেকে <strong>98.79%</strong> হয়েছে—ভুল ৩৮ থেকে কমে ২৭ (<strong>+0.49% বুস্ট ও ২৮.৯% এরর রিডাকশন</strong>, সব মডেলের মধ্যে সর্বোচ্চ CBAM লাভ)।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">CBAM ও মডেল</span> ৩৬. শুধু ১টা মডেল না বানিয়ে ৬টি মডেল (৩ ব্যাকবোন &times; ২) কেন ট্রেইন করলেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ১টি মডেল বানালে বোঝা যেত না ভালো স্কোর CBAM-এর জন্য নাকি শুধু ব্যাকবোনের জন্য। ৩টি আলাদা CNN ফ্যামিলি (Residual, Dense, Compound-Scaled) নিয়ে Baseline বনাম +CBAM তুলনা করায় আমরা বৈজ্ঞানিক অ্যাবলেশন প্রমাণ পেয়েছি এবং একইসাথে ক্লাউডের জন্য <strong>ResNet-50+CBAM</strong> ও গ্রামীণ/এজ ডিভাইসের জন্য <strong>EfficientNet-B0+CBAM</strong> দিতে পেরেছি।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">CBAM ও মডেল</span> ৩৭. VGG-16 বা Vision Transformer (ViT / Swin) কেন ব্যবহার করলেন না?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <strong>VGG-16</strong> পুরোনো ও অতিভারী (১৩৮M প্যারামিটার, ৫০০+ MB)। আর <strong>ViT / Swin</strong> ট্রান্সফরমারের সেলফ-অ্যাটেনশনে <code>O(N&sup2;)</code> মেমরি ও শক্তিশালী GPU লাগে—গ্রামীণ ক্লিনিকের সাধারণ CPU-তে অনেক স্লো হয়। তাই কম্পারিজন টেবিলে আমাদের "CNN–Transformer Hybrid" ইচ্ছাকৃতভাবে <code>No</code>; আমাদের CNN + CBAM হালকা হয়েই ৯৯.৪২% দিয়েছে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ট্রেনিং গণিত</span> ৩৮. সাধারণ Adam বা SGD বাদ দিয়ে `AdamW(lr=1e-4, weight_decay=1e-4)` কেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            সাধারণ Adam-এ L2 পেনাল্টি অ্যাডাপ্টিভ গ্রেডিয়েন্টের সাথে মিশে গিয়ে রেগুলারাইজেশন দুর্বল হয়ে পড়ে। <strong>AdamW</strong> ওয়েট ডিকে-কে গ্রেডিয়েন্ট আপডেট থেকে আলাদা (decouple) করে—ফলে Transfer Learning-এ দ্রুত কনভার্জেন্স হয় এবং ওভারফিটিং অনেক কমে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ট্রেনিং গণিত</span> ৩৯. `ReduceLROnPlateau` ও Early Stopping কীভাবে কাজ করেছে? EfficientNet Baseline কেন Epoch 10-এ থামল?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <code>train.py</code>-তে <code>ReduceLROnPlateau(mode='min', factor=0.5, patience=2)</code> রাখা হয়েছে—টানা ২ ইপক Validation Loss না কমলে Learning Rate অর্ধেক হয়ে সূক্ষ্ম টিউনিং করে। আর Early Stopping <code>patience = 4</code>: EfficientNet-B0 Baseline-এর সেরা ভ্যালিডেশন লস (<code>0.0442</code>) এসেছিল <strong>Epoch 6</strong>-এ; পরের ৪ ইপক (৭, ৮, ৯, ১০) উন্নতি না হওয়ায় <strong>Epoch 10</strong>-এ অটোমেটিক থেমে সেরা ওয়েট সেভ করেছে!
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ফলাফল</span> ৪০. ৯৯.৪২% অ্যাকুরেসি কি Overfitting নয়? কীভাবে প্রমাণ করবেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ৪টি শক্ত প্রমাণ: (১) ১৬,০১৬টি MD5 ডুপ্লিকেট বাদ (Zero Data Leakage), (২) ২,২৩৬টি সম্পূর্ণ অদেখা টেস্ট ছবি ৮টি আলাদা হাসপাতালের, (৩) ResNet-50 + CBAM-এর সেরা Validation Loss (<code>0.0334</code>, Epoch 12) এবং Validation Accuracy (<code>98.93%</code>) টেস্ট রেজাল্টের (<code>99.42%</code>) সাথে সামঞ্জস্যপূর্ণ, এবং (৪) <code>Dropout(0.4)</code> + <code>AdamW</code> + <code>Early Stopping</code>।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ক্লিনিক্যাল</span> ৪১. কোনো রোগীর একসাথে TB এবং Pneumonia দুটোই থাকলে (Co-infection) মডেল কী করবে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <strong>সৎ একাডেমিক উত্তর:</strong> বর্তমান মডেলটি Softmax-ভিত্তিক ৩-ক্লাস Mutually Exclusive Classifier—তাই এটি সবচেয়ে প্রবল রোগটি প্রধান হিসেবে দেখাবে, তবে প্রবাবিলিটি বারে ২য় রোগটির সম্ভাবনাও দেখা যাবে। ভবিষ্যতে Co-infection লেবেলযুক্ত ডেটা পেলে <code>Softmax</code>-এর বদলে <strong>Multi-Label Sigmoid</strong> হেড ও <code>BCEWithLogitsLoss</code> ব্যবহার করা যাবে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="model" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ক্লিনিক্যাল</span> ৪২. মডেল যদি ৫৫%–৬০% এর মতো Low Confidence দেখায়, ডাক্তার কী করবেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            এটি ডাক্তারের বিকল্প নয়, একটি <strong>Clinical Decision Support (Screening)</strong> সিস্টেম। Low Confidence এলে ডাক্তার ৪টি XAI হিটম্যাপ মিলিয়ে দেখবেন এবং PDF রিপোর্টের ক্লিনিক্যাল ডিসক্লেইমার অনুযায়ী চূড়ান্ত নিশ্চিতকরণের জন্য <strong>GeneXpert MTB/RIF</strong> ল্যাব টেস্ট বা সিনিয়র রেডিওলজিস্টের কাছে রেফার করবেন।
+          </div>
+        </details>
+
+        <!-- ==================== 5. XAI, PDF & DEPLOYMENT (10) ==================== -->
+        <details class="qa-item" data-cat="xai" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৩. Black-Box AI কী এবং মেডিকেল ইমেজিংয়ে XAI কেন বাধ্যতামূলক?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            যে AI শুধু উত্তর দেয় কিন্তু কেন সেই উত্তর দিল তা বোঝা যায় না, তাকে <strong>Black-Box AI</strong> বলে। কখনো কখনো AI ফুসফুসের বদলে ছবির কোণার হাসপাতালের লোগো বা অক্ষর দেখেও সঠিক উত্তর দিতে পারে (Shortcut Learning)! <strong>XAI হিটম্যাপ</strong> প্রমাণ করে যে মডেল সত্যিই ফুসফুসের আক্রান্ত জায়গা দেখেই সিদ্ধান্ত নিয়েছে—এতেই ডাক্তারের আস্থা তৈরি হয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৪. Grad-CAM ঠিক কীভাবে হিটম্যাপ তৈরি করে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            প্রেডিকশনের পর টার্গেট ক্লাসের স্কোর <code>y^c</code> থেকে ব্যাকপ্রপাগেশন করে শেষ কনভলিউশনাল লেয়ার (<code>model.features</code>)-এর প্রতিটি চ্যানেল <code>A^k</code>-এর গ্রেডিয়েন্ট নেওয়া হয়। প্রতিটি চ্যানেলের গড় গ্রেডিয়েন্ট <code>&alpha;_k^c</code> দিয়ে ওয়েটেড সাম করে <code>ReLU(&Sigma; &alpha;_k^c A^k)</code> করা হয় (শুধু পজিটিভ প্রভাব রাখতে), তারপর <code>224&times;224</code>-এ আপস্যাম্পল করে আসল এক্স-রের ওপর বসানো হয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৫. Grad-CAM এবং Grad-CAM++-এর মধ্যে গাণিতিক ও ক্লিনিক্যাল পার্থক্য কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            সাধারণ <strong>Grad-CAM</strong> একটি চ্যানেলের সব পিক্সেলের গ্রেডিয়েন্টের সরল গড় নেয়—তাই ফুসফুসের দুপাশে একাধিক ছড়ানো দাগ থাকলে কখনো ছোট দাগ দুর্বল হয়ে যায়। <strong>Grad-CAM++</strong> ২য় ও ৩য় অর্ডার ডেরিভেটিভ দিয়ে পিক্সেল-ওয়াইজ ওয়েট হিসাব করে—ফলে মাল্টি-লেশন বা বাই-ল্যাটারাল TB ও নিউমোনিয়ার সবগুলো দাগই স্পষ্ট দেখায়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৬. Guided Backpropagation কীভাবে কাজ করে এবং `finally` ব্লকে হুক কেন রিমুভ করা হয়?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <code>app/xai_methods.py</code>-এ কাস্টম PyTorch হুক বসিয়ে প্রতিটি ReLU লেয়ারে ফরওয়ার্ড অ্যাক্টিভেশন এবং ব্যাকওয়ার্ড গ্রেডিয়েন্ট—দুটোই শুধু <code>&gt; 0</code> রাখা হয়, এতে সূক্ষ্ম পিক্সেল-লেভেল টিস্যু এজ দেখা যায়। যেহেতু Streamlit-এ মডেল <code>@st.cache_resource</code>-এ ক্যাশ থাকে, তাই কাজ শেষে <code>finally</code> ব্লকে হুক রিমুভ না করলে পরের রোগীর প্রেডিকশন নষ্ট বা RAM লিক হতো।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৭. Vanilla Saliency Map কীভাবে কাজ করে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            সরাসরি ইনপুট ইমেজ <code>I</code>-এর প্রতিটি পিক্সেলের সাপেক্ষে ক্লাস স্কোরের ডেরিভেটিভের পরম মান (<code>max_c |&part;y^c / &part;I|</code>) বের করে—অর্থাৎ কোন পিক্সেল সামান্য বদলালে প্রেডিকশন সবচেয়ে বেশি বদলাবে তা মাপে। এরপর OpenCV <code>COLORMAP_HOT</code> দিয়ে ৬৫% আসল এক্স-রে + ৩৫% থার্মাল ম্যাপ ব্লেন্ড করে দেখায়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৮. ১টির বদলে ৪টি XAI মেথড কেন রাখা হয়েছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            একটি একক হিটম্যাপ কখনো নয়েজি হতে পারে। Grad-CAM বড় অঞ্চল, Grad-CAM++ ছড়ানো একাধিক দাগ, Guided Backprop সূক্ষ্ম এজ, আর Saliency সরাসরি পিক্সেল সেন্সিটিভিটি দেখায়। চারটি ভিন্ন মেথড ফুসফুসের একই জায়গায় ফোকাস করলে ক্লিনিক্যাল ক্রস-ভেরিফিকেশন ও ডাক্তারের আস্থা বহুগুণ বাড়ে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">XAI ও সিস্টেম</span> ৪৯. রিপোর্ট/স্লাইডে Score-CAM ও CLAHE থাকলেও লাইভ অ্যাপে ৪টি ফাস্ট XAI কেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            অফলাইন রিসার্চ ফিগার ও কোয়ান্টিটেটিভ বেঞ্চমার্কে Score-CAM (gradient-free) ও CLAHE যাচাই করা হয়েছে। কিন্তু Score-CAM-এ একটি ছবিতেই শত শত forward pass লাগে বলে CPU সার্ভারে অনেক স্লো। তাই লাইভ ক্লিনিক্যাল পোর্টালে ১–২ সেকেন্ডে রেজাল্ট দিতে দ্রুতগতির ৪টি গ্রেডিয়েন্ট XAI + নন-ডেস্ট্রাকটিভ ভিউয়ার রাখা হয়েছে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">XAI ও সিস্টেম</span> ৫০. লাইভ Counterpart Ablation (&Delta;%) কীভাবে কাজ করে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ড্যাশবোর্ডে ইউজার যখন কোনো Hybrid মডেল (যেমন <code>ResNet-50 + CBAM</code>) চালান, অ্যাপটি একই সাথে ক্যাশড <code>ResNet-50 Baseline</code>-ও রান করে এবং দুটোর কনফিডেন্স পার্থক্য (<code>&Delta;%</code>) পাশাপাশি দেখায়—ফলে ডিফেন্স বোর্ডেই CBAM-এর প্রভাব লাইভ দেখানো যায়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">XAI ও সিস্টেম</span> ৫১. ReportLab ইন-মেমরি PDF (`io.BytesIO`, BST UTC+6) কীভাবে কাজ করে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <code>app/report_generator.py</code> কাস্টম <code>InMemoryImage</code> ফ্লোয়েবল দিয়ে সরাসরি RAM বাফারে (<code>io.BytesIO</code>) PDF বানায় এবং বাংলাদেশ সময় (<strong>BST UTC+6</strong>) স্ট্যাম্প করে ডাউনলোডের জন্য দেয়। ডিস্কে কোনো রোগীর ছবি বা PDF সেভ না হওয়ায় রোগীর গোপনীয়তা শতভাগ রক্ষা হয় এবং Streamlit Cloud-এ স্টোরেজ পূর্ণ হয় না।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="xai" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">XAI ও সিস্টেম</span> ৫২. GPU ছাড়া সাধারণ CPU-তে কত সময় লাগে? ইন্টারনেট না থাকলে কি চলবে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            হ্যাঁ! কোনো ব্যয়বহুল GPU লাগে না—Streamlit Cloud-এর সাধারণ CPU-তেই পুরো ইনফারেন্স + ৪টি XAI হিটম্যাপ + PDF বানাতে মাত্র <strong>১–৩ সেকেন্ড</strong> লাগে। আর ইন্টারনেট না থাকলেও লোকাল কম্পিউটারে <code>streamlit run app/app.py</code> বা CLI (<code>src/predict.py</code>) ১০০% অফলাইনে চলে।
+          </div>
+        </details>
+
+        <!-- ==================== 6. THESIS CH.5, STANDARDS & ENGINEERING (12) ==================== -->
+        <details class="qa-item" data-cat="thesis" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">থিসিস Ch.5</span> ৫৩. আপনার থিসিসে কোন কোন Engineering Standards (Ch 5.1) অনুসরণ করা হয়েছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            &bull; <strong>Software Standards:</strong> <code>IEEE Std 730</code> (Software Quality Assurance) এবং <code>ISO/IEC 25010</code> (Software Product Quality — নির্ভরযোগ্যতা, ব্যবহারযোগ্যতা, নিরাপত্তা)।<br/>
+            &bull; <strong>Hardware / Numerical Standards:</strong> <code>IEEE 754</code> (ফ্লোটিং-পয়েন্ট অপারেশন) এবং <code>DICOM PS 3.1–3.20</code> (মেডিকেল ইমেজিং স্ট্যান্ডার্ড)।<br/>
+            &bull; <strong>Communication:</strong> নিরাপদ ওয়েব ডেটা আদান-প্রদানের জন্য <code>HTTPS / TLS</code>।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">থিসিস Ch.5</span> ৫৪. Ethical Aspects ও Patient Data Privacy (Ch 5.2.3) কীভাবে নিশ্চিত করেছেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            (১) সব ২২,৩৫৬টি ছবি IRB-অনুমোদিত ও আগে থেকেই <strong>De-identified</strong> (রোগীর নাম, বয়স, এনআইডি বা হাসপাতাল নম্বর নেই), (২) লাইভ অ্যাপে কোনো রোগীর এক্স-রে বা PDF ডিস্কে বা ডেটাবেসে সেভ করা হয় না (Stateless In-Memory Processing), এবং (৩) প্রতিটি রিপোর্টে স্পষ্ট <strong>Clinical Disclaimer</strong> থাকে যে এটি ডাক্তারের সহায়ক টুল, বিকল্প নয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">থিসিস Ch.5</span> ৫৫. প্রজেক্টটির Societal, Environmental ও Sustainability Impact (Ch 5.2) কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <strong>সামাজিক প্রভাব:</strong> বাংলাদেশের গ্রামীণ ও উপজেলা স্বাস্থ্যকেন্দ্রে রেডিওলজিস্ট সংকট কমিয়ে দ্রুত ও স্বল্পখরচে টিবি-নিউমোনিয়া স্ক্রিনিং সম্ভব হবে।<br/>
+            <strong>পরিবেশ ও টেকসই উন্নয়ন:</strong> কাগজবিহীন ডিজিটাল PDF রিপোর্ট, আর মাত্র <strong>18.5 MB</strong> EfficientNet-B0 + CBAM মডেল সাধারণ CPU-তে চলায় বিদ্যুৎ খরচ ও কার্বন ফুটপ্রিন্ট অনেক কম।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">থিসিস Ch.5</span> ৫৬. প্রজেক্টের Financial / Budget Analysis (Ch 5.3) কী? ক্লাউড বনাম লোকাল খরচ কত?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            আমাদের আর্থিক বিশ্লেষণ অনুযায়ী নিজেরা হাই-এন্ড GPU সার্ভার কেনার (লোকাল হার্ডওয়্যার অ্যাপ্রোচ) চেয়ে ক্লাউড-ভিত্তিক ট্রেনিং ও ডিপ্লয়মেন্ট (Kaggle/Colab GPU + Streamlit Community Cloud) প্রায় <strong>৩ গুণ সাশ্রয়ী</strong> (প্রায় এক-তৃতীয়াংশ খরচ—যেমন টেবিল ৫.১/৫.২ অনুযায়ী ক্লাউড ~৪৭.৬ হাজার টাকা বনাম লোকাল ~১.৪১ লাখ টাকা)। তাই হাসপাতাল ও গবেষকদের জন্য এটি খুবই Cost-Effective।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">থিসিস Ch.5</span> ৫৭. এই প্রজেক্টটিকে কেন Complex Engineering Problem (EP / WK / EA1–EA5) বলা হচ্ছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            কারণ এতে একাধিক পরস্পরবিরোধী ইঞ্জিনিয়ারিং চ্যালেঞ্জ সমাধান করতে হয়েছে: (১) <strong>Conflicting Requirements:</strong> সর্বোচ্চ ক্লিনিক্যাল অ্যাকুরেসি (99.42%) বনাম গ্রামীণ CPU-তে কম সাইজ ও দ্রুত ল্যাটেন্সি (18.5 MB), (২) <strong>Depth of Knowledge (WK):</strong> ডিপ লার্নিং, CBAM গণিত, XAI গ্রেডিয়েন্ট, ও OOD কম্পিউটার ভিশন একত্র করা, (৩) <strong>EA1–EA5:</strong> ৮টি হাসপাতালের মাল্টি-সেন্টার ডেটা, ১৬,০১৬ ডুপ্লিকেট ক্লিনিং, ও সমাজের স্বাস্থ্যসেবায় সরাসরি প্রভাব।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="basic">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-basic">বেসিক</span><span class="qa-cat">নভেল্টি</span> ৫৮. আগের ১০টি পেপার ([5]–[14]) থেকে আপনার প্রজেক্টের মূল Novelty এক কথায় কীভাবে বলবেন?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            আগের ১০টি পেপারের একটিতেও একসাথে <strong>(১) Normal+TB+Pneumonia ৩-ক্লাস, (২) CBAM অ্যাটেনশন, (৩) ১৬,০১৬ MD5 ডুপ্লিকেট-মুক্ত ২২,৩৫৬ মাল্টি-সেন্টার ডেটা, (৪) OOD ভুল-ছবি ফিল্টার, (৫) ৪টি XAI হিটম্যাপ, এবং (৬) লাইভ ওয়েব পোর্টাল ও অটো PDF রিপোর্ট</strong> ছিল না—আমাদের সিস্টেম পুরো ক্লিনিক্যাল পাইপলাইন একসাথে সমাধান করেছে।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ইঞ্জিনিয়ারিং</span> ৫৯. `opencv-python-headless` এবং `sys.platform.startswith("linux")` গার্ড কেন ব্যবহার করা হয়েছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            লিনাক্স ক্লাউড সার্ভারে GUI ডিসপ্লে (X11/libGL) না থাকায় সাধারণ <code>opencv-python</code> ক্র্যাশ করে—তাই <code>opencv-python-headless</code> ও Matplotlib <code>Agg</code> ব্যাকএন্ড ব্যবহার করা হয়েছে। আর Debian <code>libglib</code> ctypes হটফিক্সকে <code>if sys.platform.startswith("linux"):</code> দিয়ে গার্ড করায় Windows লোকালহোস্টেও কোনো দেরি ছাড়াই তাৎক্ষণিক অ্যাপ চালু হয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ইঞ্জিনিয়ারিং</span> ৬০. `@st.cache_resource` এবং Dynamic `models/metrics_*.json` লোডিং-এর সুবিধা কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <code>@st.cache_resource</code> প্রতিটি <code>(backbone, use_cbam)</code> মডেল ওয়েট RAM-এ একবারই লোড করে—ফলে বারবার ছবি আপলোড করলেও CPU/RAM নষ্ট হয় না। আর Model Performance Hub হার্ডকোড না করে সরাসরি <code>models/metrics_*.json</code> ও <code>history_*.json</code> পড়ে চার্ট আঁকে—তাই নতুন মডেল ট্রেনিং করলেই ড্যাশবোর্ড অটো আপডেট হয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">টেস্টিং</span> ৬১. ৭.৪২ GB ডেটাসেট ছাড়াই কীভাবে Automated Unit Testing করা হয়েছে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <code>tests/test_framework.py</code>-এ হালকা ইন-মেমরি সিন্থেটিক ফিক্সচার (যেমন <code>torch.randn(2, 64, 14, 14)</code> ও নেগেটিভ নন-এক্স-রে অ্যারে) বানিয়ে CBAM আউটপুট শেপ, ৬টি মডেল লুপিং, OOD রিজেকশন এবং ReportLab PDF বাফার জেনারেশন কয়েক সেকেন্ডেই স্বয়ংক্রিয়ভাবে যাচাই করা হয়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">ইন্টিগ্রেশন</span> ৬২. এই সিস্টেমটিকে কি হাসপাতালের PACS/HMS সফটওয়্যারে যুক্ত করা যাবে?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            হ্যাঁ! এখনই আমাদের ৩টি ইন্টারফেস আছে: Streamlit ওয়েব ড্যাশবোর্ড (<code>app/app.py</code>), স্ট্যান্ডঅ্যালোন CLI ইঞ্জিন (<code>src/predict.py</code>), ও লোকাল Gradio UI। আর <code>docs/API_SPEC.md</code>-এ Phase-2-এর জন্য স্ট্যান্ডার্ড REST API ব্লুপ্রিন্ট (<code>GET /api/v1/health</code>, <code>GET /api/v1/models</code>, <code>POST /api/v1/predict</code>) প্রস্তুত করা আছে যাতে সহজেই PACS/HMS-এ যুক্ত করা যায়।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="mid">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-mid">ইন্টারমিডিয়েট</span><span class="qa-cat">সীমাবদ্ধতা</span> ৬৩. আপনার প্রজেক্টের প্রধান সীমাবদ্ধতা (Limitations) কী কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            ৩টি সৎ সীমাবদ্ধতা: (১) এটি ৩-ক্লাস Mutually Exclusive (একই রোগীর একসাথে TB + Pneumonia Co-infection আলাদাভাবে লেবেল করে না), (২) মূল্যায়নটি রেট্রোস্পেক্টিভ ওপেন-অ্যাক্সেস কোহর্টে করা—বাংলাদেশের হাসপাতালে এখনো Prospective Clinical Trial হয়নি, এবং (৩) এটি চূড়ান্ত ডাক্তার নয়, শুধু প্রাথমিক স্ক্রিনিং সহায়ক টুল।
+          </div>
+        </details>
+
+        <details class="qa-item" data-cat="thesis" data-level="adv">
+          <summary><span class="qa-q-left"><span class="lv-badge lv-adv">অ্যাডভান্সড</span><span class="qa-cat">ফিউচার ওয়ার্ক</span> ৬৪. ফাইনাল ডিফেন্স ও Q1/Q2 জার্নাল পেপারের জন্য পরবর্তী পরিকল্পনা কী?</span><span class="qa-plus">+</span></summary>
+          <div class="qa-ans">
+            <code>FUTURE_FEATURES.md</code> অনুযায়ী আমাদের ৫টি সুনির্দিষ্ট ধাপ: (১) <strong>5-Fold Stratified Cross-Validation</strong>, (২) <strong>McNemar টেস্ট ও Bootstrap 95% Confidence Interval</strong> পরিসংখ্যান যাচাই, (৩) <strong>Temperature Scaling</strong> দিয়ে প্রবাবিলিটি ক্যালিব্রেশন (ECE কমানো), (৪) সরাসরি <strong>DICOM (.dcm)</strong> ইনপুট ও <strong>FastAPI + ONNX</strong> এজ ডিপ্লয়মেন্ট, এবং (৫) বাংলাদেশের স্থানীয় হাসপাতালের এক্স-রে দিয়ে External Validation।
           </div>
         </details>
 

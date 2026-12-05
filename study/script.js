@@ -3,7 +3,7 @@
 
   const STORAGE_THEME = "tb_xai_study_theme_v3";
 
-  // 1. Light White Default + Optional Dark Toggle
+  // 1. Light White + Blue Default + Optional Dark Toggle
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(theme) {
     if (theme === "dark") {
@@ -80,12 +80,17 @@
     if (e.key === "Escape") closeLightbox();
   });
 
-  // 4. Docs Viva Q&A Search + Category Filter
+  // 4. Master Viva Q&A Search + Category + Level Filter + Expand/Collapse
   const qaSearch = document.getElementById("qaSearch");
   const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const levelBtns = Array.from(document.querySelectorAll(".level-btn"));
   const qaItems = Array.from(document.querySelectorAll(".qa-item"));
   const qaCount = document.getElementById("qaCount");
+  const expandAllBtn = document.getElementById("expandAllBtn");
+  const collapseAllBtn = document.getElementById("collapseAllBtn");
+
   let activeCat = "all";
+  let activeLevel = "all";
 
   function toBnDigits(num) {
     const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -98,10 +103,12 @@
 
     qaItems.forEach((item) => {
       const cat = item.getAttribute("data-cat") || "";
+      const lvl = item.getAttribute("data-level") || "";
       const text = item.textContent.toLowerCase();
       const matchCat = activeCat === "all" || cat === activeCat;
+      const matchLvl = activeLevel === "all" || lvl === activeLevel;
       const matchText = !q || text.includes(q);
-      const show = matchCat && matchText;
+      const show = matchCat && matchLvl && matchText;
       item.classList.toggle("hidden", !show);
       if (show) visible += 1;
     });
@@ -119,7 +126,29 @@
     });
   });
 
+  levelBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeLevel = btn.getAttribute("data-level") || "all";
+      levelBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      filterQA();
+    });
+  });
+
   if (qaSearch) {
     qaSearch.addEventListener("input", filterQA);
+  }
+
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", () => {
+      qaItems.forEach((item) => {
+        if (!item.classList.contains("hidden")) item.setAttribute("open", "");
+      });
+    });
+  }
+
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener("click", () => {
+      qaItems.forEach((item) => item.removeAttribute("open"));
+    });
   }
 })();
