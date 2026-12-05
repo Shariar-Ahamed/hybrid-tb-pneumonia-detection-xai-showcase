@@ -1,33 +1,33 @@
 // ==========================================================================
-// Pre-Defense Student Study Portal — Client-Side Interactivity
-// Works 100% offline or on GitHub Pages (zero external JS dependencies)
+// Clean White Editorial Study Portal — Client-Side Interactivity
+// Default: Light White Mode (Optional Night Mode saved in localStorage)
 // ==========================================================================
 
 (function () {
-  const STORAGE_THEME = "tb_xai_study_theme";
+  const STORAGE_THEME = "tb_xai_study_theme_v2";
   const STORAGE_CHECKS = "tb_xai_study_checks";
 
-  // 1. Theme Toggle (Dark / Light)
+  // 1. Theme Toggle (Default = Clean Light White)
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(mode) {
-    if (mode === "light") {
-      document.body.classList.add("light-mode");
-      if (themeBtn) themeBtn.textContent = "🌙 ডার্ক মোড";
+    if (mode === "dark") {
+      document.body.classList.add("dark-mode");
+      if (themeBtn) themeBtn.textContent = "লাইট মোড";
     } else {
-      document.body.classList.remove("light-mode");
-      if (themeBtn) themeBtn.textContent = "☀️ লাইট মোড";
+      document.body.classList.remove("dark-mode");
+      if (themeBtn) themeBtn.textContent = "নাইট মোড";
     }
   }
-  applyTheme(localStorage.getItem(STORAGE_THEME) || "dark");
+  applyTheme(localStorage.getItem(STORAGE_THEME) || "light");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = document.body.classList.contains("light-mode") ? "dark" : "light";
+      const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
       localStorage.setItem(STORAGE_THEME, next);
       applyTheme(next);
     });
   }
 
-  // 2. Section Tab Navigation (Desktop top tabs + Mobile bottom nav)
+  // 2. Section Tab Navigation (Desktop underline tabs + Mobile bottom bar)
   const sections = document.querySelectorAll(".section");
   const allNavBtns = document.querySelectorAll("[data-target]");
 
@@ -79,7 +79,7 @@
   });
   updateProgress();
 
-  // 4. Copy Buttons (Abstract, Fixes, Localhost Commands)
+  // 4. One-Click Copy Buttons
   document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetEl = document.getElementById(btn.getAttribute("data-copy-target"));
@@ -87,7 +87,7 @@
       const text = targetEl.innerText.trim();
       navigator.clipboard.writeText(text).then(() => {
         const orig = btn.textContent;
-        btn.textContent = "✅ কপি হয়ে গেছে!";
+        btn.textContent = "কপি হয়েছে";
         setTimeout(() => (btn.textContent = orig), 1800);
       });
     });
@@ -131,7 +131,7 @@
     });
   }
 
-  // 6. Viva Q&A Accordion, Category Filter, Search & Expand/Collapse All
+  // 6. Viva Q&A Accordion, Filter, Search & Expand All
   const qaItems = document.querySelectorAll(".qa-item");
   const searchInput = document.getElementById("vivaSearch");
   const filterBtns = document.querySelectorAll(".filter-btn");
@@ -172,7 +172,7 @@
     toggleAllBtn.addEventListener("click", () => {
       allExpanded = !allExpanded;
       qaItems.forEach((item) => item.classList.toggle("open", allExpanded));
-      toggleAllBtn.textContent = allExpanded ? "🔼 সব উত্তর লুকান (কুইজ মোড)" : "🔽 সব উত্তর দেখুন";
+      toggleAllBtn.textContent = allExpanded ? "সব উত্তর লুকান" : "সব উত্তর দেখুন";
     });
   }
 })();
