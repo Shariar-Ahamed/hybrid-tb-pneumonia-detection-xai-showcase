@@ -575,6 +575,45 @@
 
       </div>
 
+      <!-- Easy Summary Table: Main Job of Each of the 3 Models (Baseline vs +CBAM) -->
+      <h3 class="sub-title">৩টি মডেলের মূল কাজ ও পার্থক্য — একনজরে সহজ টেবিল</h3>
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>মডেল ফ্যামিলি</th>
+              <th>মূল কাজ / টেকনিক</th>
+              <th>Baseline (CBAM ছাড়া)</th>
+              <th>+CBAM যোগ করলে কী হয়</th>
+              <th>কোথায় সবচেয়ে সেরা</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>১. ResNet-50</strong><br/><code>98.6 MB</code></td>
+              <td><strong>Skip / Residual Connection</strong> (<code>F(x)+x</code>) দিয়ে ৫০টি গভীর লেয়ারে ফুসফুসের খুব সূক্ষ্ম রোগের প্যাটার্ন (TB গর্ত ও নিউমোনিয়ার ছোপ) শেখে।</td>
+              <td>খুব শক্তিশালী ফিচার বের করে, তবে পাঁজরের হাড়ের ছায়া কিছু ছবিতে বিভ্রান্তি করে (<strong>99.24%</strong>, ১৭ ভুল)।</td>
+              <td class="solve-cell">CBAM হাড়ের ছায়া বাদ দিয়ে রোগের জায়গায় ফোকাস করে &rarr; <strong>99.42%</strong> (মাত্র ১৩ ভুল, ২৩.৫% এরর কম, <strong>০টি TB&harr;Pneumonia ভুল</strong>)।</td>
+              <td><strong>সর্বোচ্চ অ্যাকুরেসি (Champion)</strong> — হাসপাতাল সার্ভার ও ক্লাউড ডায়াগনস্টিকসের জন্য সেরা।</td>
+            </tr>
+            <tr>
+              <td><strong>২. DenseNet-121</strong><br/><code>29.5&ndash;30 MB</code></td>
+              <td><strong>Dense Feature Reuse</strong> — প্রতিটি লেয়ার আগের সব লেয়ারের ফিচার একসাথে (concatenate) ব্যবহার করে, তাই কম প্যারামিটারেই চেস্ট এক্স-রে ভালো চেনে।</td>
+              <td>আগে থেকেই সব চ্যানেল শেয়ারড থাকায় একাই দারুণ ব্যালান্সড রেজাল্ট দেয় (<strong>99.24%</strong>, ১৭ ভুল)।</td>
+              <td>আগে থেকেই ঘন ফিচার শেয়ার করা থাকায় শেষে CBAM কিছু চ্যানেল চেপে দিলে স্কোর সামান্য কমে (<strong>98.57%</strong>, <code>-0.67%</code>)।</td>
+              <td><strong>মাঝারি সাইজের ব্যালান্সড Baseline</strong> — তুলনামূলক কম সাইজে উচ্চ অ্যাকুরেসি (CheXNet স্ট্যান্ডার্ড)।</td>
+            </tr>
+            <tr>
+              <td><strong>৩. EfficientNet-B0</strong><br/><code>18.5 MB</code></td>
+              <td><strong>Compound Scaling + MBConv</strong> দিয়ে নেটওয়ার্কের গভীরতা, প্রস্থ ও রেজুলেশন ব্যালান্স করে খুব কম মেমরি ও কম CPU-তে দ্রুত কাজ করে।</td>
+              <td>অনেক ছোট মডেল হওয়ায় একা কিছু জটিল এক্স-রেতে ভুল করে (<strong>98.30%</strong>, ৩৮ ভুল, ১০ ইপকে Early Stop)।</td>
+              <td class="solve-cell">CBAM যোগ করায় <strong>সবচেয়ে বড় উন্নতি</strong> হয় &rarr; <strong>98.79%</strong> (ভুল কমে ২৭, <strong>+0.49% বুস্ট ও ২৮.৯% এরর রিডাকশন</strong>)।</td>
+              <td><strong>লাইটওয়েট এজ চ্যাম্পিয়ন</strong> — গ্রামীণ ক্লিনিকের সাধারণ CPU ল্যাপটপ বা মোবাইলের জন্য সেরা।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <!-- Complete 6-Model Benchmark Table -->
       <h3 class="sub-title">সব ৬টি মডেলের একনজরে ফলাফল (Test Set: N = 2,236)</h3>
       <div class="table-wrap">
