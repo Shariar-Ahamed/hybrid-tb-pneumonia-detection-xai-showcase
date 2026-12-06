@@ -21,7 +21,8 @@
         <a class="nav-link" href="#sec-img">০৩. ইমেজ প্রসেসিং</a>
         <a class="nav-link" href="#sec-models">০৪. মডেল ব্যাখ্যা</a>
         <a class="nav-link" href="#sec-xai">০৫. XAI ও PDF</a>
-        <a class="nav-link" href="#sec-viva">০৬. ডক্স ভাইভা ব্যাংক</a>
+        <a class="nav-link" href="#sec-viva">০৬. ৬৪টি বিস্তারিত</a>
+        <a class="nav-link" href="#sec-short">০৭. ৫০টি শর্ট প্রশ্ন</a>
       </div>
       <button class="theme-btn" id="themeToggle" type="button">Dark</button>
     </div>
@@ -1248,6 +1249,84 @@
           </div>
         </details>
 
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 07: 50 RAPID-FIRE SHORT QUESTIONS & 1-LINE ANSWERS
+         ================================================================ -->
+    <section class="section" id="sec-short">
+      <div class="section-head">
+        <span class="sec-num">০৭</span>
+        <h2>স্যারদের ৫০টি শর্ট প্রশ্ন ও ১-লাইনের উত্তর <span class="sec-en">(50 Rapid-Fire Q&amp;A)</span></h2>
+      </div>
+
+      <p class="lead-p">
+        ডিফেন্সের ঠিক আগে ৩–৪ মিনিটে চোখ বুলানোর জন্য—প্রতিটি প্রশ্নের সবচেয়ে ছোট, নিখুঁত ও সরাসরি উত্তর এক টেবিলে সাজানো।
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 48px;">নং</th>
+              <th style="width: 42%;">স্যারের শর্ট প্রশ্ন</th>
+              <th>১-লাইনের স্মার্ট উত্তর</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>০১</strong></td><td>প্রজেক্টের নাম কী?</td><td><strong>HybridTBPredictor</strong> — CNN + CBAM + XAI ভিত্তিক TB ও Pneumonia স্ক্রিনিং সিস্টেম।</td></tr>
+            <tr><td><strong>০২</strong></td><td>কয়টি ক্লাস শনাক্ত করে?</td><td>৩টি ক্লাস: <code>0 = Normal</code>, <code>1 = Tuberculosis (TB)</code>, <code>2 = Pneumonia</code>।</td></tr>
+            <tr><td><strong>০৩</strong></td><td>চ্যাম্পিয়ন Proposed Model কোনটি?</td><td><strong>ResNet-50 + CBAM</strong> — Accuracy <strong>99.42%</strong>, AUC <strong>0.9999</strong>।</td></tr>
+            <tr><td><strong>০৪</strong></td><td>সবচেয়ে হালকা (Edge) মডেল কোনটি?</td><td><strong>EfficientNet-B0 + CBAM</strong> — ফাইল সাইজ মাত্র <strong>18.5 MB</strong>, Accuracy <strong>98.79%</strong>।</td></tr>
+            <tr><td><strong>০৫</strong></td><td>মোট কয়টি মডেল ট্রেইন ও তুলনা করেছেন?</td><td><strong>৬টি মডেল</strong> — ৩টি CNN ব্যাকবোন &times; (Baseline এবং <code>+CBAM</code>)।</td></tr>
+            <tr><td><strong>০৬</strong></td><td>৩টি ব্যাকবোনের নাম কী কী?</td><td><code>ResNet-50</code>, <code>DenseNet-121</code> এবং <code>EfficientNet-B0</code>।</td></tr>
+            <tr><td><strong>০৭</strong></td><td>মোট কাঁচা ছবি ও ক্লিন ছবি কতটি?</td><td>কাঁচা <strong>৩৮,৩৭২টি</strong> &rarr; <strong>১৬,০১৬টি</strong> ডুপ্লিকেট বাদ দিয়ে চূড়ান্ত <strong>২২,৩৫৬টি</strong>।</td></tr>
+            <tr><td><strong>০৮</strong></td><td>কতটি হাসপাতাল ও মহাদেশের ডেটা?</td><td>৪ মহাদেশের <strong>৮টি পিয়ার-রিভিউড ক্লিনিক্যাল কোহর্ট</strong> থেকে সংগৃহীত।</td></tr>
+            <tr><td><strong>০৯</strong></td><td>ডুপ্লিকেট বাদ দেওয়ার পদ্ধতি কী?</td><td><strong>128-bit MD5 ক্রিপ্টোগ্রাফিক হ্যাশ</strong> দিয়ে হুবহু কপি বাদ দেওয়া হয়েছে।</td></tr>
+            <tr><td><strong>১০</strong></td><td>কোন ক্লাসে কতটি ছবি আছে?</td><td>Normal <strong>৯,২৮৫</strong> (41.53%), TB <strong>৭,৪৮১</strong> (33.46%), Pneumonia <strong>৫,৫৯০</strong> (25.01%)।</td></tr>
+            <tr><td><strong>১১</strong></td><td>ডেটাসেট স্প্লিট রেশিও কত?</td><td>Stratified <strong>85% Train (19,002)</strong> / <strong>5% Val (1,118)</strong> / <strong>10% Test (2,236)</strong>।</td></tr>
+            <tr><td><strong>১২</strong></td><td>Stratified Split মানে কী?</td><td>Train, Val ও Test—তিন ভাগেই ৩টি ক্লাসের শতকরা অনুপাত হুবহু সমান রাখা।</td></tr>
+            <tr><td><strong>১৩</strong></td><td>মডেলের ইনপুট ইমেজ সাইজ কত?</td><td><code>224 &times; 224 &times; 3</code> (RGB ৩ চ্যানেল)।</td></tr>
+            <tr><td><strong>১৪</strong></td><td>এক্স-রেকে ৩-চ্যানেল RGB করা হলো কেন?</td><td>ImageNet প্রি-ট্রেইনড CNN ব্যাকবোনগুলো ৩-চ্যানেল ইনপুট প্রত্যাশা করে বলে।</td></tr>
+            <tr><td><strong>১৫</strong></td><td>কোন Normalization ব্যবহার হয়েছে?</td><td><strong>ImageNet Normalization</strong> (<code>mean=[0.485,0.456,0.406]</code>, <code>std=[0.229,0.224,0.225]</code>)।</td></tr>
+            <tr><td><strong>১৬</strong></td><td>ট্রেনিংয়ে কী কী অগমেন্টেশন ছিল?</td><td>শুধু Train ডেটায় <code>RandomRotation(&plusmn;15&deg;)</code> এবং <code>RandomHorizontalFlip(p=0.5)</code>।</td></tr>
+            <tr><td><strong>১৭</strong></td><td>Vertical Flip বা GAN/SMOTE নয় কেন?</td><td>Vertical Flip ফুসফুস উল্টে দেয়, আর GAN/SMOTE নকল অ্যানাটমিক্যাল দাগ তৈরি করে।</td></tr>
+            <tr><td><strong>১৮</strong></td><td>ক্লাস ইমব্যালান্স কীভাবে সামাল দিয়েছেন?</td><td><strong>Inverse-Frequency Class-Weighted Cross-Entropy Loss</strong> (<code>w_c = N_train / (3 &times; N_c)</code>)।</td></tr>
+            <tr><td><strong>১৯</strong></td><td>CBAM-এর পূর্ণরূপ কী?</td><td><strong>Convolutional Block Attention Module</strong> (Woo et al., ECCV 2018)।</td></tr>
+            <tr><td><strong>২০</strong></td><td>CBAM-এর দুটি ধাপ কী ও কোনটার কাজ কী?</td><td>আগে <strong>Channel Attention</strong> (কী ফিচার জরুরি), পরে <strong>Spatial Attention</strong> (ফুসফুসের কোথায় সমস্যা)।</td></tr>
+            <tr><td><strong>২১</strong></td><td>এক্স-রেতে CBAM মূলত কী সমস্যা কমায়?</td><td><strong>পাঁজরের হাড়ের ছায়া (rib shadows)</strong> বাদ দিয়ে ফুসফুসের রোগের দাগে ফোকাস করে।</td></tr>
+            <tr><td><strong>২২</strong></td><td>CBAM-এ Reduction Ratio ও Kernel কত?</td><td>Reduction Ratio <code>r = 16</code> এবং Spatial Conv Kernel <code>7 &times; 7</code> (<code>padding = 3</code>)।</td></tr>
+            <tr><td><strong>২৩</strong></td><td>Classification Head-এর লেয়ারগুলো কী?</td><td><code>GAP &rarr; Linear(256) &rarr; BatchNorm1d &rarr; ReLU &rarr; Dropout(0.4) &rarr; Linear(3)</code>।</td></tr>
+            <tr><td><strong>২৪</strong></td><td>Dropout(0.4) কেন দেওয়া হয়েছে?</td><td>ট্রেনিংয়ে ৪০% নিউরন র‍্যান্ডমলি বন্ধ রেখে <strong>Overfitting</strong> আটকাতে।</td></tr>
+            <tr><td><strong>২৫</strong></td><td>কোন Optimizer ও Learning Rate ছিল?</td><td><strong>AdamW</strong> অপটিমাইজার (<code>lr = 1e-4</code>, <code>weight_decay = 1e-4</code>)।</td></tr>
+            <tr><td><strong>২৬</strong></td><td>LR Scheduler ও Early Stopping কী ছিল?</td><td><code>ReduceLROnPlateau(factor=0.5, patience=2)</code> ও Early Stopping <code>patience = 4</code> (Max 15 ইপক)।</td></tr>
+            <tr><td><strong>২৭</strong></td><td>ResNet-50 + CBAM কোন ইপকে সেরা হয়?</td><td><strong>Epoch 12</strong>-এ সেরা Validation Loss <strong>0.0334</strong> পাওয়া গেছে।</td></tr>
+            <tr><td><strong>২৮</strong></td><td>চ্যাম্পিয়ন মডেলের Sensitivity ও Specificity কত?</td><td>Macro Sensitivity <strong>99.38%</strong> এবং Macro Specificity <strong>99.68%</strong>।</td></tr>
+            <tr><td><strong>২৯</strong></td><td>২,২৩৬টি টেস্ট ছবিতে মোট ভুল কয়টি?</td><td>মাত্র <strong>১৩টি ভুল</strong>—যার মধ্যে <strong>TB&harr;Pneumonia ক্রস-এরর ০টি</strong>!</td></tr>
+            <tr><td><strong>৩০</strong></td><td>CBAM-এ সবচেয়ে বড় উন্নতি কোন মডেলে?</td><td><strong>EfficientNet-B0</strong>-তে: 98.30% &rarr; <strong>98.79%</strong> (+0.49% বুস্ট, ২৮.৯% এরর কম)।</td></tr>
+            <tr><td><strong>৩১</strong></td><td>DenseNet-121 + CBAM-এ ০.৬৭% কমল কেন?</td><td>DenseNet-এ আগেই ঘন ফিচার-রিইউজ থাকায় শেষে CBAM চ্যানেল চেপে দিলে কিছু তথ্য কমে।</td></tr>
+            <tr><td><strong>৩২</strong></td><td>EfficientNet Baseline ১০ ইপকে থামল কেন?</td><td>সেরা Val Loss ছিল <strong>Epoch 6</strong>-এ; পরের ৪ ইপকে উন্নতি না হওয়ায় Epoch 10-এ Early Stop হয়েছে।</td></tr>
+            <tr><td><strong>৩৩</strong></td><td>OOD-এর পূর্ণরূপ ও কাজ কী?</td><td><strong>Out-of-Distribution Validation</strong> — সেলফি, রঙিন বা নন-এক্স-রে ছবি শুরুতেই ব্লক করে।</td></tr>
+            <tr><td><strong>৩৪</strong></td><td>OOD Validator-এর ৩টি গেট কী কী?</td><td>Grayscale <code>Std-Dev &ge; 15</code>, <code>Sobel Edge SSIM &ge; 0.14</code>, এবং <code>Profile Corr &ge; -0.15</code>।</td></tr>
+            <tr><td><strong>৩৫</strong></td><td>Train DataLoader-এ `drop_last=True` কেন?</td><td>শেষ ব্যাচে ১টি ছবি থাকলে <code>BatchNorm1d</code>-এর ক্র্যাশ এড়াতে।</td></tr>
+            <tr><td><strong>৩৬</strong></td><td>কোডে `seed = 42` কেন দেওয়া আছে?</td><td>ডেটা স্প্লিট ও ট্রেনিং ফলাফলের ১০০% <strong>Reproducibility</strong> নিশ্চিত করতে।</td></tr>
+            <tr><td><strong>৩৭</strong></td><td>লাইভ অ্যাপে কয়টি XAI আছে ও নাম কী?</td><td>৪টি: <strong>Grad-CAM</strong>, <strong>Grad-CAM++</strong>, <strong>Guided Backpropagation</strong>, ও <strong>Vanilla Saliency</strong>।</td></tr>
+            <tr><td><strong>৩৮</strong></td><td>Grad-CAM বনাম Grad-CAM++-এর পার্থক্য কী?</td><td>Grad-CAM++ পিক্সেল-ওয়াইজ ২য়/৩য় অর্ডার ওয়েট দিয়ে <strong>একাধিক ছড়ানো দাগ</strong> ভালো ধরে।</td></tr>
+            <tr><td><strong>৩৯</strong></td><td>লাইভ অ্যাপে Score-CAM না দিয়ে ৪ XAI কেন?</td><td>Score-CAM-এ শত শত forward pass লাগে (CPU-তে স্লো); ৪ গ্রেডিয়েন্ট XAI ১–৩ সেকেন্ডে চলে।</td></tr>
+            <tr><td><strong>৪০</strong></td><td>লাইভ Counterpart Ablation কী দেখায়?</td><td>একই ব্যাকবোনের Hybrid ও Baseline একসাথে চালিয়ে কনফিডেন্স পার্থক্য (<code>&Delta;%</code>) দেখায়।</td></tr>
+            <tr><td><strong>৪১</strong></td><td>PDF রিপোর্ট কীভাবে তৈরি হয়?</td><td><strong>ReportLab</strong> দিয়ে সরাসরি RAM-এ (<code>io.BytesIO</code>, ডিস্ক ফাইল ছাড়াই) <strong>BST (UTC+6)</strong> সময়সহ।</td></tr>
+            <tr><td><strong>৪২</strong></td><td>প্রজেক্টের মূল টেক স্ট্যাক কী কী?</td><td>Python, PyTorch, Torchvision, <code>pytorch-grad-cam</code>, OpenCV-headless, Streamlit, ReportLab।</td></tr>
+            <tr><td><strong>৪৩</strong></td><td>`opencv-python-headless` কেন নেওয়া হলো?</td><td>লিনাক্স ক্লাউড সার্ভারে GUI/X11 না থাকায় সাধারণ OpenCV-এর ক্র্যাশ এড়াতে।</td></tr>
+            <tr><td><strong>৪৪</strong></td><td>অ্যাপটি কোথায় হোস্ট ও CPU সময় কত?</td><td><strong>Streamlit Community Cloud</strong>-এ; সাধারণ CPU-তেই পুরো অ্যানালাইসিস <strong>১–৩ সেকেন্ডে</strong> হয়।</td></tr>
+            <tr><td><strong>৪৫</strong></td><td>UI স্লাইডার বদলালে কি AI রেজাল্ট বদলায়?</td><td><strong>না</strong>, এটি Non-Destructive—AI সবসময় আসল অপরিবর্তিত এক্স-রে দেখে।</td></tr>
+            <tr><td><strong>৪৬</strong></td><td>আগের ১০ পেপার থেকে মূল পার্থক্য কী?</td><td>একসাথে <strong>৩-ক্লাস + CBAM + MD5 ক্লিনিং + OOD ফিল্টার + ৪ XAI + ওয়েব অ্যাপ ও অটো PDF</strong>।</td></tr>
+            <tr><td><strong>৪৭</strong></td><td>কেন ViT / Swin Transformer নেওয়া হয়নি?</td><td>Transformer ভারী ও GPU-নির্ভর; আমাদের CNN + CBAM হালকা CPU-তেই ৯৯.৪২% দেয়।</td></tr>
+            <tr><td><strong>৪৮</strong></td><td>কোন Engineering Standards মানা হয়েছে?</td><td><code>IEEE Std 730</code>, <code>ISO/IEC 25010</code>, <code>IEEE 754</code>, <code>DICOM PS 3.1&ndash;3.20</code> এবং <code>HTTPS/TLS</code>।</td></tr>
+            <tr><td><strong>৪৯</strong></td><td>ক্লাউড বনাম লোকাল GPU খরচের পার্থক্য কী?</td><td>ক্লাউড ট্রেনিং ও ডিপ্লয়মেন্টে লোকাল GPU সার্ভারের তুলনায় প্রায় <strong>৩ গুণ কম খরচ</strong> হয়।</td></tr>
+            <tr><td><strong>৫০</strong></td><td>প্রধান সীমাবদ্ধতা ও ফিউচার ওয়ার্ক কী?</td><td>Co-infection (Multi-label Sigmoid), 5-Fold CV, DICOM সাপোর্ট ও বাংলাদেশি হাসপাতালে Clinical Validation।</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
