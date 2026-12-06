@@ -22,7 +22,7 @@
         <a class="nav-link" href="#sec-models">০৪. মডেল ব্যাখ্যা</a>
         <a class="nav-link" href="#sec-xai">০৫. XAI ও PDF</a>
         <a class="nav-link" href="#sec-viva">০৬. ৬৪টি বিস্তারিত</a>
-        <a class="nav-link" href="#sec-short">০৭. ৫০টি শর্ট প্রশ্ন</a>
+        <a class="nav-link" href="#sec-short">০৭. ১০০টি শর্ট প্রশ্ন</a>
       </div>
       <button class="theme-btn" id="themeToggle" type="button">Dark</button>
     </div>
@@ -1258,7 +1258,7 @@
     <section class="section" id="sec-short">
       <div class="section-head">
         <span class="sec-num">০৭</span>
-        <h2>স্যারদের ৫০টি শর্ট প্রশ্ন ও ১-লাইনের উত্তর <span class="sec-en">(50 Rapid-Fire Q&amp;A)</span></h2>
+        <h2>স্যারদের ১০০টি শর্ট প্রশ্ন ও ১-লাইনের উত্তর <span class="sec-en">(100 Rapid-Fire Q&amp;A)</span></h2>
       </div>
 
       <p class="lead-p">
@@ -1325,6 +1325,56 @@
             <tr><td><strong>৪৮</strong></td><td>কোন Engineering Standards মানা হয়েছে?</td><td><code>IEEE Std 730</code>, <code>ISO/IEC 25010</code>, <code>IEEE 754</code>, <code>DICOM PS 3.1&ndash;3.20</code> এবং <code>HTTPS/TLS</code>।</td></tr>
             <tr><td><strong>৪৯</strong></td><td>ক্লাউড বনাম লোকাল GPU খরচের পার্থক্য কী?</td><td>ক্লাউড ট্রেনিং ও ডিপ্লয়মেন্টে লোকাল GPU সার্ভারের তুলনায় প্রায় <strong>৩ গুণ কম খরচ</strong> হয়।</td></tr>
             <tr><td><strong>৫০</strong></td><td>প্রধান সীমাবদ্ধতা ও ফিউচার ওয়ার্ক কী?</td><td>Co-infection (Multi-label Sigmoid), 5-Fold CV, DICOM সাপোর্ট ও বাংলাদেশি হাসপাতালে Clinical Validation।</td></tr>
+            <tr><td><strong>৫১</strong></td><td>Convolution লেয়ারের মূল কাজ কী?</td><td>ছবির ওপর ছোট ফিল্টার (kernel) ঘুরিয়ে এজ, টেক্সচার ও রোগের প্যাটার্ন (Feature Map) বের করা।</td></tr>
+            <tr><td><strong>৫২</strong></td><td>Padding ও Stride কী?</td><td>Padding চারপাশে ০ যোগ করে সাইজ ধরে রাখে; Stride ঠিক করে ফিল্টার কত পিক্সেল করে এগোবে।</td></tr>
+            <tr><td><strong>৫৩</strong></td><td>ReLU ফাংশনের সূত্র ও কাজ কী?</td><td><code>ReLU(x) = max(0, x)</code> — নেগেটিভ মান ০ করে ও মডেলে নন-লিনিয়ারিটি যোগ করে।</td></tr>
+            <tr><td><strong>৫৪</strong></td><td>Sigmoid ফাংশন কোথায় ব্যবহৃত হয়েছে?</td><td>CBAM-এর Channel ও Spatial Attention-এ <code>0</code> থেকে <code>1</code> এর মধ্যে গুরুত্ব (gate weight) বানাতে।</td></tr>
+            <tr><td><strong>৫৫</strong></td><td>Softmax ফাংশনের কাজ কী?</td><td>৩টি ক্লাসের কাঁচা Logits-কে প্রবাবিলিটিতে (<code>0%&ndash;100%</code>, যোগফল <code>1</code>) রূপান্তর করে।</td></tr>
+            <tr><td><strong>৫৬</strong></td><td>GAP (Global Average Pooling) কেন ভালো?</td><td>প্রতিটি <code>7&times;7</code> ফিচার ম্যাপকে ১টি গড়ে নামিয়ে প্যারামিটার কমায় ও Overfitting আটকায়।</td></tr>
+            <tr><td><strong>৫৭</strong></td><td>BatchNorm1d কীভাবে সাহায্য করে?</td><td>প্রতিটি ব্যাচের অ্যাক্টিভেশন নরমালাইজ করে ট্রেনিং দ্রুত ও স্থিতিশীল করে।</td></tr>
+            <tr><td><strong>৫৮</strong></td><td>Vanishing Gradient সমস্যা কী?</td><td>গভীর নেটওয়ার্কে ব্যাকপ্রপাগেশনে গ্রেডিয়েন্ট প্রায় ০ হয়ে শুরুর লেয়ারগুলোর শেখা থেমে যাওয়া।</td></tr>
+            <tr><td><strong>৫৯</strong></td><td>ResNet-50 কীভাবে এটি সমাধান করে?</td><td><strong>Skip / Residual Connection</strong> (<code>y = F(x) + x</code>) দিয়ে গ্রেডিয়েন্ট সরাসরি পেছনে পাঠিয়ে।</td></tr>
+            <tr><td><strong>৬০</strong></td><td>ResNet-50-এর চ্যানেল ও প্যারামিটার কত?</td><td>শেষ লেয়ারে <code>2,048</code> চ্যানেল; +CBAM-এ <strong>24.56M প্যারামিটার</strong> (<code>98.6 MB</code>)।</td></tr>
+            <tr><td><strong>৬১</strong></td><td>DenseNet-121-এর চ্যানেল ও প্যারামিটার কত?</td><td><code>1,024</code> চ্যানেল; Baseline <strong>7.22M</strong> (<code>29.5 MB</code>), +CBAM <strong>7.35M</strong> (<code>30.0 MB</code>)।</td></tr>
+            <tr><td><strong>৬২</strong></td><td>EfficientNet-B0-এর চ্যানেল ও প্যারামিটার কত?</td><td><code>1,280</code> চ্যানেল; Baseline <strong>4.34M</strong> (<code>17.7 MB</code>), +CBAM <strong>4.54M</strong> (<code>18.5 MB</code>)।</td></tr>
+            <tr><td><strong>৬৩</strong></td><td>CBAM যোগ করলে ResNet-50-এ ওভারহেড কত?</td><td>মাত্র <strong>+0.53M প্যারামিটার</strong> ও <strong>+2.1 MB</strong> সাইজ (মাত্র ২.২% বৃদ্ধি)।</td></tr>
+            <tr><td><strong>৬৪</strong></td><td>DenseNet Baseline বনাম ResNet Baseline কত?</td><td>দুটোই সমান <strong>99.24%</strong> (১৭ ভুল), তবে DenseNet ৩ গুণ ছোট (<code>29.5 MB</code> বনাম <code>96.5 MB</code>)।</td></tr>
+            <tr><td><strong>৬৫</strong></td><td>ResNet-50-এ CBAM দেওয়ায় ভুল কত % কমেছে?</td><td>১৭টি থেকে ১৩টি—অর্থাৎ <strong>২৩.৫% এরর রিডাকশন</strong> (99.24% &rarr; <strong>99.42%</strong>)।</td></tr>
+            <tr><td><strong>৬৬</strong></td><td>ResNet-50 + CBAM-এর ১৩টি ভুলের ব্রেকডাউন কী?</td><td>Normal&rarr;Pneumonia ৩টি, TB&rarr;Normal ৭টি, Pneumonia&rarr;Normal ৩টি; <strong>TB&harr;Pneumonia = ০টি</strong>।</td></tr>
+            <tr><td><strong>৬৭</strong></td><td>Backpropagation কী?</td><td>Loss থেকে চেইন রুল দিয়ে উল্টো পথে গ্রেডিয়েন্ট বের করে প্রতিটি ওয়েট আপডেট করার পদ্ধতি।</td></tr>
+            <tr><td><strong>৬৮</strong></td><td>Weight Decay কী কাজ করে?</td><td>বড় ওয়েটগুলোকে পেনাল্টি দিয়ে (L2 রেগুলারাইজেশন) মডেলকে সিম্পল রাখে ও Overfitting কমায়।</td></tr>
+            <tr><td><strong>৬৯</strong></td><td>Learning Rate বেশি বা কম হলে কী হয়?</td><td>বেশি হলে লস অস্থির হয়ে কনভার্জ করে না; খুব কম হলে ট্রেনিং ধীর হয় বা লোকাল মিনিমায় আটকায়।</td></tr>
+            <tr><td><strong>৭০</strong></td><td>Batch Size ছোট বা বড় হলে কী হয়?</td><td>ছোট হলে গ্রেডিয়েন্ট নয়েজি ও ধীর হয়; বড় হলে GPU মেমরি বেশি লাগে ও জেনারালাইজেশন কমতে পারে।</td></tr>
+            <tr><td><strong>৭১</strong></td><td>১৫ ইপকের বেশি ট্রেনিং দেওয়া হয়নি কেন?</td><td>১২–১৪ ইপকেই Validation Loss সর্বনিম্ন (<code>0.0334</code>) হয়ে কনভার্জ করেছে; বেশি ইপকে Overfitting বাড়ত।</td></tr>
+            <tr><td><strong>৭২</strong></td><td>False Positive বনাম False Negative কোনটি বেশি ঝুঁকিপূর্ণ?</td><td><strong>False Negative (FN)</strong>—আসল TB রোগীকে "সুস্থ" বললে চিকিৎসা না পেয়ে রোগ অন্যদের ছড়াবে।</td></tr>
+            <tr><td><strong>৭৩</strong></td><td>Precision-এর সূত্র ও অর্থ কী?</td><td><code>TP / (TP + FP)</code> — মডেল যাদের রোগী বলেছে, তাদের কত % সত্যিই রোগী।</td></tr>
+            <tr><td><strong>৭৪</strong></td><td>F1-Score কেন ব্যবহার করা হয়?</td><td>Precision ও Recall (Sensitivity)-এর ভারসাম্যপূর্ণ Harmonic Mean মাপার জন্য।</td></tr>
+            <tr><td><strong>৭৫</strong></td><td>ROC Curve-এর X-অক্ষ ও Y-অক্ষ কী?</td><td>X-অক্ষে <strong>False Positive Rate (1 &minus; Specificity)</strong>, Y-অক্ষে <strong>True Positive Rate (Sensitivity)</strong>।</td></tr>
+            <tr><td><strong>৭৬</strong></td><td>One-vs-Rest (OvR) AUC কী?</td><td>৩-ক্লাস প্রবলেমে প্রতিটি ক্লাসকে বাকি ২টির বিপরীতে ধরে ৩টি AUC বের করে গড় করা।</td></tr>
+            <tr><td><strong>৭৭</strong></td><td>Data Leakage কীভাবে আটকানো হয়েছে?</td><td>ডেটা স্প্লিট করার <strong>আগেই</strong> MD5 হ্যাশ দিয়ে ১৬,০১৬টি ডুপ্লিকেট বাদ দিয়ে।</td></tr>
+            <tr><td><strong>৭৮</strong></td><td>MD5 হ্যাশ কীভাবে ডুপ্লিকেট ধরে?</td><td>ছবির বাইট থেকে ১২৮-বিট ইউনিক ফিঙ্গারপ্রিন্ট বানায়; দুই ছবির হ্যাশ এক হলেই কপি ধরা পড়ে।</td></tr>
+            <tr><td><strong>৭৯</strong></td><td><code>metadata.csv</code> ফাইলটির কাজ কী?</td><td>২২,৩৫৬টি ছবির পাথ, হাসপাতালের উৎস, ক্লাস লেবেল ও <code>85/5/10</code> স্প্লিট এক ফাইলে রাখা।</td></tr>
+            <tr><td><strong>৮০</strong></td><td>ডেটাসেটের TB রোগীরা কীভাবে নিশ্চিতকৃত ছিল?</td><td><strong>Bactec MGIT লিকুইড কালচার</strong>, <strong>GeneXpert MTB/RIF</strong> টেস্ট ও রেডিওলজিস্টদের দ্বারা।</td></tr>
+            <tr><td><strong>৮১</strong></td><td>এক্স-রেতে TB বনাম Pneumonia-র অবস্থান কী?</td><td>TB বেশি হয় ফুসফুসের <strong>উপরের অংশে (apex/upper lobe)</strong>; Pneumonia বেশি হয় <strong>নিচে বা মাঝখানে</strong> ঘন ছোপে।</td></tr>
+            <tr><td><strong>৮২</strong></td><td>Shortcut Learning কী ও XAI কীভাবে ধরে?</td><td>মডেল ফুসফুসের বদলে কোণার লেখা/মার্কার দেখে উত্তর দিলে তাকে Shortcut Learning বলে; XAI হিটম্যাপে এটি ধরা পড়ে।</td></tr>
+            <tr><td><strong>৮৩</strong></td><td>Guided Backprop-এ ReLU কীভাবে বদলায়?</td><td>ফরওয়ার্ড ও ব্যাকওয়ার্ড—দুই পথেই শুধু <code>&gt; 0</code> পজিটিভ সিগন্যাল পাস হয়, নেগেটিভ ০ করে।</td></tr>
+            <tr><td><strong>৮৪</strong></td><td>Guided Backprop-এ <code>finally</code> ব্লক কেন?</td><td>ক্যাশড মডেল থেকে PyTorch হুক পরিষ্কার করে মেমরি লিক ও পরের প্রেডিকশনের বাগ আটকাতে।</td></tr>
+            <tr><td><strong>৮৫</strong></td><td>Vanilla Saliency Map কোন কালারম্যাপে দেখায়?</td><td>OpenCV <code>COLORMAP_HOT</code> (৬৫% আসল এক্স-রে + ৩৫% থার্মাল ওভারলে)।</td></tr>
+            <tr><td><strong>৮৬</strong></td><td>OOD Validator-এ Sobel Filter কী করে?</td><td>ছবির X ও Y গ্রেডিয়েন্ট বের করে পাঁজর ও ফুসফুসের গঠনগত বর্ডার (Edges) শনাক্ত করে।</td></tr>
+            <tr><td><strong>৮৭</strong></td><td>SSIM-এর পূর্ণরূপ ও কাজ কী?</td><td><strong>Structural Similarity Index</strong> — আপলোড ছবির এজ <code>cxr_template.png</code>-এর সাথে কতটা মিলেছে (<code>&ge; 0.14</code>)।</td></tr>
+            <tr><td><strong>৮৮</strong></td><td>Pearson Profile Correlation কী যাচাই করে?</td><td>ছবির রো ও কলাম ব্রাইটনেস প্রোফাইল আদর্শ চেস্ট এক্স-রের অ্যানাটমির সাথে মিলছে কি না (<code>r &ge; -0.15</code>)।</td></tr>
+            <tr><td><strong>৮৯</strong></td><td><code>@st.cache_resource</code>-এর কাজ কী?</td><td>মডেল ওয়েট RAM-এ একবারই লোড রাখে—ফলে বারবার রিলোড না হয়ে ১–২ সেকেন্ডে রেজাল্ট দেয়।</td></tr>
+            <tr><td><strong>৯০</strong></td><td>ইন-মেমরি PDF (<code>io.BytesIO</code>)-এর সুবিধা কী?</td><td>সার্ভার ডিস্কে কোনো রোগীর ছবি/PDF সেভ হয় না—প্রাইভেসি রক্ষা হয় ও ক্লাউড স্টোরেজ ভরে না।</td></tr>
+            <tr><td><strong>৯১</strong></td><td>PDF রিপোর্টে কী কী তথ্য থাকে?</td><td>প্রেডিকশন, কনফিডেন্স %, XAI হিটম্যাপ, বাংলাদেশ সময় (<strong>BST UTC+6</strong>), ডিসক্লেইমার ও স্বাক্ষরের জায়গা।</td></tr>
+            <tr><td><strong>৯২</strong></td><td>CLI (<code>src/predict.py</code>) ও Web App-এর পার্থক্য কী?</td><td>Web App ডাক্তারদের ইন্টারঅ্যাক্টিভ স্ক্রিনিংয়ের জন্য; CLI টার্মিনালে ব্যাচ অটোমেশন ও অফলাইন টেস্টের জন্য।</td></tr>
+            <tr><td><strong>৯৩</strong></td><td>Model Performance Hub কীভাবে ডেটা দেখায়?</td><td><code>models/metrics_*.json</code> ও <code>history_*.json</code> সরাসরি পড়ে ৬টি মডেলের কার্ড ও চার্ট অটো আঁকে।</td></tr>
+            <tr><td><strong>৯৪</strong></td><td><code>sys.platform.startswith("linux")</code> গার্ড কেন?</td><td>লিনাক্সের Debian <code>libglib</code> ফিক্স শুধু লিনাক্সে চালিয়ে Windows লোকালহোস্টে দ্রুত স্টার্টআপ নিশ্চিত করতে।</td></tr>
+            <tr><td><strong>৯৫</strong></td><td>৭.৪২ GB ডেটা ছাড়াই Unit Test কীভাবে চলে?</td><td><code>tests/test_framework.py</code> হালকা ইন-মেমরি সিন্থেটিক টেনসর ও নন-এক্স-রে অ্যারে দিয়ে সব যাচাই করে।</td></tr>
+            <tr><td><strong>৯৬</strong></td><td>Patient De-identification মানে কী?</td><td>রোগীর নাম, বয়স, এনআইডি ও হাসপাতাল আইডি বাদ দিয়ে ব্যক্তিগত গোপনীয়তা (IRB/HIPAA) রক্ষা করা।</td></tr>
+            <tr><td><strong>৯৭</strong></td><td>এই সিস্টেম কি ডাক্তারের বিকল্প?</td><td><strong>না</strong>—এটি একটি <strong>Clinical Decision Support (Screening)</strong> টুল; চূড়ান্ত সিদ্ধান্ত ডাক্তার নেবেন।</td></tr>
+            <tr><td><strong>৯৮</strong></td><td>রোগীর একসাথে TB + Pneumonia থাকলে কী হবে?</td><td>বর্তমান Softmax মডেল প্রবল রোগটি দেখাবে ও ২য়টির % প্রবাবিলিটি বারে দেখাবে; ফিউচারে Multi-Label Sigmoid হবে।</td></tr>
+            <tr><td><strong>৯৯</strong></td><td>Complex Engineering Problem (EP)-এর মূল ট্রেড-অফ কী?</td><td>সর্বোচ্চ অ্যাকুরেসি (<code>99.42%</code>) বনাম গ্রামীণ CPU-র জন্য কম সাইজ (<code>18.5 MB</code>) ও দ্রুত ল্যাটেন্সি (<code>1&ndash;3s</code>)।</td></tr>
+            <tr><td><strong>১০০</strong></td><td>ফাইনাল ডিফেন্স ও জার্নালে নতুন কী যুক্ত হবে?</td><td><strong>5-Fold CV</strong>, <strong>McNemar ও 95% CI</strong>, <strong>Temperature Scaling</strong>, <strong>DICOM</strong>, <strong>FastAPI</strong> ও বাংলাদেশি ক্লিনিক্যাল ভ্যালিডেশন।</td></tr>
           </tbody>
         </table>
       </div>
