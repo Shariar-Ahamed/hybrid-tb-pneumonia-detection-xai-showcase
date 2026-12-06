@@ -46,7 +46,8 @@
     });
   });
 
-  // 3. Active Section Highlight + Auto-Center Active Pill on Phone Nav
+  // 3. Active Section Highlight + Safe Horizontal-Only Nav Centering (Never Interrupts Vertical Scroll!)
+  const navBar = document.querySelector(".nav-links");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute("href")))
@@ -61,12 +62,12 @@
             navLinks.forEach((link) => {
               const isAct = link.getAttribute("href") === id;
               link.classList.toggle("active", isAct);
-              if (isAct && link.scrollIntoView) {
-                link.scrollIntoView({
-                  behavior: "smooth",
-                  block: "nearest",
-                  inline: "center",
-                });
+              if (isAct && navBar) {
+                const targetLeft =
+                  link.offsetLeft -
+                  navBar.clientWidth / 2 +
+                  link.clientWidth / 2;
+                navBar.scrollLeft = Math.max(0, targetLeft);
               }
             });
           }

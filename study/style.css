@@ -1089,17 +1089,24 @@ code {
 
 /* ---------- Phone & Tablet Responsive ---------- */
 @media (max-width: 760px) {
-  html { scroll-padding-top: 66px; }
+  html {
+    scroll-padding-top: 66px;
+    scroll-behavior: auto;
+  }
   body {
     font-size: 15.5px;
     line-height: 1.78;
-    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
   }
 
   .topbar-inner {
     height: 54px;
     padding: 0 12px;
     gap: 8px;
+  }
+  .nav-links {
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
   }
   .nav-link {
     font-size: 13px;
@@ -1112,6 +1119,20 @@ code {
 
   .container {
     padding: 16px 12px 76px;
+    overflow-x: clip;
+  }
+
+  /* Remove heavy per-card box-shadows on phone for silky 60fps scroll */
+  .doc-header,
+  .panel,
+  .info-card,
+  .step-item,
+  .table-wrap,
+  .diagram-box,
+  .qa-controls,
+  .qa-item,
+  .short-search-bar {
+    box-shadow: none;
   }
 
   .doc-header {
@@ -1195,12 +1216,16 @@ code {
     padding: 10px 12px;
   }
 
-  /* Diagram box on phone */
+  /* Diagram box on phone: fit cleanly with zero horizontal scroll trap; tap to zoom */
   .diagram-box {
     padding: 12px;
   }
+  .diagram-scroll {
+    overflow: visible;
+  }
   .diagram-img {
-    min-width: 560px;
+    width: 100%;
+    min-width: 0;
   }
 
   /* Search inputs: 16px prevents iOS Safari auto-zoom */
@@ -1242,15 +1267,19 @@ code {
     font-size: 14.3px;
   }
 
-  /* Swipe hints visible on phone */
+  /* Swipe hints visible on phone + never trap vertical scrolling */
   .swipe-hint {
     display: block;
   }
   .table-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Matrix table compact sticky column for phones */
+  /* Matrix table: avoid position:sticky inside horizontal scroller on Android */
   .matrix-table {
     min-width: 680px;
     font-size: 12px;
@@ -1261,8 +1290,9 @@ code {
   }
   .matrix-table th:first-child,
   .matrix-table td:first-child {
+    position: static;
     min-width: 122px;
-    max-width: 134px;
+    max-width: 140px;
     font-size: 12px;
     white-space: normal;
   }
@@ -1317,7 +1347,7 @@ code {
     border-radius: var(--radius);
     margin-bottom: 12px;
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
   }
   .stack-table tbody tr:hover td {
     background: inherit;
@@ -1366,7 +1396,7 @@ code {
     border-radius: var(--radius-sm);
     margin-bottom: 10px;
     padding: 11px 13px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
   }
   .short-qa-table tbody tr:hover td {
     background: transparent;
