@@ -22,7 +22,7 @@
         <a class="nav-link" href="#sec-models">০৪. মডেল ব্যাখ্যা</a>
         <a class="nav-link" href="#sec-xai">০৫. XAI ও PDF</a>
         <a class="nav-link" href="#sec-viva">০৬. ৬৪টি বিস্তারিত</a>
-        <a class="nav-link" href="#sec-short">০৭. ১০০টি শর্ট প্রশ্ন</a>
+        <a class="nav-link" href="#sec-short">০৭. ১১০টি শর্ট প্রশ্ন</a>
       </div>
       <button class="theme-btn" id="themeToggle" type="button">Dark</button>
     </div>
@@ -128,6 +128,7 @@
         স্যার যদি জিজ্ঞেস করেন <em>"এটা তো আগেও হয়েছে, তোমাদের নতুনত্ব (novelty) কী?"</em> — নিচের টেবিলের শেষ ৫টি সারির দিকে তাকালেই উত্তর পরিষ্কার:
       </p>
 
+      <div class="swipe-hint">ফোনে দেখতে ডানে-বামে সোয়াইপ করুন &harr;</div>
       <div class="table-wrap">
         <table class="matrix-table">
           <thead>
@@ -210,8 +211,8 @@
 
       <!-- Concise Background Study & Gap Table -->
       <h3 class="sub-title">গ্যাপ অ্যানালাইসিসের মূল ৫টি পয়েন্ট</h3>
-      <div class="table-wrap">
-        <table>
+      <div class="table-wrap stack-wrap">
+        <table class="stack-table">
           <thead>
             <tr>
               <th>সমস্যা / গ্যাপ</th>
@@ -357,8 +358,9 @@
 
       <!-- Stratified Dataset Table -->
       <h3 class="sub-title">ডেটাসেট বিভাজন টেবিল (মোট ২২,৩৫৬টি ক্লিন এক্স-রে)</h3>
+      <div class="swipe-hint">ফোনে সব কলাম দেখতে ডানে-বামে সোয়াইপ করুন &harr;</div>
       <div class="table-wrap">
-        <table>
+        <table class="num-table">
           <thead>
             <tr>
               <th>ক্লাস (Class)</th>
@@ -578,8 +580,8 @@
 
       <!-- Easy Summary Table: Main Job of Each of the 3 Models (Baseline vs +CBAM) -->
       <h3 class="sub-title">৩টি মডেলের মূল কাজ ও পার্থক্য — একনজরে সহজ টেবিল</h3>
-      <div class="table-wrap" style="margin-bottom: 24px;">
-        <table>
+      <div class="table-wrap stack-wrap" style="margin-bottom: 24px;">
+        <table class="stack-table">
           <thead>
             <tr>
               <th>মডেল ফ্যামিলি</th>
@@ -617,8 +619,9 @@
 
       <!-- Complete 6-Model Benchmark Table -->
       <h3 class="sub-title">সব ৬টি মডেলের একনজরে ফলাফল (Test Set: N = 2,236)</h3>
+      <div class="swipe-hint">ফোনে সব মেট্রিক দেখতে ডানে-বামে সোয়াইপ করুন &harr;</div>
       <div class="table-wrap">
-        <table>
+        <table class="num-table">
           <thead>
             <tr>
               <th>মডেল (Model)</th>
@@ -1258,15 +1261,20 @@
     <section class="section" id="sec-short">
       <div class="section-head">
         <span class="sec-num">০৭</span>
-        <h2>স্যারদের ১০০টি শর্ট প্রশ্ন ও ১-লাইনের উত্তর <span class="sec-en">(100 Rapid-Fire Q&amp;A)</span></h2>
+        <h2>স্যারদের ১১০টি শর্ট প্রশ্ন ও ১-লাইনের উত্তর <span class="sec-en">(110 Rapid-Fire Q&amp;A)</span></h2>
       </div>
 
       <p class="lead-p">
-        ডিফেন্সের ঠিক আগে ৩–৪ মিনিটে চোখ বুলানোর জন্য—প্রতিটি প্রশ্নের সবচেয়ে ছোট, নিখুঁত ও সরাসরি উত্তর এক টেবিলে সাজানো।
+        ডিফেন্সের ঠিক আগে ৩–৪ মিনিটে চোখ বুলানোর জন্য—প্রতিটি প্রশ্নের সবচেয়ে ছোট, নিখুঁত ও সরাসরি উত্তর সাজানো।
       </p>
 
-      <div class="table-wrap">
-        <table>
+      <div class="short-search-bar">
+        <input type="search" id="shortSearch" class="qa-search" placeholder="১১০টি শর্ট প্রশ্ন থেকে খুঁজুন (যেমন: CBAM, ResNet, OOD, MD5, PDF)..." />
+        <span class="qa-count" id="shortCount">১১০টি শর্ট প্রশ্ন</span>
+      </div>
+
+      <div class="table-wrap stack-wrap">
+        <table class="short-qa-table" id="shortQaTable">
           <thead>
             <tr>
               <th style="width: 48px;">নং</th>
@@ -1375,6 +1383,16 @@
             <tr><td><strong>৯৮</strong></td><td>রোগীর একসাথে TB + Pneumonia থাকলে কী হবে?</td><td>বর্তমান Softmax মডেল প্রবল রোগটি দেখাবে ও ২য়টির % প্রবাবিলিটি বারে দেখাবে; ফিউচারে Multi-Label Sigmoid হবে।</td></tr>
             <tr><td><strong>৯৯</strong></td><td>Complex Engineering Problem (EP)-এর মূল ট্রেড-অফ কী?</td><td>সর্বোচ্চ অ্যাকুরেসি (<code>99.42%</code>) বনাম গ্রামীণ CPU-র জন্য কম সাইজ (<code>18.5 MB</code>) ও দ্রুত ল্যাটেন্সি (<code>1&ndash;3s</code>)।</td></tr>
             <tr><td><strong>১০০</strong></td><td>ফাইনাল ডিফেন্স ও জার্নালে নতুন কী যুক্ত হবে?</td><td><strong>5-Fold CV</strong>, <strong>McNemar ও 95% CI</strong>, <strong>Temperature Scaling</strong>, <strong>DICOM</strong>, <strong>FastAPI</strong> ও বাংলাদেশি ক্লিনিক্যাল ভ্যালিডেশন।</td></tr>
+            <tr><td><strong>১০১</strong></td><td>প্রি-ট্রেইনড মডেলের বাইরে আপনার নিজস্ব (Custom) কোড কী?</td><td>কাস্টম <code>ChannelAttention</code>/<code>SpatialAttention</code> (CBAM), কাস্টম Classification Head, ৩-গেট OOD Validator, Quad-XAI হুক, Live Ablation ও ReportLab PDF ইঞ্জিন।</td></tr>
+            <tr><td><strong>১০২</strong></td><td>ব্যাকবোনের ওয়েট কি Freeze করেছিলেন নাকি ফুল Fine-tune?</td><td><code>AdamW(model.parameters(), lr=1e-4)</code> দিয়ে পুরো মডেল <strong>End-to-End Fine-tune</strong> করা হয়েছে, কারণ ২২,৩৫৬টি এক্স-রে যথেষ্ট বড়।</td></tr>
+            <tr><td><strong>১০৩</strong></td><td>শিশু ও প্রাপ্তবয়স্ক এক্স-রেতে Demographic Bias আছে কি?</td><td>আমাদের ৮টি কোহর্টে শিশু (Guangzhou) ও প্রাপ্তবয়স্ক (NIH/NIAID/Shenzhen) উভয়ই আছে; তবে বয়স-ভিত্তিক সাবগ্রুপ অডিট ফাইনাল ডিফেন্সে যুক্ত হবে।</td></tr>
+            <tr><td><strong>১০৪</strong></td><td>দুজন ডাক্তারের মতভেদ হলে AI কীভাবে সাহায্য করবে?</td><td>এটি <strong>Second Reader / Triage Assistant</strong> হিসেবে কাজ করে—৪টি XAI হিটম্যাপ দিয়ে নির্দিষ্ট সন্দেহজনক জায়গায় ডাক্তারের দৃষ্টি আকর্ষণ করে।</td></tr>
+            <tr><td><strong>১০৫</strong></td><td>ট্রেইন করতে কোন হার্ডওয়্যার ও কত সময় লেগেছে?</td><td>Cloud NVIDIA T4 GPU-তে প্রতি মডেল ১৫ ইপকে ~১৫–৩০ মিনিটে ট্রেইন হয়েছে; কিন্তু ইনফারেন্স চলে সাধারণ CPU-তেই ১–৩ সেকেন্ডে।</td></tr>
+            <tr><td><strong>১০৬</strong></td><td>XAI হিটম্যাপে লাল/হলুদ বনাম নীল রঙ কী বোঝায়?</td><td><strong>লাল/গাঢ় হলুদ</strong> = মডেলের সিদ্ধান্তে সবচেয়ে বেশি অবদান (রোগের মূল জায়গা); <strong>নীল</strong> = কম বা শূন্য গুরুত্ব।</td></tr>
+            <tr><td><strong>১০৭</strong></td><td>খুব ঝাপসা ছবি বা মোবাইল ক্যামেরায় তোলা এক্স-রে দিলে কী হবে?</td><td>অতিরিক্ত ঝাপসা/কম কনট্রাস্ট (<code>Std-Dev &lt; 15</code>) বা ভুল অ্যাঙ্গেলের ছবি OOD Validator রিজেক্ট করে; পরিষ্কার স্ক্যান হলেই প্রেডিক্ট করে।</td></tr>
+            <tr><td><strong>১০৮</strong></td><td>প্রজেক্টের সবচেয়ে বড় ৩টি চ্যালেঞ্জ কীভাবে সমাধান করেছেন?</td><td>① ১৬,০১৬ ডুপ্লিকেট (MD5 ক্লিনিং), ② নন-এক্স-রে হ্যালুসিনেশন (৩-গেট OOD), ③ DenseNet-এ CBAM না বাড়া (৬-মডেল অ্যাবলেশন)।</td></tr>
+            <tr><td><strong>১০৯</strong></td><td>টিমে আপনার ব্যক্তিগত ভূমিকা (Individual Contribution) কী?</td><td><em>(বোর্ডে ১০০% করে!)</em> ডেটা ক্লিনিং, CNN+CBAM মডেল ও ট্রেনিং, XAI+OOD+Streamlit/PDF অ্যাপ এবং রিপোর্টের মধ্যে আপনার মূল কাজ ২ লাইনে স্পষ্ট বলবেন।</td></tr>
+            <tr><td><strong>১১০</strong></td><td>এক লাইনে এই সিস্টেমের প্রধান ক্লিনিক্যাল ভ্যালু কী?</td><td>রেডিওলজিস্ট-স্বল্প গ্রামীণ ক্লিনিকে <strong>সাধারণ CPU-তে ১–৩ সেকেন্ডে ৯৯.৪২% অ্যাকুরেসি, ৪টি XAI প্রমাণ ও PDF রিপোর্টসহ</strong> TB ও Pneumonia স্ক্রিনিং।</td></tr>
           </tbody>
         </table>
       </div>
@@ -1398,6 +1416,8 @@
       <img src="system-architecture.svg" alt="HybridTBPredictor System Architecture Full View" />
     </div>
   </div>
+
+  <button class="back-top" id="backToTop" type="button" aria-label="উপরে যান">&uarr; উপরে</button>
 
   <script src="script.js"></script>
 </body>

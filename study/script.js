@@ -3,6 +3,11 @@
 
   const STORAGE_THEME = "tb_xai_study_theme_v3";
 
+  function toBnDigits(num) {
+    const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    return String(num).replace(/\d/g, (d) => map[Number(d)]);
+  }
+
   // 1. Light White + Blue Default + Optional Dark Toggle
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(theme) {
@@ -27,7 +32,21 @@
     });
   }
 
-  // 2. Active Section Highlight in Sticky Nav
+  // 2. Auto-Populate Mobile Card Labels on .stack-table Cells
+  document.querySelectorAll(".stack-table").forEach((table) => {
+    const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
+      th.textContent.trim()
+    );
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      Array.from(tr.children).forEach((td, idx) => {
+        if (headers[idx]) {
+          td.setAttribute("data-label", headers[idx]);
+        }
+      });
+    });
+  });
+
+  // 3. Active Section Highlight + Auto-Center Active Pill on Phone Nav
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute("href")))
@@ -40,7 +59,15 @@
           if (entry.isIntersecting) {
             const id = "#" + entry.target.id;
             navLinks.forEach((link) => {
-              link.classList.toggle("active", link.getAttribute("href") === id);
+              const isAct = link.getAttribute("href") === id;
+              link.classList.toggle("active", isAct);
+              if (isAct && link.scrollIntoView) {
+                link.scrollIntoView({
+                  behavior: "smooth",
+                  block: "nearest",
+                  inline: "center",
+                });
+              }
             });
           }
         });
@@ -50,7 +77,7 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // 3. Diagram Lightbox Zoom
+  // 4. Diagram Lightbox Zoom
   const lightbox = document.getElementById("lightbox");
   const archImg = document.getElementById("archDiagramImg");
   const zoomBtn = document.getElementById("zoomDiagramBtn");
@@ -80,7 +107,7 @@
     if (e.key === "Escape") closeLightbox();
   });
 
-  // 4. Master Viva Q&A Search + Category + Level Filter + Expand/Collapse
+  // 5. Section 06: Master Viva Q&A Search + Category + Level Filter + Expand/Collapse
   const qaSearch = document.getElementById("qaSearch");
   const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
   const levelBtns = Array.from(document.querySelectorAll(".level-btn"));
@@ -91,11 +118,6 @@
 
   let activeCat = "all";
   let activeLevel = "all";
-
-  function toBnDigits(num) {
-    const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-    return String(num).replace(/\d/g, (d) => map[Number(d)]);
-  }
 
   function filterQA() {
     const q = (qaSearch ? qaSearch.value : "").trim().toLowerCase();
@@ -149,6 +171,43 @@
   if (collapseAllBtn) {
     collapseAllBtn.addEventListener("click", () => {
       qaItems.forEach((item) => item.removeAttribute("open"));
+    });
+  }
+
+  // 6. Section 07: Quick Search on 100 Rapid-Fire Short Q&As
+  const shortSearch = document.getElementById("shortSearch");
+  const shortCount = document.getElementById("shortCount");
+  const shortRows = Array.from(
+    document.querySelectorAll("#shortQaTable tbody tr")
+  );
+
+  if (shortSearch && shortRows.length) {
+    shortSearch.addEventListener("input", () => {
+      const q = shortSearch.value.trim().toLowerCase();
+      let visible = 0;
+      shortRows.forEach((row) => {
+        const show = !q || row.textContent.toLowerCase().includes(q);
+        row.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+      if (shortCount) {
+        shortCount.textContent = `${toBnDigits(visible)}টি শর্ট প্রশ্ন`;
+      }
+    });
+  }
+
+  // 7. Floating Back-to-Top Button for Mobile Reading
+  const backTop = document.getElementById("backToTop");
+  if (backTop) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        backTop.classList.toggle("show", window.scrollY > 420);
+      },
+      { passive: true }
+    );
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 })();
