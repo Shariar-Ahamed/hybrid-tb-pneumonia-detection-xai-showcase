@@ -388,6 +388,48 @@
           </tbody>
         </table>
       </div>
+
+      <!-- Clear Bangla Explanation of Train (85%), Validation (5%), Test (10%) -->
+      <h3 class="sub-title">Train (85%), Validation (5%) এবং Test (10%) — কোনটা মানে কী?</h3>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-badge">১</div>
+          <div class="step-body">
+            <h3>Train Set — 85% (১৯,০০২টি ছবি) <span class="step-en">মডেলের পড়াশোনা / শেখার অংশ</span></h3>
+            <p>
+              <strong>সহজ উদাহরণ:</strong> ছাত্রের বই পড়া ও ক্লাস নোট শেখা।<br/>
+              এই ১৯,০০২টি এক্স-রে ছবি দেখেই মডেল শেখে ফুসফুসের কোন দাগ TB, কোনটা Pneumonia আর কোনটা Normal। <strong>শুধুমাত্র এই ভাগেই</strong> মডেলের ওয়েট আপডেট হয় (Backpropagation), Class-Weighted Loss হিসাব হয় এবং অগমেন্টেশন (<code>&plusmn;15&deg;</code> রোটেশন ও ফ্লিপ) দেওয়া হয়।
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">২</div>
+          <div class="step-body">
+            <h3>Validation Set — 5% (১,১১৮টি ছবি) <span class="step-en">প্রতি ইপকে মডেল টেস্ট / প্র্যাকটিস পরীক্ষা</span></h3>
+            <p>
+              <strong>সহজ উদাহরণ:</strong> ফাইনাল পরীক্ষার আগে কোচিংয়ে মডেল টেস্ট দেওয়া।<br/>
+              প্রতিটি ইপক (Epoch) শেষে এই ১,১১৮টি ছবি দিয়ে যাচাই করা হয় মডেল আসলেই শিখছে নাকি মুখস্থ (Overfit) করছে। এর <strong>Validation Loss</strong> দেখেই <code>ReduceLROnPlateau</code> লার্নিং রেট কমায়, <code>Early Stopping</code> ট্রেনিং থামায় (যেমন EfficientNet Baseline ১০ ইপকে থেমেছে), এবং সেরা মডেলের ওয়েট (<code>best_tb_model_*.pth</code>) সেভ করা হয়।
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item highlight">
+          <div class="step-badge">৩</div>
+          <div class="step-body">
+            <h3>Test Set — 10% (২,২৩৬টি ছবি) <span class="step-en">ফাইনাল বোর্ড পরীক্ষা (কখনো না দেখা ছবি)</span></h3>
+            <p>
+              <strong>সহজ উদাহরণ:</strong> আসল বোর্ড পরীক্ষা—যার প্রশ্ন ছাত্র আগে কখনো দেখেনি।<br/>
+              ট্রেনিং ও টিউনিং পুরোপুরি শেষ হয়ে যাওয়ার পর একদম শেষে এই সম্পূর্ণ অদেখা ২,২৩৬টি এক্স-রেতে মডেলের প্রকৃত ক্ষমতা মাপা হয়। আমাদের রিপোর্টের <strong>99.42% Accuracy</strong>, <strong>0.9999 AUC</strong> এবং <strong>১৩/২,২৩৬ ভুল (০টি TB&harr;Pneumonia)</strong>—সব চূড়ান্ত ফলাফল এই Test Set থেকেই এসেছে।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>স্যার যদি জিজ্ঞেস করেন "85/5/10 কেন, আর Stratified মানে কী?"</strong><br/>
+        <strong>Stratified</strong> মানে Train, Validation ও Test—তিন ভাগেই Normal (~41.5%), TB (~33.5%) ও Pneumonia (~25.0%)-এর অনুপাত হুবহু সমান রাখা হয়েছে। আর ডেটাসেট অনেক বড় (২২,৩৫৬টি) হওয়ায় ৫%-এই ১,১১৮টি ও ১০%-এ ২,২৩৬টি ছবি পাওয়া গেছে, ফলে ৮৫% (১৯,০০২ ছবি) দিয়ে মডেলকে সর্বোচ্চ শক্তিশালীভাবে ট্রেইন করা গেছে।
+      </div>
     </section>
 
     <!-- ================================================================
